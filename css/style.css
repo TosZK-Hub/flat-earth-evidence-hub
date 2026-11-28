@@ -225,3 +225,14 @@ main,.site-foot{overflow-x:clip}
 .words.words-6{grid-template-columns:repeat(6,1fr)}
 @media (max-width:860px){.tiers{grid-template-columns:1fr}.hero-hettie .stage{aspect-ratio:4/3}}
 @media (max-width:480px){.hero .btns .btn{flex:1 1 auto}}
+/* Luister na Hettie: the hero card is a real button that plays her lesson-1 intro */
+.hero-hettie button.note{font:inherit;color:inherit;border:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-hettie button.note:hover .play{filter:brightness(1.12)}
+.hero-hettie button.note:focus-visible{outline:3px solid var(--ks-protea-deep);outline-offset:3px}
+.hero-hettie .note .note-txt{display:block;font-size:inherit;color:inherit}
+.hero-hettie .note[aria-pressed="true"] .play{background:var(--ks-ink)}
+@media (prefers-reduced-motion:no-preference){.hero-hettie .note[aria-pressed="true"] .play{animation:ks-pulse 1.2s ease-in-out infinite}}
+@keyframes ks-pulse{50%{transform:scale(1.08)}}
+.steps details.tx{margin-top:10px}
+.steps details.tx summary{cursor:pointer;color:var(--ks-protea-deep);font-weight:600}
+.steps details.tx p{margin-top:8px}
