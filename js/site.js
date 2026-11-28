@@ -17,6 +17,25 @@
     var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
     // cookieless Cloudflare Web Analytics, only when a site token is set in config.js
     if(C.analyticsToken && /^[a-f0-9]{32}$/.test(C.analyticsToken)){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:C.analyticsToken}));document.head.appendChild(b);}
+    // Luister na Hettie: play her lesson-1 intro on tap (loaded only when asked for)
+    var hp=document.getElementById('hettie-play');
+    if(hp){
+      var st=document.getElementById('hettie-play-state'), au=null, idle=st.textContent;
+      var PLAY='<svg viewBox="0 0 20 20"><path d="M7 5.5v9l7.5-4.5z" fill="currentColor"/></svg>', STOP='<svg viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.5" fill="currentColor"/></svg>';
+      var icon=hp.querySelector('.play');
+      function set(on,msg){hp.setAttribute('aria-pressed',on?'true':'false');icon.innerHTML=on?STOP:PLAY;st.textContent=msg||idle;}
+      hp.addEventListener('click',function(){
+        if(au&&!au.paused){au.pause();au.currentTime=0;set(false);return;}
+        set(true,'Loading…');
+        var go=function(){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){set(false,'Tap again to play');});set(true,'Playing, tap to stop');};
+        if(au) return go();
+        fetch(hp.getAttribute('data-src')).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+          au=new Audio('data:'+(d.type||'audio/mpeg')+';base64,'+d.b64);
+          au.addEventListener('ended',function(){set(false,'Tap to hear it again');});
+          go();
+        }).catch(function(){au=null;set(false,'Sorry, the audio didn’t load. Try again.');});
+      });
+    }
     // anonymous funnel count: a click into the course. Sends only the event name. No cookies, no IDs.
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
