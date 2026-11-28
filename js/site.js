@@ -17,5 +17,11 @@
     var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
     // cookieless Cloudflare Web Analytics, only when a site token is set in config.js
     if(C.analyticsToken && /^[a-f0-9]{32}$/.test(C.analyticsToken)){var b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon',JSON.stringify({token:C.analyticsToken}));document.head.appendChild(b);}
+    // anonymous funnel count: a click into the course. Sends only the event name. No cookies, no IDs.
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+      if(!/^(\/|\.\.\/)?learn\/(#.*)?$/.test(a.getAttribute('href'))) return;
+      try{fetch('https://kleinspan-api.holowise.workers.dev/event',{method:'POST',body:'{"e":"cta_click"}',headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(function(){});}catch(x){}
+    });
   });
 })();
