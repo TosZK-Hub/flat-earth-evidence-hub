@@ -236,3 +236,23 @@ main,.site-foot{overflow-x:clip}
 .steps details.tx{margin-top:10px}
 .steps details.tx summary{cursor:pointer;color:var(--ks-protea-deep);font-weight:600}
 .steps details.tx p{margin-top:8px}
+/* guides (roadmap #5) */
+.foot{grid-template-columns:1.4fr 1fr 1fr 1fr}
+@media (max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+.guide{padding-bottom:40px}
+.crumbs{font-size:.9rem;color:var(--ks-ink-soft);margin:0 0 14px}
+.crumbs a{color:inherit}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.wordlist{width:100%;border-collapse:collapse;font-size:1rem}
+.wordlist caption{text-align:left;font-weight:600;color:var(--ks-ink-soft);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:0 0 6px}
+.wordlist th{text-align:left;font-size:.85rem;color:var(--ks-ink-soft);border-bottom:2px solid var(--ks-line);padding:6px 10px}
+.wordlist td{padding:9px 10px;border-bottom:1px solid var(--ks-line);vertical-align:top}
+.wordlist td:first-child{font-family:var(--ks-font-school);font-size:1.1rem;white-space:nowrap}
+.wordlist .hear{text-align:right;white-space:nowrap}
+.wordlist .hear a{font-weight:600}
+.guide-list{list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.guide-list a{display:block;height:100%;padding:16px 18px;border-radius:16px;background:var(--ks-card);box-shadow:var(--ks-shadow);text-decoration:none;color:var(--ks-ink)}
+.guide-list a b{display:block;font-size:1.15rem;margin-bottom:4px}
+.guide-list a span{color:var(--ks-ink-soft);font-size:.95rem}
+.guide details{margin:8px 0}
+.guide details summary{cursor:pointer;font-weight:600}
