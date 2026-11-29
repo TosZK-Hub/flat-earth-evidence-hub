@@ -6,7 +6,7 @@
       <ul class="levels-mini" aria-label="Levels"><li><b>Beginner</b> free</li><li><b>Graad 1\u201312</b> Plus</li></ul>
     </div>
     <div class="stack">
-      <button class="btn ok" data-a="guest">${w.play.replace("<svg",'<svg class="icon"')} Begin gratis <span class="en" style="color:#fff">Start your free lesson, no account needed</span></button>
+      <button class="btn ok" data-a="guest">${w.play.replace("<svg",'<svg class="icon"')} Begin <span class="en" style="color:#fff">Start your free lesson</span></button>
       <button class="btn ghost" data-a="signin">Teken in \xB7 Sign in</button>
       <button class="link" data-a="signup">New here? Create a free account</button>
       <button class="link pl-link" data-a="graad">${w.target} <span lang="af">${c(T("pl_title").af)}</span> <span class="en" lang="en">${c(T("pl_title").en)}</span></button>
