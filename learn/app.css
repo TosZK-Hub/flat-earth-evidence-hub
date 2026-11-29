@@ -447,6 +447,9 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .plan-opt{position:relative;display:grid;justify-items:center;gap:2px;padding:18px 10px 14px;border-radius:var(--r);background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset}
 .plan-opt.best{box-shadow:0 0 0 3px var(--c-gold) inset}
 .plan-opt .price{font-family:var(--f-display);font-size:1.6rem}
+.plan-opt .permo{font-size:.8rem;font-weight:700;margin-top:2px}
+.trial-note{margin:0 0 12px;padding:12px 14px;border-radius:var(--r);background:var(--c-card);box-shadow:0 0 0 2px var(--c-gold) inset;font-size:.95rem}
+.trial-note b{display:block}
 .ribbon{position:absolute;top:-11px;background:var(--c-gold);color:#2E2A26;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:999px}
 
 /* modal */

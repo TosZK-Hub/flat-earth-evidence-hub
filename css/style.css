@@ -256,3 +256,16 @@ main,.site-foot{overflow-x:clip}
 .guide-list a span{color:var(--ks-ink-soft);font-size:.95rem}
 .guide details{margin:8px 0}
 .guide details summary{cursor:pointer;font-weight:600}
+.lead-box{margin:28px 0 8px;padding:20px 22px;border-radius:18px;background:var(--ks-card);box-shadow:var(--ks-shadow)}
+.lead-box h2{margin-top:0}
+.lead-form label{font-weight:600}
+.lead-row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.lead-row input{flex:1 1 220px;min-width:0;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--ks-line);background:var(--ks-paper);color:var(--ks-ink)}
+.lead-row .btn{flex:0 0 auto}
+.lead-form .lead-ok{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.95rem}
+.lead-form .lead-ok input{margin-top:4px;width:18px;height:18px;flex:none}
+.lead-msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* growth cycle 1 */
+.trial-pill{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:rgba(246,239,227,.12);color:#F6EFE3;font-size:.98rem}
+.trial-pill b{display:block}
