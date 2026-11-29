@@ -269,3 +269,10 @@ main,.site-foot{overflow-x:clip}
 /* growth cycle 1 */
 .trial-pill{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:rgba(246,239,227,.12);color:#F6EFE3;font-size:.98rem}
 .trial-pill b{display:block}
+
+/* conversion pass: hero note under the CTA, Plus perks, light buttons on the dark Plus box */
+.cta-note{margin:-6px 0 14px;font-size:.95rem;color:var(--ks-ink-soft)}
+.cta-note b{color:var(--ks-ink)}
+.course .plus-perks{margin:14px 0 4px}
+.course .plus-perks b{color:#F6EFE3}
+.course .btn.ghost{border-color:rgba(246,239,227,.7);color:#F6EFE3}
