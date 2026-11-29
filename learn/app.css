@@ -793,3 +793,8 @@ b.plain{font-weight:700}
 .plus-nudge h2 .en{display:block;font-size:.9rem;font-weight:600;margin-top:2px}
 .plus-nudge p{margin:0 0 12px;font-size:.93rem}
 .pn-actions{display:grid;gap:10px}
+/* conversion pass: on short phone screens (in-app browsers from ads) keep the Begin button above the fold */
+.welcome .hero .blob{width:min(78vw,330px,34vh);min-height:0}
+.welcome .hero .blob img{height:auto}
+@media (max-height:760px){.welcome{padding-top:16px}.welcome .hero{padding-top:0;gap:4px}.welcome .lead{font-size:.95rem;line-height:1.45}.welcome h1{font-size:clamp(1.9rem,8vw,2.6rem)}}
+@media (max-height:640px){.welcome .hero .blob{width:min(60vw,24vh)}.welcome .lead{font-size:.9rem;line-height:1.4}.welcome h1{font-size:clamp(1.7rem,7.5vw,2.2rem)}.welcome .stack{gap:8px}}
