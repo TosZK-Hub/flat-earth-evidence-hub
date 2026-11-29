@@ -1,0 +1,53 @@
+# Kleinspan: Leer Afrikaans met Hettie
+
+> Kleinspan makes Leer Afrikaans met Hettie, an online Afrikaans course that runs in the browser, with Hettie Hadida the hadeda ibis as the learner's coach. The Beginner level (52 short lessons: greetings, family, animals, food, colours, numbers, time and days) is free for everyone, with or without an account. Kleinspan Plus unlocks Graad 1 to 12, school-style grades modelled on CAPS Afrikaans First Additional Language (not endorsed by the Department of Basic Education). Plus costs A$7.99 a month or A$59 a year in Australian dollars, with a 7-day free trial for first-time subscribers.
+
+Key facts:
+- Course: https://leer.allesafrikaans.com/learn/ (free Beginner level, no account needed; accounts are for ages 16 and over).
+- Every Afrikaans word and sentence in the course is spoken (AI-generated speech). Spelling follows the Afrikaanse Woordelys en Spelreëls.
+- Made for adults and teens learning Afrikaans, including South African families abroad in Australia and New Zealand, partners of South Africans and heritage learners.
+- The guides below are free reference pages in English with Afrikaans examples; each links to the matching lesson.
+- Contact: lekkerman@allesafrikaans.com. Sister site: https://allesafrikaans.com/
+
+## The course
+
+- [Learn Afrikaans online with Hettie](https://leer.allesafrikaans.com/learn-afrikaans-online.html): Learn Afrikaans online in your browser: 52 free Beginner lessons, every word spoken, then Graad 1 to 12 modelled on CAPS FAL.
+- [Afrikaans for kids and teens](https://leer.allesafrikaans.com/afrikaans-for-kids-and-teens.html): Learning Afrikaans as a family: younger learners use a profile on a parent’s account, teens 16+ can have their own. Free Beginner level, no ads.
+- [Afrikaans lessons in Australia and New Zealand](https://leer.allesafrikaans.com/afrikaans-lessons-australia-nz.html): Online Afrikaans lessons for families and learners in Australia and New Zealand: free Beginner level, Plus in Australian dollars, works offline.
+- [FAQ](https://leer.allesafrikaans.com/faq.html): Levels, Kleinspan Plus, accounts, cancelling and refunds: answers about Leer Afrikaans met Hettie.
+- [About](https://leer.allesafrikaans.com/about.html): Kleinspan makes Leer Afrikaans met Hettie, an online Afrikaans course for adults and teens, from first words to Graad 12.
+
+## Word lists
+
+- [Afrikaans guides](https://leer.allesafrikaans.com/afrikaans-guides.html): Free Afrikaans guides from Kleinspan: phrases, greetings, numbers, colours, animals, food, family, time, weather, clothes, pronunciation and grammar.
+- [Common Afrikaans phrases with English meanings](https://leer.allesafrikaans.com/common-afrikaans-phrases.html): Everyday Afrikaans phrases from the Leer Afrikaans met Hettie course: greetings, please and thank you, introducing yourself, food and questions.
+- [Afrikaans numbers: counting from 1 to 10 and beyond](https://leer.allesafrikaans.com/afrikaans-numbers.html): Afrikaans numbers with English meanings: een to tien, twintig, dertig, honderd, how to build numbers like een-en-twintig, and telling the time.
+- [Afrikaans colours with English meanings](https://leer.allesafrikaans.com/afrikaans-colours.html): The colours in Afrikaans, from rooi to wit, with example sentences from the Leer Afrikaans met Hettie course.
+- [Afrikaans animal names with English meanings](https://leer.allesafrikaans.com/afrikaans-animals.html): Afrikaans words for animals, from olifant and kameelperd to hond and kat, with example sentences from the Leer Afrikaans met Hettie course.
+- [Afrikaans food words: braai, koeksister and melktert](https://leer.allesafrikaans.com/afrikaans-food-words.html): Afrikaans food words from breakfast to the braai, with sentences for saying what you like, from the Leer Afrikaans met Hettie course.
+- [Afrikaans family words: ma, pa, ouma, oupa and more](https://leer.allesafrikaans.com/afrikaans-family-words.html): Afrikaans words for family, from ma and pa to ouma and oupa, plus ek, jy, hy and sy in simple sentences from the Leer Afrikaans met Hettie course.
+- [Afrikaans days of the week, with example sentences](https://leer.allesafrikaans.com/afrikaans-days-of-the-week.html): The days of the week in Afrikaans, from Maandag to Sondag, plus gister, vandag and môre in everyday sentences from the Leer Afrikaans met Hettie course.
+
+## Phrase and grammar guides
+
+- [Afrikaans phrase guides and word lists](https://leer.allesafrikaans.com/phrases/): Free Afrikaans guides with English meanings: greetings, birthdays, Christmas, slang, telling the time, weather, clothes, pronunciation and grammar.
+- [Body parts in Afrikaans, for kids and grown-ups](https://leer.allesafrikaans.com/phrases/afrikaans-body-parts.html): Afrikaans words for parts of the body, from kop and skouers to knieë and tone, with plurals and everyday sentences like Was jou hande.
+- [Clothes in Afrikaans: words for what you wear](https://leer.allesafrikaans.com/phrases/afrikaans-clothes.html): Afrikaans words for clothes, from hemp and broek to trui, tekkies and skooldrag, with plurals and everyday sentences like Trek jou baadjie aan.
+- [Afrikaans greetings: hello, goodbye and how are you](https://leer.allesafrikaans.com/phrases/afrikaans-greetings.html): How to say hello, good morning, how are you and goodbye in Afrikaans, with formal and informal forms, replies, and tips for greeting older people.
+- [Afrikaans words for the house, rooms and furniture](https://leer.allesafrikaans.com/phrases/afrikaans-house-words.html): Afrikaans words for the house: rooms like die kombuis and die sitkamer, furniture, the stoep, and sentences for finding things, like Waar is my sleutels?
+- [Months and seasons in Afrikaans, plus dates](https://leer.allesafrikaans.com/phrases/afrikaans-months-and-seasons.html): The months of the year and the four seasons in Afrikaans, how to say and write the date, and ordinal numbers from eerste to een-en-dertigste.
+- [The Afrikaans double negative: nie … nie explained](https://leer.allesafrikaans.com/phrases/afrikaans-negation-nie-nie.html): How to say no and not in Afrikaans: why Ek hou nie van pap nie has two nies, when you only need one, and geen, niks, niemand, nooit and nêrens.
+- [Afrikaans pronunciation guide: g, ui, ie, oe and more](https://leer.allesafrikaans.com/phrases/afrikaans-pronunciation.html): How to pronounce Afrikaans: the throaty g, the rolled r, w and v, vowels like ie, oe and ê, the tricky ui and ei, and what ’n sounds like.
+- [Afrikaans question words: wie, wat, waar, hoekom](https://leer.allesafrikaans.com/phrases/afrikaans-question-words.html): Afrikaans question words with English meanings and example questions, how question word order works, and handy questions for learners.
+- [Afrikaans weather words: sun, rain and wind](https://leer.allesafrikaans.com/phrases/afrikaans-weather-words.html): Afrikaans weather words and phrases: die son, die reën, die wind, warm and koud, how to ask about the weather and say it’s raining, windy or hot.
+- [Happy birthday in Afrikaans: wishes and messages](https://leer.allesafrikaans.com/phrases/happy-birthday-in-afrikaans.html): How to say happy birthday in Afrikaans, with wishes for cards and messages, polite forms for older family, and birthday-party words for kids.
+- [I love you in Afrikaans, plus pet names](https://leer.allesafrikaans.com/phrases/i-love-you-in-afrikaans.html): How to say I love you, I miss you and I’m proud of you in Afrikaans, with pet names like skat and liefie for partners and kids.
+- [Merry Christmas in Afrikaans, plus Happy New Year](https://leer.allesafrikaans.com/phrases/merry-christmas-in-afrikaans.html): How to say Merry Christmas and Happy New Year in Afrikaans, with wishes for cards, festive-season words, and the names of the holidays.
+- [South African slang and the Afrikaans behind it](https://leer.allesafrikaans.com/phrases/south-african-slang.html): What lekker, bakkie, eina, vasbyt, ja-nee, just now and other South African slang mean, with the Afrikaans words they come from.
+- [Telling the time in Afrikaans: hoe laat is dit?](https://leer.allesafrikaans.com/phrases/telling-the-time-in-afrikaans.html): How to tell the time in Afrikaans: o’clock, half past, quarter past and quarter to, minutes, morning and evening, with the tricky “halfvier” explained.
+
+## Optional
+
+- [Privacy policy](https://leer.allesafrikaans.com/privacy.html)
+- [Terms of sale and use](https://leer.allesafrikaans.com/terms.html)
+- [Sitemap](https://leer.allesafrikaans.com/sitemap.xml)
