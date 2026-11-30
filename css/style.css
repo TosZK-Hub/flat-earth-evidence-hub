@@ -276,3 +276,18 @@ main,.site-foot{overflow-x:clip}
 .course .plus-perks{margin:14px 0 4px}
 .course .plus-perks b{color:#F6EFE3}
 .course .btn.ghost{border-color:rgba(246,239,227,.7);color:#F6EFE3}
+/* email list: printable + Woord van die Week (v1) */
+.sub-box{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start;margin:28px 0 8px;padding:22px;border-radius:18px;background:var(--ks-card);box-shadow:var(--ks-shadow);border:2px solid var(--ks-protea-tint)}
+[data-theme="dark"] .sub-box{border-color:var(--ks-line)}
+.sub-box h2{margin:0 0 .4em}
+.sub-box .kicker{margin-bottom:.6rem}
+.sub-box p{margin:.4em 0 .8em}
+.sub-art img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 22px -10px rgba(46,42,38,.45);transform:rotate(-3deg);background:#F6EFE3}
+.sub-fine{font-size:.88rem;color:var(--ks-ink-soft)}
+.sub-done{margin:10px 0 0}
+.sub-form.is-done>label,.sub-form.is-done .lead-row,.sub-form.is-done .lead-ok{display:none}
+.sub-done .btn{width:100%}
+@media (max-width:620px){.sub-box{grid-template-columns:1fr;padding:18px}.sub-art{max-width:130px;margin:0 auto -4px}.lead-row .btn{flex:1 1 100%}}
+.printable-pages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.printable-pages img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:var(--ks-shadow);background:#F6EFE3}
+.printable-pages figcaption{font-size:.9rem;color:var(--ks-ink-soft);margin-top:6px;text-align:center}

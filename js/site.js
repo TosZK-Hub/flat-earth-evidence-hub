@@ -53,6 +53,27 @@
           .then(function(){btn.disabled=false;});
       });
     });
+    // email list: printable + opt-in Woord van die Week (Kleinspan Worker /subscribe, stored in D1). Nothing is emailed automatically; the printable downloads right here.
+    document.querySelectorAll('form[data-sub]').forEach(function(f){
+      var t0=Date.now(), done=f.querySelector('.sub-done'), msg=f.querySelector('.lead-msg');
+      var src=f.getAttribute('data-sub'), q=/[?&]src=([a-z0-9-]{1,20})/.exec(location.search); if(q) src=(src+'-'+q[1]).slice(0,60);
+      function show(again){ f.classList.add('is-done'); if(done){done.hidden=false;} msg.textContent=again?'You’re already signed up. Here’s your printable again:':'Dankie! You’re signed up. Your printable is ready:'; }
+      try{ if(localStorage.getItem('ks-sub')==='1') show(true); }catch(x){}
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var em=f.querySelector('input[name=email]'), ok=f.querySelector('input[name=consent]'), hp=f.querySelector('input[name=website]'), btn=f.querySelector('button[type=submit]');
+        var v=(em.value||'').trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.textContent='Please enter a valid email address.';em.setAttribute('aria-invalid','true');em.focus();return;}
+        em.removeAttribute('aria-invalid');
+        if(!ok.checked){msg.textContent='Please tick the box to get Woord van die Week and the printable.';ok.focus();return;}
+        btn.disabled=true; msg.textContent='Signing you up…';
+        fetch('https://kleinspan-api.holowise.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:v,consent:true,src:src,website:hp?hp.value:'',ms:Date.now()-t0}),credentials:'omit'})
+          .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw j;return j;});})
+          .then(function(){f.reset();try{localStorage.setItem('ks-sub','1');}catch(x){} show(false); var a=done&&done.querySelector('a'); if(a) a.focus();})
+          .catch(function(j){msg.textContent=(j&&j.error==='slow_down')?'Too many tries. Please wait a minute and try again.':(j&&j.error==='bad_email')?'Please check your email address.':'Sorry, that didn’t work. Please try again in a moment.';})
+          .then(function(){btn.disabled=false;});
+      });
+    });
     // anonymous funnel count: a click into the course. Sends only the event name. No cookies, no IDs.
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
