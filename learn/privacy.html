@@ -28,7 +28,7 @@
 <h2>What we don’t do</h2>
 <ul>
 <li>No advertising, no tracking cookies, no third-party cookies, and no social features.</li>
-<li><strong>Analytics:</strong> we use Cloudflare Web Analytics to count visits. It doesn’t use cookies or local storage and doesn’t build a profile of you. It records things like the page viewed, the referring site, browser type and approximate country, and we only see totals. The app also adds 1 to a few daily totals, such as “a lesson was finished”, “the Plus page was opened” or “an account was created”. Only the step’s name and the date are stored: no cookies, no IP address, no device ID and nothing about you or your child.</li>
+<li><strong>Analytics:</strong> we use Cloudflare Web Analytics to count visits. It doesn’t use cookies or local storage and doesn’t build a profile of you. It records things like the page viewed, the referring site, browser type and approximate country, and we only see totals. The app also adds 1 to a few daily totals, such as “a lesson was finished”, “the Plus page was opened”, “an account was created”, “lesson 1 was started” or “someone left lesson 1 at step 3” (so we can see which steps are too hard or too long). Only the step’s name and the date are stored: no cookies, no IP address, no device ID and nothing about you or your child.</li>
 <li>We don’t sell or share personal information, and we don’t use it for marketing.</li>
 </ul>
 
@@ -46,7 +46,7 @@
 <p>Your IP address is used briefly to rate-limit reports, as with other requests, and isn’t stored with the report. If you’re offline, the report waits on your device and sends itself when you’re back online. We read reports to fix and improve the course, and delete them once they’ve been dealt with and are no longer needed. You can ask us to delete a report, or the email in it, at any time. Deleting your account also deletes any report that carries the same email address.</p>
 
 <h2 id="hettie">Hettie, the AI teacher (beta)</h2>
-<p>Hettie is an optional AI chat teacher, being introduced in stages. When you chat with her, we send your message, the last few messages of the chat, the profile’s display name, its level and some lesson progress (such as the current lesson and words you often get wrong) to an AI provider so it can write a reply. For Beginner to Graad 3 that’s Cloudflare Workers AI. For Graad 4 to 12 it’s Anthropic (Claude), and a second check of your Afrikaans also goes to Anthropic. We never send your email address or payment details.</p>
+<p>Hettie is an optional AI chat teacher, being introduced in stages. When you chat with her, we send your message, the last few messages of the chat, the profile’s level and some lesson progress (such as the current lesson and words you often get wrong) to an AI provider so it can write a reply. For Beginner to Graad 3 that’s Cloudflare Workers AI. For Graad 4 to 12 it’s Anthropic (Claude), and a second check of your Afrikaans also goes to Anthropic. We never send your email address or payment details, and we don’t send the profile’s name: before anything goes to the AI provider, names saved in your profiles are replaced with “[naam]”, and email addresses and phone numbers typed into the chat are masked.</p>
 <ul>
 <li><strong>We don’t store your chats.</strong> The conversation stays in your browser until you close the tab or tap “Clear chat”.</li>
 <li>We keep only a daily count of chats and the AI usage per account (to apply the daily limits), a shared cache of lesson introductions and mistake explanations that contain no learner text, and anonymous thumbs-up/down counts.</li>
@@ -58,6 +58,10 @@
 
 <h2>How we use it</h2>
 <p>Only to run the app: sign you in, keep your account safe, sync your progress across your devices, help you get back in if you forget your password, manage your subscription, and let Hettie answer you if you chat with her. Reports you send are used to fix and improve the course, and an email you add to one only to reply.</p>
+
+<h2 id="delete-account">Delete your account</h2>
+<p><strong>In the app (website or Android app):</strong> sign in, open <strong>Account</strong>, choose <strong>Delete account and all data</strong> and type your password to confirm. If you have Kleinspan Plus, the subscription is cancelled first. Then your account, all its profiles and their progress, your sign-in records, and any reports, newsletter sign-up or <span lang="af">Woord van die Week</span> subscription under the same email are deleted straight away. It can’t be undone.</p>
+<p><strong>Can’t sign in?</strong> Use your recovery code (“Forgot password?” on the sign-in screen) to choose a new password, or email <a href="mailto:lekkerman@allesafrikaans.com?subject=Delete%20my%20Kleinspan%20account">lekkerman@allesafrikaans.com</a> from the email address on the account and ask us to delete it. We’ll confirm once it’s done. You can also delete a single profile under Account without deleting the whole account.</p>
 
 <h2>How long we keep it</h2>
 <p>Until you delete a profile or your account. Deleting is immediate and permanent on our database. Expired sign-in tokens are removed automatically.</p>
