@@ -52,8 +52,24 @@
     const xp = ev.filter((e) => e[4] === t).reduce((a, e) => a + (e[2] || 0), 0);
     const lastLesson = [...ev].reverse().find((e) => /^[a-z]/.test(e[1]) && !['rv', 'fz'].includes(e[1]));
     const lastWrong = Object.entries(srs).filter(([, r]) => r[2] > 0 && r[3]).sort((a, b) => b[1][3] - a[1][3])[0];
-    return { child: cid && cid !== 'guest' ? cid : undefined, level: S.get('level', 'beginner'), lesson: st.lesson || (lastLesson && lastLesson[1]) || undefined,
+    return { level: S.get('level', 'beginner'), lesson: st.lesson || (lastLesson && lastLesson[1]) || undefined,
       trouble, today: { due, streak, goal: pf.goal || 20, xp, next: nextLesson(ev) }, lastWrong: lastWrong ? lastWrong[0] : null };
+  }
+
+  /* Privacy: Hettie never gets a learner's name. Profile names on this device are swapped for "[naam]" before anything is sent
+     (the Worker masks them again, plus emails and phone numbers). What the learner sees in the chat stays as they typed it. */
+  const SHORT = new Set(['ek', 'jy', 'hy', 'sy', 'ons', 'u', 'is', 'die', 'en', 'nie', 'wat', 'was', 'het', 'om', 'in', 'op', 'na', 'of', 'te', 'so', 'ja', 'nee', 'my', 'me', 'we', 'he', 'she', 'i', 'a', 'the', 'and', 'an', 'to']);
+  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function noNames(text) {
+    let t = String(text || '');
+    const names = (S.get('children', []) || []).map((c) => String((c && c.name) || '').trim()).filter(Boolean);
+    for (const nm of names) {
+      if (nm.length < 2 || SHORT.has(nm.toLowerCase())) continue;
+      for (const w of [nm, ...nm.split(/\s+/).filter((x) => x.length >= 2 && !SHORT.has(x.toLowerCase()))]) {
+        try { t = t.replace(new RegExp(`(^|[^\\p{L}\\p{N}])${reEsc(w)}(?=$|[^\\p{L}\\p{N}])`, 'giu'), '$1[naam]'); } catch {}
+      }
+    }
+    return t;
   }
 
   let course = null;                                // the app's course.json (already cached): only used to find the next lesson
@@ -205,8 +221,9 @@
     const history = hist.get().filter((m) => !m.sys).slice(-8).map((m) => ({ r: m.r, t: m.t }));
     push({ r: 'u', t: shown || text }); render(); ta.value = ''; ta.style.height = '';
     typing(true);
-    const body = { mode, message: mode === 'chat' ? text : '', level: L.level, lesson: mode === 'plan' ? undefined : L.lesson, trouble: L.trouble, child: L.child,
-      today: mode === 'plan' ? L.today : undefined, history: mode === 'chat' ? history : [], ...extra };
+    const body = { mode, message: mode === 'chat' ? noNames(text) : '', level: L.level, lesson: mode === 'plan' ? undefined : L.lesson, trouble: L.trouble,
+      today: mode === 'plan' ? L.today : undefined, history: mode === 'chat' ? history.map((m) => ({ r: m.r, t: noNames(m.t) })) : [], ...extra };
+    if (body.mistake && body.mistake.answer) body.mistake = { ...body.mistake, answer: noNames(body.mistake.answer) };
     try {
       const j = await api('POST', '/hettie/chat', body);
       typing(false); push({ r: 'h', t: j.reply, mode }); render(); bob();
