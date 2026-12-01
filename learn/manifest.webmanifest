@@ -1,9 +1,9 @@
 {
-  "name": "Kleinspan Leer",
+  "name": "Kleinspan – Leer Afrikaans met Hettie",
   "short_name": "Kleinspan",
   "description": "Leer Afrikaans met Hettie: short daily Afrikaans lessons from a free Beginner level to Graad 12, every word spoken in Afrikaans.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/learn/",
+  "scope": "/learn/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F6EFE3",
@@ -41,7 +41,7 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./",
+  "id": "/learn/",
   "categories": [
     "education"
   ],
@@ -58,5 +58,6 @@
         }
       ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
