@@ -839,3 +839,13 @@ b.plain{font-weight:700}
   .lesson-top.has-explain .fb-btn{grid-column:1;grid-row:2;justify-self:start;width:44px;height:44px;min-width:44px}
   .lesson-top.has-explain .fb-btn .icon{width:20px;height:20px}
 }
+/* practice plan (onboarding) */
+.plan-days{border:0;margin:6px 0 0;padding:0}
+.plan-days legend{font-weight:700;margin-bottom:8px}
+.plan-chips{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.plan-chip{min-height:48px;border-radius:var(--r);background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset,var(--press);font-weight:700;color:var(--c-ink)}
+.plan-chip.on{box-shadow:0 0 0 3px var(--c-ok) inset;background:color-mix(in srgb,var(--c-ok) 14%,var(--c-card))}
+.plan-chip:active{transform:translateY(3px)}
+.plan-time{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
+.plan-time input{min-height:44px;padding:6px 10px;border-radius:var(--r);border:2px solid var(--c-line);background:var(--c-card);color:var(--c-ink);font:inherit}
+.onboard .footer-cta .in{display:flex;flex-direction:column;gap:8px}
