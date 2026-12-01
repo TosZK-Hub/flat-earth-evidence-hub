@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.allesafrikaans.kleinspan",
+      "sha256_cert_fingerprints": [
+        "65:78:7B:13:89:4E:5B:06:6B:D9:93:05:5C:4F:21:89:44:28:09:1A:DD:C4:EE:50:CC:51:11:A2:CF:1D:8B:CC"
+      ]
+    }
+  }
+]
