@@ -84,4 +84,4 @@ html.hh-lock,html.hh-lock body{overflow:hidden}
 :root[data-motion=less] .hh-panel{transition:none!important}
 @media (forced-colors:active){.hh-msg p,.hh-chip,.hh-fab,.hh-form textarea{border:1px solid CanvasText}}
 
-.hh-beta{display:inline-block;vertical-align:middle;margin-left:6px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2E2A26;background:#EBCB97;padding:2px 7px;border-radius:999px;line-height:1.4}
+.hh-ttl .hh-beta{display:inline-block;width:auto;vertical-align:middle;margin-left:6px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2E2A26;background:#EBCB97;padding:2px 7px;border-radius:999px;line-height:1.4}
