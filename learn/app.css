@@ -849,3 +849,15 @@ b.plain{font-weight:700}
 .plan-time{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
 .plan-time input{min-height:44px;padding:6px 10px;border-radius:var(--r);border:2px solid var(--c-line);background:var(--c-card);color:var(--c-ink);font:inherit}
 .onboard .footer-cta .in{display:flex;flex-direction:column;gap:8px}
+
+/* beginner audit (8 Dec 2026): the lesson-complete actions stay on screen, Plus page free/paid clarity, level preview, Graad note */
+.celebrate .cel-actions{position:sticky;bottom:0;z-index:3;background:var(--c-bg);padding:12px 0 calc(10px + env(safe-area-inset-bottom));margin-top:6px;box-shadow:0 -14px 14px -10px var(--c-bg)}
+.free-keeps{margin:16px 0;padding:14px;border-radius:var(--r);background:color-mix(in srgb,var(--c-ok) 10%,var(--c-card));box-shadow:0 0 0 2px var(--c-line) inset;text-align:left}
+.free-keeps h2{font-size:1.05rem;margin:0 0 4px}
+.free-keeps p{margin:0;font-size:.93rem}
+.lvl-peek{margin:12px 0;padding:14px;border-radius:var(--r);background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset;text-align:left}
+.lvl-peek h2{font-size:1.05rem;margin:0 0 8px}
+.lvl-peek h2 .en{display:block;font-size:.85rem;font-weight:600}
+.lvl-peek ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.93rem}
+.graad-note{margin:12px auto 0;max-width:34em;font-size:.88rem;color:var(--c-soft);text-align:center}
+html.ks-twa .plus-sell{display:none!important}
