@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.allesafrikaans.kleinspan",
       "sha256_cert_fingerprints": [
-        "65:78:7B:13:89:4E:5B:06:6B:D9:93:05:5C:4F:21:89:44:28:09:1A:DD:C4:EE:50:CC:51:11:A2:CF:1D:8B:CC"
+        "65:78:7B:13:89:4E:5B:06:6B:D9:93:05:5C:4F:21:89:44:28:09:1A:DD:C4:EE:50:CC:51:11:A2:CF:1D:8B:CC",
+        "86:29:55:EC:AD:74:FE:53:F5:E3:08:45:2E:E1:6B:70:F7:F3:5A:64:58:27:A2:D3:2E:3F:33:64:DF:23:D8:CB"
       ]
     }
   }
