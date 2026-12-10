@@ -1,7 +1,7 @@
 /* Kleinspan Leer service worker: offline lessons. Same-origin GETs only; the API is never cached. */
-const V = 'ks-learn-b6801f08b1';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'tokens.css', 'fonts.css', 'course.json', 'intros.json', 'audio/ui.json', 'audio/u1.json', 'manifest.webmanifest', 'icon.svg', 'privacy.html',
-  'wordmark.svg', 'hero-hettie.svg', 'imgpack/core.json', 'imgpack/u1.json',
+const V = 'ks-learn-7a3e548c94';
+const CORE = ['./', 'index.html', 'app.css', 'app.js', 'tokens.css', 'fonts.css', 'course.json', 'intros.json', 'audio/ui.json', 'audio/g00u03.json', 'manifest.webmanifest', 'icon.svg', 'privacy.html',
+  'wordmark.svg', 'hero-hettie.svg', 'imgpack/core.json', 'imgpack/g00u03.json',
   'woorde.json', 'launch.json', 'hettie.js', 'hettie.css', 'twa.js', 'offline.html'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

@@ -893,3 +893,42 @@ b.plain{font-weight:700}
 .lvl-peek ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.93rem}
 .graad-note{margin:12px auto 0;max-width:34em;font-size:.88rem;color:var(--c-soft);text-align:center}
 html.ks-twa .plus-sell{display:none!important}
+
+/* Beginner redo (Dec 2026): picture-label match, speech bubbles, mini-dialogue role-play */
+.no-audio{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;color:var(--c-soft);background:color-mix(in srgb,var(--c-gold) 16%,transparent);border-radius:999px;padding:2px 8px}
+.lbl-ex{display:grid;gap:12px}
+.lbl-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbl-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:var(--r);background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset,0 3px 0 var(--c-line);border:0;color:inherit;cursor:pointer;touch-action:manipulation}
+.lbl-card .lp{width:100%;aspect-ratio:1;display:block}.lbl-card .lp img{width:100%;height:100%;object-fit:contain}
+.lbl-card .lslot{min-height:36px;width:100%;border-radius:12px;border:2px dashed var(--c-line);display:flex;align-items:center;justify-content:center;font-family:var(--f-school);font-weight:700;font-size:1.05rem;color:var(--c-ink)}
+.lbl-card.done{box-shadow:0 0 0 3px var(--c-ok) inset,0 3px 0 var(--c-ok)}.lbl-card.done .lslot{border:0;background:color-mix(in srgb,var(--c-ok) 16%,transparent)}
+.lbl-card.bad,.lbl-chip.bad{animation:shake .35s}
+.lbl-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-bottom:110px}
+.lbl-chip{font-family:var(--f-school);font-size:1.05rem;touch-action:none;user-select:none}
+.lbl-chip.sel{box-shadow:0 0 0 3px var(--u,var(--c-ok)) inset;transform:translateY(-2px)}
+.lbl-chip.used{visibility:hidden}.lbl-chip.lifting{opacity:.35}
+.lbl-ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) scale(1.06);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.lbl-help{text-align:center;margin:0}
+.scene-bg{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;max-height:34vh;margin:0 auto 10px;width:100%}
+.scene-bg img{width:100%;height:100%;object-fit:cover;display:block}.scene-bg.small{max-height:22vh}
+.scene-set{margin:0 0 8px;color:var(--c-soft);font-size:.92rem;text-align:center}
+.chat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chat .line,.sb{display:flex;gap:8px;align-items:flex-end;animation:rise .3s ease-out}
+.chat .line.me,.sb.me{flex-direction:row-reverse}
+.av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--c-card);box-shadow:0 0 0 2px var(--c-line)}.av img{width:100%;height:100%;object-fit:cover}
+.bub,.sb-b{max-width:78%;padding:9px 12px;border-radius:18px;background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset;display:flex;flex-direction:column;gap:2px}
+.line.them .bub,.sb.them .sb-b{border-bottom-left-radius:6px}
+.line.me .bub,.sb.me .sb-b{border-bottom-right-radius:6px;background:color-mix(in srgb,var(--u,var(--c-ok)) 18%,var(--c-card))}
+.bub .nm,.sb-b .nm{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--c-soft)}
+.say-line{all:unset;cursor:pointer;font-family:var(--f-school);font-weight:700;font-size:1.12rem;color:var(--c-ink)}
+.say-line:focus-visible{outline:3px solid var(--c-ok);outline-offset:2px;border-radius:6px}
+.say-line.playing{text-decoration:underline;text-decoration-color:var(--c-ok);text-decoration-thickness:3px}
+.bub .en,.sb-b .en{font-size:.85rem;color:var(--c-soft)}
+.scene-pick{margin-top:12px;padding-bottom:110px}.scene-pick .cue{margin:0 0 8px;font-size:.95rem}.scene-pick .cue b{color:var(--c-ink);margin-right:4px;border-bottom:3px solid var(--u,var(--c-ok))}
+.scene-pick .opt.text{min-height:56px;font-size:1.1rem}
+.sb-ex{display:grid;gap:12px;padding-bottom:110px}
+.sb-b.big{max-width:84%}.sb-line{margin:0;font-family:var(--f-school);font-weight:700;font-size:1.3rem;line-height:1.5}
+.blank.wide{display:inline-block;min-width:8em}
+.sb.me.said .sb-b{box-shadow:0 0 0 3px var(--c-ok) inset}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chat .line,.sb{animation:none}}
