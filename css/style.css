@@ -291,3 +291,10 @@ main,.site-foot{overflow-x:clip}
 .printable-pages{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
 .printable-pages img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:var(--ks-shadow);background:#F6EFE3}
 .printable-pages figcaption{font-size:.9rem;color:var(--ks-ink-soft);margin-top:6px;text-align:center}
+
+/* Beta pill next to the header wordmark */
+.beta-pill{display:inline-flex;align-items:center;flex:none;margin-left:-8px;padding:3px 9px 2px;border-radius:999px;border:1.5px solid var(--ks-protea-deep);color:var(--ks-protea-deep);background:color-mix(in srgb,var(--ks-protea-tint) 45%,transparent);font-family:var(--ks-font-text);font-weight:800;font-size:.72rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.beta-pill .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:860px){.beta-pill{margin-left:-10px}}
+@media (max-width:380px){.beta-pill{padding:2px 7px 1px;font-size:.66rem}}
+@media (max-width:440px){.bar{gap:8px}.bar .logo{width:104px}.beta-pill{margin-left:-2px;padding:2px 7px 1px;font-size:.66rem}}
