@@ -932,3 +932,16 @@ html.ks-twa .plus-sell{display:none!important}
 .sb.me.said .sb-b{box-shadow:0 0 0 3px var(--c-ok) inset}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chat .line,.sb{animation:none}}
+
+/* Beta pill and dismissible beta note */
+.beta-pill{display:inline-flex;align-items:center;flex:none;padding:2px 8px 1px;border-radius:999px;border:1.5px solid var(--c-brand-deep);color:var(--c-brand-deep);background:var(--c-card);font-weight:800;font-size:.68rem;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.wm-row{display:inline-flex;align-items:center;gap:8px}
+.top .beta-pill{margin-left:-2px}
+.top .beta-note{margin:2px 0 10px}
+.beta-note{display:flex;align-items:center;gap:10px;background:var(--c-card);border-radius:var(--r);box-shadow:0 0 0 2px var(--c-line) inset;padding:8px 6px 8px 12px;margin:12px 0 0}
+.beta-note p{flex:1;margin:0;font-size:.9rem;line-height:1.4}
+.beta-note .beta-fb{display:inline;padding:0;font:inherit;font-weight:800;color:var(--c-brand-deep);text-decoration:underline;text-underline-offset:2px;background:none;border:0;cursor:pointer}
+.beta-note .beta-x{flex:none;width:40px;height:40px;min-width:40px}
+@media (max-width:420px){.top .beta-pill{padding:2px 6px 1px;font-size:.62rem}.beta-note{gap:8px;padding:8px 4px 8px 10px}.beta-note p{font-size:.86rem}}
+@media (max-width:379px){.top .row>.beta-pill{display:none}}
+.beta-note p .beta-pill{margin-right:4px;vertical-align:1px}

@@ -1,5 +1,5 @@
 /* Kleinspan Leer service worker: offline lessons. Same-origin GETs only; the API is never cached. */
-const V = 'ks-learn-8cc68f1c42';
+const V = 'ks-learn-c271595e01';
 const CORE = ['./', 'index.html', 'app.css', 'app.js', 'tokens.css', 'fonts.css', 'course.json', 'intros.json', 'audio/ui.json', 'audio/g00u03.json', 'manifest.webmanifest', 'icon.svg', 'privacy.html',
   'wordmark.svg', 'hero-hettie.svg', 'imgpack/core.json', 'imgpack/g00u03.json',
   'woorde.json', 'launch.json', 'hettie.js', 'hettie.css', 'twa.js', 'offline.html'];
