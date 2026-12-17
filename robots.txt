@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /learn-redo/
+Disallow: /learn-preview/
 Sitemap: https://leer.allesafrikaans.com/sitemap.xml
