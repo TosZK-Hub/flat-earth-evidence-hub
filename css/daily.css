@@ -527,3 +527,10 @@ summary:focus-visible{outline-offset:2px}
   .acct-btn{margin-left:auto;padding:0 12px;font-size:.84rem}
   .acct-btn+.theme-btn{margin-left:0}
 }
+
+/* Free handbook sample link on /pakke/ (2026-12-18) */
+.pk-sample{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;margin:2px 0 0!important}
+.pk-sample-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 0;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.pk-sample-link::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0 5-5m-5 5-5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0 5-5m-5 5-5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat}
+.pk-sample-link:hover{text-decoration-thickness:2.5px}
+.pk-sample span{font-size:.84rem;color:var(--muted)}
