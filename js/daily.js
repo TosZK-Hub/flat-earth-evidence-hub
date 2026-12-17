@@ -35,7 +35,7 @@
   var blobs={};
   function blobURL(url){ if(!blobs[url]) blobs[url]=getJSON(url).then(function(j){return URL.createObjectURL(toBlob(j.b64,j.type))}).catch(function(e){delete blobs[url];throw e}); return blobs[url]; }
   var lessonData=null; try{lessonData=JSON.parse(($('#lesson-data')||{}).textContent||'null')}catch(e){}
-  function clipSrc(id){ return getJSON(lessonData.pack).then(function(p){ var b=p.clips[id]; if(!b) throw new Error('clip'); return 'data:'+(p.type||'audio/mpeg')+';base64,'+b; }); }
+  function clipSrc(id){ var pk=(lessonData.packExt&&id.indexOf('x_')===0)?lessonData.packExt:lessonData.pack; return getJSON(pk).then(function(p){ var b=p.clips[id]; if(!b) throw new Error('clip'); return 'data:'+(p.type||'audio/mpeg')+';base64,'+b; }); }
   if(lessonData&&lessonData.pack){ var warm=function(){getJSON(lessonData.pack).catch(function(){})}; if('requestIdleCallback' in window) requestIdleCallback(warm,{timeout:2500}); else setTimeout(warm,1200); }
 
   /* ---------- tap-to-hear ---------- */
@@ -84,10 +84,10 @@
   function initPractice(root){
     var box=$('[data-practice]',root); if(!box||box._b) return; box._b=1;
     var data; try{data=JSON.parse($('#lesson-data').textContent)}catch(e){return}
-    var items=data.items, hettie=data.hettie;
+    var ext=box.hasAttribute('data-pool-ext'), items=ext?data.items.concat(data.ext||[]):data.items, hettie=data.hettie, NQ=ext?8:6;
     var qAu=new Audio();
     function build(){
-      var picks=shuffle(items).slice(0,Math.min(6,items.length));
+      var picks=shuffle(items).slice(0,Math.min(NQ,items.length));
       return picks.map(function(it,i){
         var others=shuffle(items.filter(function(x){return x!==it})).slice(0,2);
         var listen=i%2===0;
@@ -123,7 +123,7 @@
       var msg=score===qs.length?'Perfect score. Baie goed!':score>=qs.length-2?'Nearly there. One more round?':'Good start. Play the words again and have another go.';
       box.innerHTML='<div class="prac-done"><img src="'+hettie+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p><button class="btn" type="button" data-again>Try again with new questions</button></div>';
       $('[data-again]',box).addEventListener('click',start);
-      pmark('practice'); showMomentum(box,'practice');
+      if(!ext){ pmark('practice'); showMomentum(box,'practice'); }
     }
     start();
   }
@@ -165,13 +165,14 @@
   var lessonsIdx=null; try{lessonsIdx=JSON.parse(($('#ks-lessons')||{}).textContent||'null')}catch(e){}
   var SLUG=lessonData&&lessonData.slug;
   function pget(){ try{ var p=JSON.parse(localStorage.getItem(PK)||'{}'); return p&&typeof p==='object'?p:{} }catch(e){ return {} } }
-  function pcount(e){ var n=0; STEPS.forEach(function(k){ if(e&&e[k]) n++ }); return n }
+  function stepsOf(s){ var l=lessonsIdx&&s&&lessonsIdx.l[s]; return (l&&l.st)||STEPS }
+  function pcount(e,s){ var n=0; stepsOf(s).forEach(function(k){ if(e&&e[k]) n++ }); return n }
   function pmark(k){
     if(!SLUG) return; var p=pget(), e=p[SLUG]||{}; if(e[k]) return;
-    var before=pcount(e); e[k]=Date.now(); p[SLUG]=e;
+    var before=pcount(e,SLUG), NS=stepsOf(SLUG).length; e[k]=Date.now(); p[SLUG]=e;
     try{ localStorage.setItem(PK,JSON.stringify(p)) }catch(x){}
     paintJump();
-    if(before<STEPS.length&&pcount(e)===STEPS.length) setTimeout(function(){ toast('Lesson complete! Baie goed.'+(nextTitle()?' Next up: '+nextTitle():''), nextTitle()?'Next lesson':null, function(){ location.href='/les/'+nextSlug()+'/' }, 6000) },900);
+    if(before<NS&&pcount(e,SLUG)===NS) setTimeout(function(){ toast('Lesson complete! Baie goed.'+(nextTitle()?' Next up: '+nextTitle():''), nextTitle()?'Next lesson':null, function(){ location.href='/les/'+nextSlug()+'/' }, 6000) },900);
   }
   function nextSlug(){ if(!lessonsIdx||!SLUG) return null; var o=lessonsIdx.order, i=o.indexOf(SLUG); return o[(i+1)%o.length] }
   function nextTitle(){ var n=nextSlug(); return n&&lessonsIdx.l[n]?lessonsIdx.l[n].t:'' }
@@ -184,12 +185,12 @@
   function paintCards(){
     var p=pget(), started=0, done=0;
     $$('[data-lesson][data-slug]').forEach(function(c){
-      var n=pcount(p[c.getAttribute('data-slug')]), t=$('[data-ptick]',c); if(!t) return;
-      if(n===STEPS.length){ t.hidden=false; t.className='ptick done'; t.textContent='✓ Done' }
-      else if(n>0){ t.hidden=false; t.className='ptick'; t.textContent='Started · '+n+'/4' }
+      var cs=c.getAttribute('data-slug'), L4=stepsOf(cs).length, n=pcount(p[cs],cs), t=$('[data-ptick]',c); if(!t) return;
+      if(n===L4){ t.hidden=false; t.className='ptick done'; t.textContent='✓ Done' }
+      else if(n>0){ t.hidden=false; t.className='ptick'; t.textContent='Started · '+n+'/'+L4 }
       else t.hidden=true;
     });
-    if(lessonsIdx){ lessonsIdx.order.forEach(function(s){ var n=pcount(p[s]); if(n>0) started++; if(n===STEPS.length) done++; }); }
+    if(lessonsIdx){ lessonsIdx.order.forEach(function(s){ var n=pcount(p[s],s); if(n>0) started++; if(n===stepsOf(s).length) done++; }); }
     $$('[data-prog-summary]').forEach(function(el){
       if(!started){ el.hidden=true; return }
       el.hidden=false; el.textContent='✓ Your progress: '+started+' of '+lessonsIdx.order.length+' lessons started'+(done?', '+done+' done':'');
@@ -198,14 +199,14 @@
     if(r&&lessonsIdx){
       var last=null; try{ last=localStorage.getItem('ks.daily.last') }catch(e){}
       if(last&&lessonsIdx.l[last]){
-        var n=pcount(p[last]), target=last, label;
-        if(n===STEPS.length){ var o=lessonsIdx.order; target=null; for(var i=1;i<=o.length;i++){ var c=o[(o.indexOf(last)+i)%o.length]; if(pcount(p[c])<STEPS.length){ target=c; break } } }
+        var n=pcount(p[last],last), target=last, label;
+        if(n===stepsOf(last).length){ var o=lessonsIdx.order; target=null; for(var i=1;i<=o.length;i++){ var c=o[(o.indexOf(last)+i)%o.length]; if(pcount(p[c],c)<stepsOf(c).length){ target=c; break } } }
         if(target){
           var L=lessonsIdx.l[target];
           label=target===last?'Welcome back! Pick up where you left off: ':'Welcome back! Next for you: ';
           r.innerHTML=''; r.appendChild(document.createTextNode(label));
           var a=document.createElement('a'); a.href='/les/'+target+'/'; a.lang='af'; a.textContent=L.t; r.appendChild(a);
-          var extra=target===last?(n?' ('+n+' of 4 steps done)':''):(L.a==='club'?' (Family Club)':' (free)');
+          var extra=target===last?(n?' ('+n+' of '+stepsOf(last).length+' steps done)':''):(L.a==='club'?' (Family Club)':' (free)');
           r.appendChild(document.createTextNode(extra)); r.hidden=false;
         }
       }
@@ -270,7 +271,7 @@
     var holder=document.createElement('div'); holder.appendChild(tpl.content.cloneNode(true));
     var card=$('[data-momentum-card]',holder);
     $('[data-m-kicker]',card).textContent=why==='sheet'?'Worksheet on its way · Lekker!':'Practice done · Mooi so!';
-    var e=pget()[SLUG]||{}; if(pcount(e)===STEPS.length) $('[data-m-h]',card).textContent='Lesson complete! Ready for the next one?';
+    var e=pget()[SLUG]||{}; if(pcount(e,SLUG)===stepsOf(SLUG).length) $('[data-m-h]',card).textContent='Lesson complete! Ready for the next one?';
     if(isMember){ var mc=$('.m-club',card); if(mc) mc.remove(); }
     anchor.parentNode.insertBefore(card,anchor.nextSibling);
   }
