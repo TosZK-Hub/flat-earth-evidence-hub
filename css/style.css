@@ -298,3 +298,55 @@ main,.site-foot{overflow-x:clip}
 @media (max-width:860px){.beta-pill{margin-left:-10px}}
 @media (max-width:380px){.beta-pill{padding:2px 7px 1px;font-size:.66rem}}
 @media (max-width:440px){.bar{gap:8px}.bar .logo{width:104px}.beta-pill{margin-left:-2px;padding:2px 7px 1px;font-size:.66rem}}
+
+/* ===== Polish pass 2026-12-18: bring guide pages into the daily design system ===== */
+:root{--ks-paper:#FBF8F3;--ks-paper-2:#F4EEE5;--ks-card:#FFFFFF;--ks-ink:#1F1D1A;--ks-ink-soft:#5F5850;--ks-line:rgba(31,29,26,.12);--ks-protea-deep:#A8455E;--ks-rose-ink:#8E3550;--ks-pink-soft:#FBE6EA;--ks-shadow:0 1px 2px rgba(31,29,26,.05),0 8px 24px rgba(31,29,26,.06)}
+[data-theme="dark"]{--ks-paper:#161412;--ks-paper-2:#1E1B18;--ks-card:#23201C;--ks-ink:#F3EDE4;--ks-ink-soft:#BDB3A6;--ks-line:rgba(243,237,228,.14);--ks-protea-deep:#F2A3B5;--ks-rose-ink:#F6B9C7;--ks-pink-soft:#2E1F23;--ks-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+body::before{display:none}
+html{overflow-x:clip}
+.kicker{color:var(--ks-rose-ink)}
+[data-theme="dark"] .kicker{color:var(--ks-rose-ink)}
+.skip:focus{z-index:30}
+:focus-visible{outline:3px solid var(--ks-protea-deep);outline-offset:3px;border-radius:6px}
+
+/* header (shared with daily pages) */
+.d-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ks-paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ks-line)}
+.d-bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.d-logo{display:inline-flex;color:var(--ks-ink);width:118px;flex:none}
+.d-logo svg{width:100%;height:auto}
+.d-nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.d-nav a{color:var(--ks-ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;border:1.5px solid transparent;transition:background .15s,border-color .15s}
+.d-nav a:hover{background:var(--ks-paper-2)}
+.d-nav a[aria-current=page]{background:var(--ks-pink-soft);color:var(--ks-rose-ink)}
+.d-nav a.club{border-color:var(--ks-ink)}
+.theme-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--ks-line);background:var(--ks-card);color:var(--ks-ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s}
+.theme-btn:hover{border-color:var(--ks-ink)}
+.theme-btn svg{width:18px;height:18px}
+@media (max-width:719px){
+  .d-bar{flex-wrap:wrap;gap:4px 10px;padding-top:6px;min-height:0}
+  .d-logo{width:100px}
+  .theme-btn{margin-left:auto}
+  .d-nav{order:3;width:100%;margin:2px 0 10px;gap:6px;justify-content:space-between}
+  .d-nav a{flex:1 1 auto;padding:0 6px;font-size:.86rem;background:var(--ks-paper-2);border-width:1px}
+  .d-nav a.club{border-width:1.5px}
+}
+@media (max-width:374px){.d-nav{gap:4px}.d-nav a{font-size:.78rem;padding:0 4px}}
+
+.beta-pill{display:inline-flex;align-items:center;flex:none;padding:3px 9px 2px;border-radius:999px;border:1.5px solid var(--ks-protea-deep);color:var(--ks-rose-ink);font-weight:700;font-size:.7rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+details{padding:8px 22px}
+summary{padding:10px 0;min-height:44px}
+.guide details{padding:4px 0}
+/* keep going: free lesson, packs, Family Club */
+.ks-next{margin:48px 0 8px;padding:28px 24px;border-radius:var(--ks-radius-l);background:var(--ks-card);border:1px solid var(--ks-line);box-shadow:var(--ks-shadow)}
+.ks-next h2{margin:0 0 6px;font-size:clamp(1.4rem,4.5vw,1.9rem)}
+.ks-next>p{margin:0 0 18px;color:var(--ks-ink-soft)}
+.ks-next-grid{display:grid;gap:12px}
+@media (min-width:760px){.ks-next-grid{grid-template-columns:repeat(3,1fr)}}
+.ks-next a.nx{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:var(--ks-radius);border:1.5px solid var(--ks-line);background:var(--ks-paper);color:var(--ks-ink);text-decoration:none;min-height:44px;transition:border-color .15s,transform .15s}
+.ks-next a.nx:hover{border-color:var(--ks-ink);transform:translateY(-1px)}
+.ks-next a.nx b{font-size:1.05rem}
+.ks-next a.nx span{font-size:.92rem;color:var(--ks-ink-soft)}
+.ks-next a.nx.feat{border-color:var(--ks-protea-deep)}
+@media (prefers-reduced-motion:reduce){.ks-next a.nx{transition:none}.ks-next a.nx:hover{transform:none}}
