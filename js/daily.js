@@ -1,4 +1,4 @@
-/* Daily Afrikaans with Hettie: page behaviour for /, /les/, /lesse/ and /plus/.
+/* Daily Afrikaans with Hettie: page behaviour for /, /les/, /lesse/ and /plus/ (v2: jump bar, progress, share, preview unlock, momentum, handoff).
    Uses the same Kleinspan Worker as /learn/ (read-only /me check, /billing/checkout, /billing/portal).
    No tracking IDs, no cookies. Session token is only read from the ks.session entry /learn/ already stores. */
 (function(){
@@ -47,6 +47,7 @@
     $$('.say',root).forEach(function(b){
       if(b._b) return; b._b=1;
       b.addEventListener('click',function(){
+        if(b.hasAttribute('data-locked')&&!isMember){ lockedTap(); return; }
         var same=cur===b; stopSay(); if(same) return;
         pauseOthers(sayAu);
         cur=b; b.classList.add('playing'); b.setAttribute('aria-pressed','true'); var p=$('.pbtn',b); if(p)p.innerHTML=STOP;
@@ -74,7 +75,7 @@
         var p=reel.play(); if(p&&p.catch) p.catch(function(){ reelFig.classList.add('playing'); if(rcap) rcap.textContent='Tap play to start the reel.'; });
       }).catch(function(){ rp.disabled=false; if(rcap) rcap.textContent='Sorry, the reel didn’t load. Tap to try again.'; });
     });
-    reel.addEventListener('play',function(){reelFig.classList.add('playing'); pauseOthers(reel)});
+    reel.addEventListener('play',function(){reelFig.classList.add('playing'); pauseOthers(reel); pmark('watch');});
   }
 
   /* ---------- practice ---------- */
@@ -122,6 +123,7 @@
       var msg=score===qs.length?'Perfect score. Baie goed!':score>=qs.length-2?'Nearly there. One more round?':'Good start. Play the words again and have another go.';
       box.innerHTML='<div class="prac-done"><img src="'+hettie+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p><button class="btn" type="button" data-again>Try again with new questions</button></div>';
       $('[data-again]',box).addEventListener('click',start);
+      pmark('practice'); showMomentum(box,'practice');
     }
     start();
   }
@@ -135,8 +137,8 @@
     function go(t){ ready().then(function(){ if(t!=null){ var set=function(){au.currentTime=t}; if(au.readyState>=1) set(); else au.addEventListener('loadedmetadata',set,{once:true}); } pauseOthers(au); var p=au.play(); if(p&&p.catch)p.catch(function(){ if(note) note.textContent='Tap play again to start.'; }); }).catch(function(){}); }
     btn.addEventListener('click',function(){ if(au.paused) go(null); else au.pause(); });
     if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting})){ io.disconnect(); getJSON(src).catch(function(){}); } },{rootMargin:'200px'}); io.observe(c); }
-    dlb&&dlb.addEventListener('click',function(){ dlb.disabled=true; getJSON(src).then(function(j){ var a=document.createElement('a'); a.href=URL.createObjectURL(toBlob(j.b64,j.type)); a.download=j.name||'car-ride.mp3'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000); }).catch(function(){ if(note) note.textContent='Sorry, the download didn’t start. Try again.'; }).then(function(){dlb.disabled=false}); });
-    au.addEventListener('play',function(){pauseOthers(au);btn.classList.add('on');btn.setAttribute('aria-label','Pause car-ride audio')});
+    dlb&&dlb.addEventListener('click',function(){ dlb.disabled=true; pmark('car'); getJSON(src).then(function(j){ var a=document.createElement('a'); a.href=URL.createObjectURL(toBlob(j.b64,j.type)); a.download=j.name||'car-ride.mp3'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000); }).catch(function(){ if(note) note.textContent='Sorry, the download didn’t start. Try again.'; }).then(function(){dlb.disabled=false}); });
+    au.addEventListener('play',function(){pauseOthers(au);pmark('car');btn.classList.add('on');btn.setAttribute('aria-label','Pause car-ride audio')});
     au.addEventListener('pause',function(){btn.classList.remove('on');btn.setAttribute('aria-label','Play car-ride audio')});
     function meta(){ if(au.getAttribute('src')&&isFinite(au.duration)&&au.duration>0){seek.max=au.duration;dur.textContent=fmt(au.duration)} }
     au.addEventListener('loadedmetadata',meta); meta();
@@ -148,26 +150,184 @@
   function initAll(root){bindSay(root);initPractice(root);initCar(root)}
   initAll(document);
 
-  /* ---------- Family Club lessons: unlock for members ---------- */
-  var lock=$('[data-club-lock]');
-  if(lock){
+
+  /* ---------- toast ---------- */
+  var toastEl=$('[data-toast]'), toastT;
+  function toast(msg,btnLabel,onBtn,ms){
+    if(!toastEl) return; clearTimeout(toastT);
+    toastEl.innerHTML=''; var s=document.createElement('span'); s.textContent=msg; toastEl.appendChild(s);
+    if(btnLabel){ var b=document.createElement('button'); b.type='button'; b.textContent=btnLabel; b.addEventListener('click',function(){ toastEl.hidden=true; onBtn&&onBtn(); }); toastEl.appendChild(b); }
+    toastEl.hidden=false; toastT=setTimeout(function(){toastEl.hidden=true},ms||3200);
+  }
+
+  /* ---------- local progress (localStorage only, never sent anywhere) ---------- */
+  var PK='ks.daily.progress', STEPS=['watch','practice','car','sheet'];
+  var lessonsIdx=null; try{lessonsIdx=JSON.parse(($('#ks-lessons')||{}).textContent||'null')}catch(e){}
+  var SLUG=lessonData&&lessonData.slug;
+  function pget(){ try{ var p=JSON.parse(localStorage.getItem(PK)||'{}'); return p&&typeof p==='object'?p:{} }catch(e){ return {} } }
+  function pcount(e){ var n=0; STEPS.forEach(function(k){ if(e&&e[k]) n++ }); return n }
+  function pmark(k){
+    if(!SLUG) return; var p=pget(), e=p[SLUG]||{}; if(e[k]) return;
+    var before=pcount(e); e[k]=Date.now(); p[SLUG]=e;
+    try{ localStorage.setItem(PK,JSON.stringify(p)) }catch(x){}
+    paintJump();
+    if(before<STEPS.length&&pcount(e)===STEPS.length) setTimeout(function(){ toast('Lesson complete! Baie goed.'+(nextTitle()?' Next up: '+nextTitle():''), nextTitle()?'Next lesson':null, function(){ location.href='/les/'+nextSlug()+'/' }, 6000) },900);
+  }
+  function nextSlug(){ if(!lessonsIdx||!SLUG) return null; var o=lessonsIdx.order, i=o.indexOf(SLUG); return o[(i+1)%o.length] }
+  function nextTitle(){ var n=nextSlug(); return n&&lessonsIdx.l[n]?lessonsIdx.l[n].t:'' }
+  if(SLUG){ try{ localStorage.setItem('ks.daily.last',SLUG) }catch(e){} }
+  // worksheet: tick and celebrate on any worksheet link (also works inside the unlocked Family Club template)
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-sheet]'); if(!a) return;
+    pmark('sheet'); var sec=a.closest('.sheet'); if(sec) showMomentum(sec,'sheet');
+  });
+  function paintCards(){
+    var p=pget(), started=0, done=0;
+    $$('[data-lesson][data-slug]').forEach(function(c){
+      var n=pcount(p[c.getAttribute('data-slug')]), t=$('[data-ptick]',c); if(!t) return;
+      if(n===STEPS.length){ t.hidden=false; t.className='ptick done'; t.textContent='✓ Done' }
+      else if(n>0){ t.hidden=false; t.className='ptick'; t.textContent='Started · '+n+'/4' }
+      else t.hidden=true;
+    });
+    if(lessonsIdx){ lessonsIdx.order.forEach(function(s){ var n=pcount(p[s]); if(n>0) started++; if(n===STEPS.length) done++; }); }
+    $$('[data-prog-summary]').forEach(function(el){
+      if(!started){ el.hidden=true; return }
+      el.hidden=false; el.textContent='✓ Your progress: '+started+' of '+lessonsIdx.order.length+' lessons started'+(done?', '+done+' done':'');
+    });
+    var r=$('[data-resume]');
+    if(r&&lessonsIdx){
+      var last=null; try{ last=localStorage.getItem('ks.daily.last') }catch(e){}
+      if(last&&lessonsIdx.l[last]){
+        var n=pcount(p[last]), target=last, label;
+        if(n===STEPS.length){ var o=lessonsIdx.order; target=null; for(var i=1;i<=o.length;i++){ var c=o[(o.indexOf(last)+i)%o.length]; if(pcount(p[c])<STEPS.length){ target=c; break } } }
+        if(target){
+          var L=lessonsIdx.l[target];
+          label=target===last?'Welcome back! Pick up where you left off: ':'Welcome back! Next for you: ';
+          r.innerHTML=''; r.appendChild(document.createTextNode(label));
+          var a=document.createElement('a'); a.href='/les/'+target+'/'; a.lang='af'; a.textContent=L.t; r.appendChild(a);
+          var extra=target===last?(n?' ('+n+' of 4 steps done)':''):(L.a==='club'?' (Family Club)':' (free)');
+          r.appendChild(document.createTextNode(extra)); r.hidden=false;
+        }
+      }
+    }
+  }
+  paintCards();
+
+  /* ---------- lesson jump bar: active section + ticks ---------- */
+  var jump=$('[data-jump]'), jumpIn=jump&&$('.jump-in',jump);
+  function paintJump(){
+    if(!jump) return; var e=pget()[SLUG]||{};
+    $$('a[data-k]',jump).forEach(function(a){ var k=a.getAttribute('data-k'); a.classList.toggle('done',!!e[k]); });
+  }
+  if(jump){
+    paintJump();
+    var links=$$('a[data-k]',jump), ticking=false, lastActive=null;
+    function targetFor(k){ if($('[data-club-lock]')&&(k==='practice'||k==='car'||k==='sheet')) return k==='practice'?document.getElementById('unlock'):null; return document.getElementById(k) }
+    function onScroll(){
+      ticking=false; var off=(jump.getBoundingClientRect().bottom||0)+60, act=null;
+      links.forEach(function(a){ var t=targetFor(a.getAttribute('data-k')); if(t&&t.getBoundingClientRect().top<=off) act=a; });
+      if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4&&!act) act=links[links.length-1];
+      if(act!==lastActive){
+        links.forEach(function(a){ a.classList.toggle('active',a===act); if(a===act) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+        lastActive=act;
+        if(act&&jumpIn){ var l=act.offsetLeft-16; if(l<jumpIn.scrollLeft||act.offsetLeft+act.offsetWidth>jumpIn.scrollLeft+jumpIn.clientWidth) jumpIn.scrollTo({left:Math.max(0,l),behavior:'smooth'}); }
+      }
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onScroll) } },{passive:true});
+    if(jumpIn){ var endChk=function(){ jumpIn.classList.toggle('at-end',jumpIn.scrollLeft+jumpIn.clientWidth>=jumpIn.scrollWidth-4) }; jumpIn.addEventListener('scroll',endChk,{passive:true}); endChk(); }
+    onScroll();
+  }
+
+  /* ---------- share (Web Share API, clipboard fallback) ---------- */
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){ var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy')?res():rej() }catch(e){ rej(e) } ta.remove(); });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-share]'); if(!b) return;
+    var url=location.origin+location.pathname, title=document.title, text=(lessonData&&lessonData.share)||'Daily Afrikaans with Hettie';
+    if(navigator.share){ navigator.share({title:title,text:text,url:url}).catch(function(){}); return; }
+    copyText(url).then(function(){ toast('Link copied! Paste it into WhatsApp or Messenger.') },function(){ toast('Copy this link: '+url,null,null,7000) });
+  });
+
+  /* ---------- membership state ---------- */
+  var isMember=false;
+  function setMember(on){
+    isMember=!!on; document.documentElement.classList.toggle('is-member',isMember);
+    if(isMember){
+      $$('.say[data-locked]').forEach(function(b){ b.removeAttribute('data-locked'); b.classList.remove('locked'); var p=$('.pbtn',b); if(p) p.innerHTML=PLAY; b.setAttribute('aria-label',(b.getAttribute('aria-label')||'').replace(' (Family Club)','')); });
+      $$('.phrase.locked').forEach(function(x){ x.classList.remove('locked') });
+      if(jump) $$('a.locked',jump).forEach(function(a){ a.classList.remove('locked') });
+    }
+  }
+  function lockedTap(){
+    toast('That word is part of Family Club.','Unlock with 7 days free',function(){ var u=document.getElementById('unlock'); if(u) u.scrollIntoView({behavior:'smooth'}); },5000);
+  }
+
+  /* ---------- momentum card after practice / worksheet ---------- */
+  function showMomentum(anchor,why){
+    var tpl=$('#momentum-tpl'); if(!tpl||!anchor||anchor._m) return; anchor._m=1;
+    var holder=document.createElement('div'); holder.appendChild(tpl.content.cloneNode(true));
+    var card=$('[data-momentum-card]',holder);
+    $('[data-m-kicker]',card).textContent=why==='sheet'?'Worksheet on its way · Lekker!':'Practice done · Mooi so!';
+    var e=pget()[SLUG]||{}; if(pcount(e)===STEPS.length) $('[data-m-h]',card).textContent='Lesson complete! Ready for the next one?';
+    if(isMember){ var mc=$('.m-club',card); if(mc) mc.remove(); }
+    anchor.parentNode.insertBefore(card,anchor.nextSibling);
+  }
+
+  /* ---------- checkout (same Worker calls as /learn/) + signed-out handoff ---------- */
+  var errMsg=function(e){ return e&&e.code==='offline'?'You look offline. Check your connection and try again.':(e&&e.status===401)?'Your sign-in has expired. Sign in again in the course, then come back here.':'Sorry, checkout didn’t open. Please try again in a moment.' };
+  var ho=$('#handoff'), hoPlan='year';
+  function goSignup(plan){ try{ sessionStorage.setItem('ks.pendPlan',plan); localStorage.setItem('ks.daily.return',location.pathname) }catch(e){} location.href='/learn/#/plus'; }
+  function openHandoff(plan){
+    hoPlan=plan;
+    if(!ho||typeof ho.showModal!=='function'){ goSignup(plan); return; }
+    var p=$('[data-ho-plan]',ho); if(p) p.textContent=plan==='year'?'yearly plan (A$59 a year)':'monthly plan (A$7.99 a month)';
+    try{ ho.showModal() }catch(e){ goSignup(plan); return; }
+    var g=$('[data-ho-go]',ho); if(g) g.focus();
+  }
+  if(ho){
+    $$('[data-ho-close]',ho).forEach(function(b){ b.addEventListener('click',function(){ ho.close() }) });
+    var g=$('[data-ho-go]',ho); g&&g.addEventListener('click',function(){ goSignup(hoPlan) });
+    ho.addEventListener('click',function(e){ if(e.target===ho) ho.close() });
+  }
+  function startCheckout(plan,btn,errEl){
+    var setErr=function(m){ if(errEl) errEl.textContent=m||'' }; setErr('');
+    if(!session()){ openHandoff(plan); return; }
+    btn.disabled=true; var old=btn.textContent; btn.textContent='Opening secure checkout…';
+    api('POST','/billing/checkout',{interval:plan}).then(function(j){
+      if(/^https:\/\/checkout\.stripe\.com\//.test(j.url||'')) location.href=j.url; else throw new Error('billing_error');
+    }).catch(function(e){ setErr(errMsg(e)); btn.disabled=false; btn.textContent=old; });
+  }
+  $$('[data-planpick]').forEach(function(fs){
+    var box=fs.parentNode, btn=$('[data-checkout]',box), note=$('[data-cta-note]',box), err=$('[data-buyerr]',box);
+    var sel=function(){ var c=$('input:checked',fs); return c?c.value:'year' };
+    fs.addEventListener('change',function(){ if(note) note.textContent=sel()==='year'?'After 7 days it’s A$59 a year, unless you cancel before then.':'After 7 days it’s A$7.99 a month, unless you cancel before then.'; });
+    btn&&btn.addEventListener('click',function(){ startCheckout(sel(),btn,err) });
+  });
+
+  /* ---------- Family Club lessons: preview, then unlock for members ---------- */
+  var slot=$('[data-club-slot]'), lock=$('[data-club-lock]');
+  if(lock&&slot){
     var tpl=$('#club-content'), st=$('.lock-status',lock);
-    var unlock=function(){ if(!lock.parentNode) return; var frag=tpl.content.cloneNode(true); var holder=document.createElement('div'); holder.appendChild(frag); lock.parentNode.replaceChild(holder,lock); initAll(holder); };
+    var unlock=function(){ if(!slot.parentNode) return; var frag=tpl.content.cloneNode(true); var holder=document.createElement('div'); holder.className='club-unlocked'; holder.appendChild(frag); slot.parentNode.replaceChild(holder,slot); initAll(holder); setMember(true); paintJump(); if(location.hash&&/^#(practice|car|sheet)$/.test(location.hash)){ var t=document.getElementById(location.hash.slice(1)); t&&t.scrollIntoView(); } };
     if(session()){
       if(st) st.textContent='Checking your Family Club membership…';
       me().then(function(m){
         if(m&&m.plus) return unlock();
         if(!st) return;
-        if(m&&m.signedIn) st.textContent='You’re signed in'+(m.email?' as '+m.email:'')+', but Family Club isn’t active on this account yet.';
-        else st.textContent='';
+        if(m&&m.signedIn) st.textContent='You’re signed in'+(m.email?' as '+m.email:'')+', but Family Club isn’t active on this account yet. Start your free week above.';
+        else st.innerHTML='Already a member? <a href="/learn/">Sign in to the course</a> on this device, then come back. This lesson unlocks automatically.';
       });
     }
+  } else if(session()){
+    me().then(function(m){ if(m&&m.plus) setMember(true) });
   }
 
   /* ---------- archive filters ---------- */
   var fl=$('[data-filters]');
   if(fl){
-    var cards=$$('[data-lesson]'), countEl=$('[data-count]');
+    var cards=$$('.grid [data-lesson]'), countEl=$('[data-count]');
     fl.addEventListener('click',function(e){
       var b=e.target.closest('button[data-f]'); if(!b) return;
       $$('button',fl).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
@@ -177,33 +337,29 @@
     });
   }
 
-  /* ---------- Family Club page: checkout and billing (same calls as /learn/) ---------- */
+  /* ---------- Family Club page: checkout, billing, sticky mobile CTA ---------- */
   var plusPage=$('[data-plus-page]');
   if(plusPage){
-    var stEl=$('[data-acct]'), errEl=$('[data-buyerr]');
-    var setErr=function(m){ if(errEl) errEl.textContent=m||'' };
-    var errMsg=function(e){ return e&&e.code==='offline'?'You look offline. Check your connection and try again.':(e&&e.status===401)?'Your sign-in has expired. Sign in again in the course, then come back here.':'Sorry, checkout didn’t open. Please try again in a moment.' };
-    $$('[data-plan]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var plan=b.getAttribute('data-plan'); setErr('');
-        if(!session()){ try{sessionStorage.setItem('ks.pendPlan',plan)}catch(e){} location.href='/learn/#/plus'; return; }
-        b.disabled=true; var old=b.textContent; b.textContent='Opening secure checkout…';
-        api('POST','/billing/checkout',{interval:plan}).then(function(j){
-          if(/^https:\/\/checkout\.stripe\.com\//.test(j.url||'')) location.href=j.url; else throw new Error('billing_error');
-        }).catch(function(e){ setErr(errMsg(e)); b.disabled=false; b.textContent=old; });
-      });
-    });
+    var errEl=$('[data-buyerr]'), stEl=$('[data-acct]');
+    $$('[data-plan]').forEach(function(b){ b.addEventListener('click',function(){ startCheckout(b.getAttribute('data-plan'),b,errEl) }); });
     $$('[data-portal]').forEach(function(b){
       b.addEventListener('click',function(){
-        setErr(''); b.disabled=true;
+        if(errEl) errEl.textContent=''; b.disabled=true;
         api('POST','/billing/portal',{}).then(function(j){ if(/^https:\/\/billing\.stripe\.com\//.test(j.url||'')) location.href=j.url; else throw 0; })
-          .catch(function(e){ setErr('Sorry, the billing page didn’t open. Please try again in a moment.'); b.disabled=false; });
+          .catch(function(e){ if(errEl) errEl.textContent='Sorry, the billing page didn’t open. Please try again in a moment.'; b.disabled=false; });
       });
     });
+    var sc=$('[data-sticky-cta]'), heroEl=$('[data-plus-hero]'), plansEl=$('#plans');
+    if(sc&&'IntersectionObserver' in window){
+      sc.hidden=false; var vis={hero:true,plans:false};
+      var upd=function(){ sc.classList.toggle('show',!vis.hero&&!vis.plans&&!isMember) };
+      var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.target===heroEl) vis.hero=e.isIntersecting; else vis.plans=e.isIntersecting; }); upd(); },{threshold:0});
+      heroEl&&io2.observe(heroEl); plansEl&&io2.observe($('.plans',plansEl)||plansEl);
+    }
     if(session()){
       me().then(function(m){
         if(!m||!m.signedIn){ return; }
-        if(m.plus){ plusPage.classList.add('is-member'); $$('[data-member]').forEach(function(x){x.hidden=false}); $$('[data-nonmember]').forEach(function(x){x.hidden=true}); }
+        if(m.plus){ setMember(true); plusPage.classList.add('is-member'); $$('[data-member]').forEach(function(x){x.hidden=false}); $$('[data-nonmember]').forEach(function(x){x.hidden=true}); if(sc) sc.classList.remove('show'); }
         if(stEl) stEl.textContent=m.plus?'You’re signed in'+(m.email?' as '+m.email:'')+' and Family Club is active. Thanks for supporting Kleinspan.':'You’re signed in'+(m.email?' as '+m.email:'')+'. Pick a plan below to start Family Club.';
       });
     }
