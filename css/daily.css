@@ -458,3 +458,62 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){.pk-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.pk-grid-2,.pk-grid-3{grid-template-columns:1fr}.pk-x{grid-template-columns:auto 1fr}.pk-x .btn{grid-column:1/-1;justify-self:start}}
 @media (max-width:420px){.d-nav{gap:4px}.d-nav a{font-size:.82rem;padding:7px 4px}}
+
+/* ===== Polish pass 2026-12-18: rhythm, touch targets, mobile framing, product ladder ===== */
+
+/* header (shared with daily pages) */
+.d-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.d-bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.d-logo{display:inline-flex;color:var(--ink);width:118px;flex:none}
+.d-logo svg{width:100%;height:auto}
+.d-nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.d-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;border:1.5px solid transparent;transition:background .15s,border-color .15s}
+.d-nav a:hover{background:var(--paper-2)}
+.d-nav a[aria-current=page]{background:var(--pink-soft);color:var(--rose-ink)}
+.d-nav a.club{border-color:var(--ink)}
+.theme-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s}
+.theme-btn:hover{border-color:var(--ink)}
+.theme-btn svg{width:18px;height:18px}
+@media (max-width:719px){
+  .d-bar{flex-wrap:wrap;gap:4px 10px;padding-top:6px;min-height:0}
+  .d-logo{width:100px}
+  .theme-btn{margin-left:auto}
+  .d-nav{order:3;width:100%;margin:2px 0 10px;gap:6px;justify-content:space-between}
+  .d-nav a{flex:1 1 auto;padding:0 6px;font-size:.86rem;background:var(--paper-2);border-width:1px}
+  .d-nav a.club{border-width:1.5px}
+}
+@media (max-width:374px){.d-nav{gap:4px}.d-nav a{font-size:.78rem;padding:0 4px}}
+
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+/* calmer hero art on phones: keep the pink sun behind the reel, not the copy */
+@media (max-width:859px){.hero::before{width:340px;right:-170px;top:-150px;opacity:.55}}
+/* mobile CTAs: rows that fill the width instead of ragged stacks */
+@media (max-width:519px){.hero .btns>.btn,.club-band .btns>.btn,.ladder .btn{flex:1 1 auto}}
+/* 44px touch targets for FAQ toggles and small controls */
+.faq summary{padding:10px 0;min-height:44px;list-style-position:outside}
+.faq details{padding:6px 0}
+summary:focus-visible{outline-offset:2px}
+.filters button{min-height:44px}
+/* horizontal scroll rows get an edge fade so they read as swipeable */
+@media (max-width:719px){.filters{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+/* gentle card lift */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){a.card{transition:transform .18s ease,box-shadow .18s ease}a.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(31,29,26,.06),0 14px 34px rgba(31,29,26,.10)}}
+.eyebrow .af-tag{font-style:italic}
+/* three ways to learn */
+.ladder{display:grid;gap:16px}
+@media (min-width:860px){.ladder{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.tier{display:flex;flex-direction:column;gap:10px;padding:24px 22px}
+.tier h3{margin:0;font-size:1.45rem}
+.tier .tier-k{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-ink);margin:0}
+.tier .price{font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1.1;margin:2px 0 0}
+.tier .price small{font-family:var(--text);font-size:.9rem;font-weight:400;color:var(--muted)}
+.tier .checks{margin:6px 0 8px;font-size:.98rem}
+.tier .btn{margin-top:auto;width:100%}
+.tier.feat{border:2px solid var(--rose);background:linear-gradient(180deg,var(--pink-soft),var(--card) 46%)}
+.tier .tier-badge{align-self:flex-start;margin-bottom:2px}
+.ladder-note{margin:18px 0 0;font-size:.9rem;color:var(--muted)}
+@media (max-width:719px){.d-nav{gap:5px}.d-nav a{padding:0 4px;font-size:.84rem;letter-spacing:-.005em}}
+@media (max-width:374px){.d-nav{gap:4px}.d-nav a{font-size:.76rem;padding:0 3px}}
+.tier{position:relative}
+.tier.feat .tier-badge{position:absolute;top:20px;right:20px;margin:0}
