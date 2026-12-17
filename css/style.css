@@ -312,7 +312,7 @@ html{overflow-x:clip}
 /* header (shared with daily pages) */
 .d-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ks-paper) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ks-line)}
 .d-bar{display:flex;align-items:center;gap:14px;min-height:64px}
-.d-logo{display:inline-flex;color:var(--ks-ink);width:118px;flex:none}
+.d-logo{display:inline-flex;align-items:center;min-height:44px;color:var(--ks-ink);width:118px;flex:none}
 .d-logo svg{width:100%;height:auto}
 .d-nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 .d-nav a{color:var(--ks-ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;white-space:nowrap;border:1.5px solid transparent;transition:background .15s,border-color .15s}
@@ -350,3 +350,12 @@ summary{padding:10px 0;min-height:44px}
 .ks-next a.nx span{font-size:.92rem;color:var(--ks-ink-soft)}
 .ks-next a.nx.feat{border-color:var(--ks-protea-deep)}
 @media (prefers-reduced-motion:reduce){.ks-next a.nx{transition:none}.ks-next a.nx:hover{transform:none}}
+
+/* Header Sign in / Account pill */
+.acct-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ks-line);background:var(--ks-card);color:var(--ks-ink);text-decoration:none;font-weight:700;font-size:.88rem;white-space:nowrap;flex:none;transition:border-color .15s,background .15s}
+.acct-btn:hover{border-color:var(--ks-ink);background:var(--ks-paper-2)}
+.acct-btn.is-club{border-color:var(--ks-protea-deep);color:var(--ks-rose-ink);background:var(--ks-pink-soft)}
+@media (max-width:719px){
+  .acct-btn{margin-left:auto;padding:0 12px;font-size:.84rem}
+  .acct-btn+.theme-btn{margin-left:0}
+}

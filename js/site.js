@@ -7,6 +7,17 @@
     var tb=document.getElementById('theme-toggle');
     function label(){ if(tb){tb.innerHTML=isDark()?SUN:MOON; tb.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode');}}
     label();
+
+    // Header Sign in / Account pill (matches daily.js)
+    if(tb&&tb.parentNode&&!tb.parentNode.querySelector('.acct-btn')){
+      var s=null; try{var raw=JSON.parse(localStorage.getItem('ks.session')||'null'); if(raw&&raw.token) s=raw;}catch(x){}
+      var ab=document.createElement('a'); ab.className='acct-btn'+(s&&s.ent&&s.ent.plus?' is-club':'');
+      ab.href=s?'/learn/#/settings':'/learn/#/login';
+      ab.textContent=s?(s.ent&&s.ent.plus?'Club ✓':'Account'):'Sign in';
+      ab.setAttribute('aria-label',s?(s.ent&&s.ent.plus?'Family Club account':'Your Kleinspan account'):'Sign in to Kleinspan');
+      if(!s){ ab.addEventListener('click',function(){ try{localStorage.setItem('ks.daily.return',location.pathname+(location.hash||''));}catch(x){} }); }
+      tb.parentNode.insertBefore(ab,tb);
+    }
     tb&&tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY,n)}catch(e){};label();});
     var mb=document.getElementById('menu-toggle'), nav=document.getElementById('nav');
     mb&&mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});

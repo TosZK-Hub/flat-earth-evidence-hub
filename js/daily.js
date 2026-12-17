@@ -17,8 +17,8 @@
     var s=session(); if(!s) return Promise.resolve(null);
     if(meP) return meP;
     meP=fetch(API+'/me',{headers:{'Authorization':'Bearer '+s.token},credentials:'omit',cache:'no-store'})
-      .then(function(r){if(r.status===401) return {signedOut:true}; if(!r.ok) throw 0; return r.json()})
-      .then(function(j){ if(!j||j.signedOut) return {signedIn:false}; var a=j.account||{}; return {signedIn:true,email:a.email||'',plus:!!(a.entitlement&&a.entitlement.plus)} })
+      .then(function(r){if(r.status===401){try{localStorage.removeItem('ks.session')}catch(e){} return {signedOut:true,expired:true}} if(!r.ok) throw 0; return r.json()})
+      .then(function(j){ if(!j||j.signedOut) return {signedIn:false,expired:!!(j&&j.expired)}; var a=j.account||{}; return {signedIn:true,email:a.email||'',plus:!!(a.entitlement&&a.entitlement.plus)} })
       .catch(function(){ return {signedIn:true,offline:true,plus:cachedPlus(),email:(s&&s.email)||''} });
     return meP;
   }
@@ -318,7 +318,7 @@
         if(m&&m.plus) return unlock();
         if(!st) return;
         if(m&&m.signedIn) st.textContent='You’re signed in'+(m.email?' as '+m.email:'')+', but Family Club isn’t active on this account yet. Start your free week above.';
-        else st.innerHTML='Already a member? <a href="/learn/">Sign in to the course</a> on this device, then come back. This lesson unlocks automatically.';
+        else st.innerHTML=(m&&m.expired?'Your sign-in on this device has expired. ':'Already a member? ')+'<a href="/learn/#/login" data-signin>Sign in to your account</a> — you’ll come straight back here and this lesson will unlock automatically.';
       });
     }
   } else if(session()){
@@ -359,10 +359,41 @@
     }
     if(session()){
       me().then(function(m){
-        if(!m||!m.signedIn){ return; }
+        if(!m||!m.signedIn){ if(m&&m.expired&&stEl) stEl.innerHTML='Your sign-in on this device has expired. <a href="/learn/#/login" data-signin>Sign in again</a> to restore Family Club.'; updateAcctBtn(false,false); return; }
         if(m.plus){ setMember(true); plusPage.classList.add('is-member'); $$('[data-member]').forEach(function(x){x.hidden=false}); $$('[data-nonmember]').forEach(function(x){x.hidden=true}); if(sc) sc.classList.remove('show'); }
         if(stEl) stEl.textContent=m.plus?'You’re signed in'+(m.email?' as '+m.email:'')+' and Family Club is active. Thanks for supporting Kleinspan.':'You’re signed in'+(m.email?' as '+m.email:'')+'. Pick a plan below to start Family Club.';
       });
     }
   }
+
+  /* ---------- header Sign in / Account pill + return URL for [data-signin] ---------- */
+  var acctBtn=null;
+  function updateAcctBtn(signedIn,plus){
+    if(!acctBtn) return;
+    if(signedIn){
+      acctBtn.href='/learn/#/settings';
+      acctBtn.removeAttribute('data-signin');
+      acctBtn.textContent=plus?'Club ✓':'Account';
+      acctBtn.classList.toggle('is-club',!!plus);
+      acctBtn.setAttribute('aria-label',plus?'Family Club account':'Your Kleinspan account');
+    } else {
+      acctBtn.href='/learn/#/login';
+      acctBtn.setAttribute('data-signin','');
+      acctBtn.textContent='Sign in';
+      acctBtn.classList.remove('is-club');
+      acctBtn.setAttribute('aria-label','Sign in to Kleinspan');
+    }
+  }
+  (function(){
+    var tb=$('#theme-toggle'); if(!tb||!tb.parentNode||$('.acct-btn',tb.parentNode)) return;
+    acctBtn=document.createElement('a'); acctBtn.className='acct-btn';
+    tb.parentNode.insertBefore(acctBtn,tb);
+    var s=session();
+    updateAcctBtn(!!s,cachedPlus());
+    if(s){ me().then(function(m){ if(m) updateAcctBtn(!!m.signedIn,!!m.plus); }); }
+  })();
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-signin]'); if(!a) return;
+    try{ localStorage.setItem('ks.daily.return',location.pathname+(location.hash||'')) }catch(x){}
+  });
 })();
