@@ -1,21 +1,43 @@
-# Kleinspan: Leer Afrikaans met Hettie
+# Kleinspan: Daily Afrikaans with Hettie
 
-> Kleinspan makes Leer Afrikaans met Hettie, an online Afrikaans course that runs in the browser, with Hettie Hadida the hadeda ibis as the learner's coach. The Beginner level (52 short lessons: greetings, family, animals, food, colours, numbers, time and days) is free for everyone, with or without an account. Kleinspan Plus unlocks Graad 1 to 12, school-style grades modelled on CAPS Afrikaans First Additional Language (not endorsed by the Department of Basic Education). Plus costs A$7.99 a month or A$59 a year in Australian dollars, with a 7-day free trial for first-time subscribers.
+> Kleinspan makes Daily Afrikaans with Hettie (Leer Afrikaans met Hettie), a daily Afrikaans lesson for families who want to keep Afrikaans alive, wherever home is. Hettie is a cartoon hadeda; her voice is AI-generated. Every day there is one short lesson built from one of Hettie's reels: tap-to-hear words and sentences, a two-minute practice, a repeat-after-Hettie car-ride MP3 and a printable worksheet. Today's lesson and the starter lessons are free, with no sign-in. Kleinspan Family Club unlocks every lesson in the archive, the extended Family Club editions, every worksheet and car-ride MP3, and Hettie's full Beginner to Graad 12 course. Family Club costs A$7.99 a month or A$59 a year in Australian dollars, with 7 days free for first-time members. Printable packs (alphabet, numbers, colours and shapes cards, and Hettie's 38-page daily handbook and workbook) are one-off A4 PDF downloads from A$5 to A$15, with no subscription or account needed.
 
 Key facts:
-- Course: https://leer.allesafrikaans.com/learn/ (free Beginner level, no account needed; accounts are for ages 16 and over).
-- Every Afrikaans word and sentence in the course is spoken (AI-generated speech). Spelling follows the Afrikaanse Woordelys en Spelreëls.
-- Made for adults and teens learning Afrikaans, including South African families abroad in Australia and New Zealand, partners of South Africans and heritage learners.
+- Home and today's free lesson: https://leer.allesafrikaans.com/
+- All daily lessons: https://leer.allesafrikaans.com/lesse/ (today's lesson and the starter lessons are free in full; other lessons show the reel and the first two words free, and Family Club unlocks the rest).
+- Family Club: https://leer.allesafrikaans.com/plus/ (A$7.99 a month or A$59 a year, about A$4.92 a month; 7-day free trial for first-time members; cancel any time). Family Club and Kleinspan Plus are the same membership.
+- Printable packs: https://leer.allesafrikaans.com/pakke/ (Kleure en Vorms A$5, Getalle 1 tot 20 A$6, Alfabetkaarte A$7, Hettie se Alledaagse Handboek & Werkboek A$9, Klein Begin Bundel A$15; instant A4 PDF, nothing is posted).
+- Full course: https://leer.allesafrikaans.com/learn/ (free Beginner level, 52 short lessons, no account needed; Graad 1 to 12 are included with Family Club; accounts are for ages 16 and over).
+- Every Afrikaans word and sentence is spoken (AI-generated speech). Spelling follows the Afrikaanse Woordelys en Spelreëls.
+- Graad 1 to 12 are modelled on CAPS Afrikaans First Additional Language. The course is not endorsed by the Department of Basic Education.
+- Made for families with young children learning Afrikaans together, including South African families abroad in Australia and New Zealand, plus adults, teens, partners of South Africans and heritage learners.
 - The guides below are free reference pages in English with Afrikaans examples; each links to the matching lesson.
+- Follow Hettie's daily reels: Facebook https://www.facebook.com/profile.php?id=61597117977798 and TikTok https://www.tiktok.com/@leersaamafrikaans
 - Contact: lekkerman@allesafrikaans.com. Sister site: https://allesafrikaans.com/
 
-## The course
+## Daily Afrikaans with Hettie
+
+- [Daily Afrikaans with Hettie](https://leer.allesafrikaans.com/): One short Afrikaans lesson a day for families: a reel with Hettie, a two-minute practice, car-ride audio and a printable. Start free, no sign-in.
+- [All daily Afrikaans lessons](https://leer.allesafrikaans.com/lesse/): Browse every daily Afrikaans lesson with Hettie: video, tap-to-hear words, practice, car-ride audio and printable worksheets.
+- [Kleinspan Family Club](https://leer.allesafrikaans.com/plus/): Every daily Afrikaans lesson with Hettie, every worksheet and car-ride MP3, plus the full Beginner to Graad 12 course. A$7.99/month or A$59/year, 7 days free.
+- [Printable Afrikaans packs](https://leer.allesafrikaans.com/pakke/): Printable Afrikaans packs for families: alphabet, numbers 1 to 20, colours and shapes, and Hettie's 38-page daily handbook and workbook. Instant A4 PDF, from A$5.
+- [Kersfees: Christmas words in Afrikaans](https://leer.allesafrikaans.com/les/kersfees/): Free daily lesson: Geseënde Kersfees, Kersboom, geskenk, Kersvader and Christmas dinner.
+- [My liggaam: Body parts in Afrikaans](https://leer.allesafrikaans.com/les/liggaamsdele/): Free daily lesson: kop, oë, neus, mond, hand and voet.
+- [Hoe voel jy? Feelings in Afrikaans](https://leer.allesafrikaans.com/les/gevoelens/): Free daily lesson: bly, hartseer, kwaad, bang, moeg and honger.
+- [Mooi maniere: Good manners in Afrikaans](https://leer.allesafrikaans.com/les/maniere/): Free daily lesson: asseblief, dankie, baie dankie, jammer and more polite words.
+- [Strand toe! Beach words in Afrikaans](https://leer.allesafrikaans.com/les/strand/): Free daily lesson: see, sand, son, swem, sonroom and handdoek.
+- [Die familie: Family words in Afrikaans](https://leer.allesafrikaans.com/les/familie/): Free daily lesson: ma, pa, ouma, oupa, broer and suster.
+- [Dae van die week: Days of the week in Afrikaans](https://leer.allesafrikaans.com/les/dae/): Family Club daily lesson: Maandag to Sondag, each with a short everyday sentence (the first two words are free).
+- [Hoe's die weer? Weather words in Afrikaans](https://leer.allesafrikaans.com/les/weer/): Family Club daily lesson: sonnig, reën, wind, bewolk and donderstorm (the first two words are free).
+
+## The full course
 
 - [Learn Afrikaans online with Hettie](https://leer.allesafrikaans.com/learn-afrikaans-online.html): Learn Afrikaans online in your browser: 52 free Beginner lessons, every word spoken, then Graad 1 to 12 modelled on CAPS FAL.
 - [Afrikaans for kids and teens](https://leer.allesafrikaans.com/afrikaans-for-kids-and-teens.html): Learning Afrikaans as a family: younger learners use a profile on a parent’s account, teens 16+ can have their own. Free Beginner level, no ads.
-- [Afrikaans lessons in Australia and New Zealand](https://leer.allesafrikaans.com/afrikaans-lessons-australia-nz.html): Online Afrikaans lessons for families and learners in Australia and New Zealand: free Beginner level, Plus in Australian dollars, works offline.
-- [FAQ](https://leer.allesafrikaans.com/faq.html): Levels, Kleinspan Plus, accounts, cancelling and refunds: answers about Leer Afrikaans met Hettie.
+- [Afrikaans lessons in Australia and New Zealand](https://leer.allesafrikaans.com/afrikaans-lessons-australia-nz.html): Online Afrikaans lessons for families and learners in Australia and New Zealand: free Beginner level, Family Club in Australian dollars, works offline.
+- [FAQ](https://leer.allesafrikaans.com/faq.html): Levels, Family Club (Kleinspan Plus), accounts, cancelling and refunds: answers about Leer Afrikaans met Hettie.
 - [About](https://leer.allesafrikaans.com/about.html): Kleinspan makes Leer Afrikaans met Hettie, an online Afrikaans course for adults and teens, from first words to Graad 12.
+
 
 ## Word lists
 
@@ -65,3 +87,5 @@ Key facts:
 - [Privacy policy](https://leer.allesafrikaans.com/privacy.html)
 - [Terms of sale and use](https://leer.allesafrikaans.com/terms.html)
 - [Sitemap](https://leer.allesafrikaans.com/sitemap.xml)
+- [Facebook: Kleinspan](https://www.facebook.com/profile.php?id=61597117977798)
+- [TikTok: @leersaamafrikaans](https://www.tiktok.com/@leersaamafrikaans)
