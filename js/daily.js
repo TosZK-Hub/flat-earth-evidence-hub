@@ -366,6 +366,49 @@
     }
   }
 
+  /* ---------- anonymous funnel counts (20 Dec 2026): daily lessons + packs ----------
+     Same pattern as the cta_click count in site.js: POST only an allow-listed event name to /event.
+     No cookies, no IDs, no personal data. Fire-and-forget; failures are ignored. */
+  var EVOK={daily_view:1,daily_play:1,daily_practice:1,worksheet_dl:1,daily_next_lesson:1,daily_to_email:1,daily_to_pack:1,sample_dl:1,pack_click:1};
+  function track(name){
+    if(!EVOK[name]) return;
+    try{ fetch(API+'/event',{method:'POST',body:'{"e":"'+name+'"}',headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(function(){}); }catch(x){}
+  }
+  var isDailyLesson=!!SLUG && /^\/les\/[^\/]+\/?$/.test(location.pathname);
+  var isPacks=/^\/pakke\/?$/.test(location.pathname);
+  var sent={};
+  function trackOnce(name){ if(sent[name]) return; sent[name]=1; track(name); }
+  if(isDailyLesson){
+    trackOnce('daily_view');
+    // first audio: a tap-to-hear word, the reel, a practice "play the word", or the car-ride audio
+    document.addEventListener('play',function(e){ if(e.target && e.target!==sayAu) trackOnce('daily_play'); },true);
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('.say, .prac-listen, .reel-play, .car-play'); if(!t) return;
+      if(t.matches('.say')&&t.hasAttribute('data-locked')&&!isMember) return;
+      trackOnce('daily_play');
+    },true);
+    sayAu.addEventListener('play',function(){ trackOnce('daily_play'); });
+    // practice finished (the free practice round shows the score screen)
+    var prac=$('[data-practice]:not([data-pool-ext])');
+    if(prac&&'MutationObserver' in window){ var mo=new MutationObserver(function(){ if($('.prac-done',prac)) trackOnce('daily_practice'); }); mo.observe(prac,{childList:true,subtree:true}); }
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+      var h=a.getAttribute('href')||'';
+      if(/\/les\/[^\/]+\/[^\/]*worksheet\.pdf(\?|#|$)/.test(h)) track('worksheet_dl');
+    },true);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-ev]'); if(!a) return;
+    track(a.getAttribute('data-ev'));
+  },true);
+  if(isPacks){
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+      if(a.hasAttribute('data-buy-pack')) track('pack_click');
+      else if(/\/pakke\/hettie-handbook-free-sample\.pdf(\?|#|$)/.test(a.getAttribute('href')||'')) track('sample_dl');
+    },true);
+  }
+
   /* ---------- header Sign in / Account pill + return URL for [data-signin] ---------- */
   var acctBtn=null;
   function updateAcctBtn(signedIn,plus){

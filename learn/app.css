@@ -945,3 +945,11 @@ html.ks-twa .plus-sell{display:none!important}
 @media (max-width:420px){.top .beta-pill{padding:2px 6px 1px;font-size:.62rem}.beta-note{gap:8px;padding:8px 4px 8px 10px}.beta-note p{font-size:.86rem}}
 @media (max-width:379px){.top .row>.beta-pill{display:none}}
 .beta-note p .beta-pill{margin-right:4px;vertical-align:1px}
+
+/* Unit 1 Lesson 1 opening screen: tap to hear Hettie say "hallo" (20 Dec 2026) */
+.hello-hear{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 0;padding:10px 14px;border-radius:18px;background:var(--c-bg2);text-align:left;cursor:pointer}
+.hello-hear .speak{width:56px;height:56px;min-width:56px}
+.hello-hear b{display:block;font-family:var(--f-display);font-size:1.5rem;line-height:1.1}
+.hello-hear small{display:block;font-size:.85rem;opacity:.8}
+/* Short phones (e.g. 667px tall): shrink Hettie's hello image so the tap-to-hear row clears the fixed "Let's start" bar */
+@media (max-height:740px){.hello-card:has(.hello-hear){gap:6px;padding-top:2px}.hello-card:has(.hello-hear)>img,.hello-card:has(.hello-hear)>svg{width:min(30vw,21vh)}.hello-card:has(.hello-hear) .hello-body{padding:12px 14px}}

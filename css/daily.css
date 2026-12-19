@@ -534,3 +534,19 @@ summary:focus-visible{outline-offset:2px}
 .pk-sample-link::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0 5-5m-5 5-5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0 5-5m-5 5-5-5M4 20h16'/%3E%3C/svg%3E") center/contain no-repeat}
 .pk-sample-link:hover{text-decoration-thickness:2.5px}
 .pk-sample span{font-size:.84rem;color:var(--muted)}
+
+/* End-of-lesson "What to do next" strip on /les/ pages (20 Dec 2026) */
+.next-steps{border-radius:28px;padding:26px 20px;background:var(--paper-2);border:1px solid var(--line)}
+.next-steps .kicker{margin:0 0 4px}
+.next-steps h2{margin:0 0 16px}
+.ns-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:860px){.next-steps{padding:36px}.ns-list{grid-template-columns:repeat(3,1fr)}}
+.ns-item{position:relative;display:flex;flex-direction:column;gap:3px;min-height:44px;height:100%;padding:16px 52px 16px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.ns-item:hover{border-color:var(--ink)}
+.ns-item:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.ns-primary{border-color:var(--rose)}
+.ns-k{color:var(--rose-ink);font-weight:700;font-size:.86rem}
+.ns-t{font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.25}
+.ns-s{color:var(--muted);font-size:.92rem}
+.ns-go{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--rose-ink)}
+.ns-go svg{width:100%;height:100%;display:block}
