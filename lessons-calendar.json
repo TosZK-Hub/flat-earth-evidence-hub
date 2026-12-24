@@ -127,6 +127,15 @@
       "url": "/les/tyd/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2026-12-25",
+      "slug": "klere",
+      "title": "Wat trek jy aan?",
+      "en": "What are you wearing?",
+      "url": "/les/klere/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
