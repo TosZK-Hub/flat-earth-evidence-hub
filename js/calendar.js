@@ -21,10 +21,6 @@
     return meP;
   }
 
-  /* ---------- anonymous funnel events (same fire-and-forget Worker endpoint as daily.js) ---------- */
-  var EVOK={calendar_view:1,calendar_open_lesson:1,calendar_locked_click:1};
-  function track(name){ if(!EVOK[name]) return; try{ fetch(API+'/event',{method:'POST',body:'{"e":"'+name+'"}',headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(function(){}); }catch(x){} }
-
   /* ---------- progress (same keys as the lesson pages) ---------- */
   var PK='ks.daily.progress', STEPS=['watch','practice','car','sheet'];
   var lessonsIdx=null; try{lessonsIdx=JSON.parse(($('#ks-lessons')||{}).textContent||'null')}catch(e){}
@@ -145,13 +141,11 @@
   grid.addEventListener('click',function(e){
     var b=e.target.closest('button[data-date]'); if(!b||b.disabled) return;
     var ds=b.getAttribute('data-date'), k=b.getAttribute('data-kind');
-    if(k==='past'&&!isClub) track('calendar_locked_click');
     showDetail(ds,true);
   });
   document.addEventListener('click',function(e){
     var p=e.target.closest&&e.target.closest('[data-cal-pick]');
-    if(p){ var ds=p.getAttribute('data-cal-pick'); var pp=parts(ds); view={y:pp.y,m:pp.m}; if(kindOf(ds)==='past'&&!isClub) track('calendar_locked_click'); showDetail(ds,true); var c=$('#calendar'); if(c&&window.innerWidth<720) c.scrollIntoView({behavior:'smooth'}); return; }
-    var o=e.target.closest&&e.target.closest('[data-cal-open]'); if(o) track('calendar_open_lesson');
+    if(p){ var ds=p.getAttribute('data-cal-pick'); var pp=parts(ds); view={y:pp.y,m:pp.m}; showDetail(ds,true); var c=$('#calendar'); if(c&&window.innerWidth<720) c.scrollIntoView({behavior:'smooth'}); return; }
   });
   prevB.addEventListener('click',function(){ view.m--; if(view.m<1){view.m=12;view.y--} render(); });
   nextB.addEventListener('click',function(){ view.m++; if(view.m>12){view.m=1;view.y++} render(); });
@@ -163,7 +157,6 @@
     todayLessonDate=latestDate;
     var t=parts(todayLessonDate||today); view={y:t.y,m:t.m};
     renderStatus(); renderList(); showDetail(todayLessonDate||today,false);
-    track('calendar_view');
     if(session()){
       if(cachedPlus()){ isClub=true; renderStatus(); renderList(); showDetail(selected,false); }
       me().then(function(m){ acct=m; var on=!!(m&&m.plus); if(on!==isClub){ isClub=on; } renderStatus(); renderList(); showDetail(selected,false); });
