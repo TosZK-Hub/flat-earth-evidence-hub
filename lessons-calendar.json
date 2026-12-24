@@ -1,0 +1,132 @@
+{
+  "about": "Kleinspan daily lesson calendar. One entry per published daily lesson, oldest first. The daily 7:00 AM AEST lesson publisher appends each new lesson here. date = published date (Australia/Brisbane). access = 'free' (free in full) or 'club' (Family Club lesson). has_extended = lesson has a Family Club extended edition.",
+  "timezone": "Australia/Brisbane",
+  "lessons": [
+    {
+      "date": "2026-12-11",
+      "slug": "weer",
+      "title": "Hoe's die weer?",
+      "en": "Weather words",
+      "url": "/les/weer/",
+      "access": "club",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-12",
+      "slug": "familie",
+      "title": "Die familie",
+      "en": "Family words",
+      "url": "/les/familie/",
+      "access": "free",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "strand",
+      "title": "Strand toe!",
+      "en": "Beach words",
+      "url": "/les/strand/",
+      "access": "free",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "dae",
+      "title": "Dae van die week",
+      "en": "Days of the week",
+      "url": "/les/dae/",
+      "access": "club",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-16",
+      "slug": "maniere",
+      "title": "Mooi maniere",
+      "en": "Good manners",
+      "url": "/les/maniere/",
+      "access": "free",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-17",
+      "slug": "gevoelens",
+      "title": "Hoe voel jy?",
+      "en": "Feelings",
+      "url": "/les/gevoelens/",
+      "access": "free",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-18",
+      "slug": "liggaamsdele",
+      "title": "My liggaam",
+      "en": "Body parts",
+      "url": "/les/liggaamsdele/",
+      "access": "free",
+      "has_extended": false
+    },
+    {
+      "date": "2026-12-18",
+      "slug": "kersfees",
+      "title": "Kersfees",
+      "en": "Christmas words",
+      "url": "/les/kersfees/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-19",
+      "slug": "koffiewinkel",
+      "title": "In die koffiewinkel",
+      "en": "At the coffee shop",
+      "url": "/les/koffiewinkel/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-20",
+      "slug": "kleure",
+      "title": "Kleure",
+      "en": "Colours",
+      "url": "/les/kleure/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-21",
+      "slug": "huis",
+      "title": "My huis",
+      "en": "My home",
+      "url": "/les/huis/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "getalle",
+      "title": "Getalle",
+      "en": "Numbers",
+      "url": "/les/getalle/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "maande",
+      "title": "Maande van die jaar",
+      "en": "Months of the year",
+      "url": "/les/maande/",
+      "access": "free",
+      "has_extended": true
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "tyd",
+      "title": "Hoe laat is dit?",
+      "en": "What time is it?",
+      "url": "/les/tyd/",
+      "access": "free",
+      "has_extended": true
+    }
+  ]
+}
