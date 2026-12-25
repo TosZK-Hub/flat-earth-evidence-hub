@@ -136,6 +136,15 @@
       "url": "/les/klere/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "vrugte",
+      "title": "Watter vrug is dit?",
+      "en": "Which fruit is this?",
+      "url": "/les/vrugte/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
