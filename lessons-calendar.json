@@ -145,6 +145,15 @@
       "url": "/les/vrugte/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2026-12-29",
+      "slug": "vraagwoorde",
+      "title": "Wie, wat, waar?",
+      "en": "Question words in Afrikaans",
+      "url": "/les/vraagwoorde/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
