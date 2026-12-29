@@ -360,7 +360,7 @@
   /* ---------- checkout (same Worker calls as /learn/) + signed-out handoff ---------- */
   var errMsg=function(e){ return e&&e.code==='offline'?'You look offline. Check your connection and try again.':(e&&e.status===401)?'Your sign-in has expired. Sign in again in the course, then come back here.':'Sorry, checkout didn’t open. Please try again in a moment.' };
   var ho=$('#handoff'), hoPlan='year';
-  function goSignup(plan){ try{ sessionStorage.setItem('ks.pendPlan',plan); localStorage.setItem('ks.daily.return',location.pathname) }catch(e){} location.href='/learn/#/plus'; }
+  function goSignup(plan){ plan=plan==='month'?'month':'year'; try{ sessionStorage.setItem('ks.pendPlan',plan); localStorage.setItem('ks.daily.return',location.pathname) }catch(e){} location.href='/learn/#/signup?plan='+plan; }
   function openHandoff(plan){
     hoPlan=plan;
     if(!ho||typeof ho.showModal!=='function'){ goSignup(plan); return; }
@@ -375,7 +375,7 @@
   }
   function startCheckout(plan,btn,errEl){
     var setErr=function(m){ if(errEl) errEl.textContent=m||'' }; setErr('');
-    if(!session()){ openHandoff(plan); return; }
+    if(!session()){ if(document.querySelector('[data-plus-page]')){ goSignup(plan); return; } openHandoff(plan); return; }
     btn.disabled=true; var old=btn.textContent; btn.textContent='Opening secure checkout…';
     api('POST','/billing/checkout',{interval:plan}).then(function(j){
       if(/^https:\/\/checkout\.stripe\.com\//.test(j.url||'')) location.href=j.url; else throw new Error('billing_error');

@@ -698,3 +698,8 @@ summary:focus-visible{outline-offset:2px}
   body.printing-summary>*{display:none!important}
   body.printing-summary>.print-summary{display:block!important;white-space:pre-wrap;font:14pt/1.5 sans-serif;color:#000;padding:20px}
 }
+
+/* conversion boost: one-off In-Law kit strip */
+.inlaw-x{padding-top:8px}
+.inlaw-strip{margin:0;padding:14px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:.98rem}
+.inlaw-strip a{color:var(--ink);font-weight:700}
