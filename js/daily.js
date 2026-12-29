@@ -28,14 +28,36 @@
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||'error');e.code=j.error||'error';e.status=r.status;throw e}return j})});
   }
 
-  /* ---------- media packs (audio, car ride and reel ship as base64 JSON, like /learn/ audio) ---------- */
+  /* ---------- media packs (audio, car ride and reel ship as base64 JSON; Family Club assets load via authenticated Worker) ---------- */
   var cache={};
-  function getJSON(url){ if(!cache[url]) cache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error('load');return r.json()}).catch(function(e){delete cache[url];throw e}); return cache[url]; }
+  var lessonData=null; try{lessonData=JSON.parse(($('#lesson-data')||{}).textContent||'null')}catch(e){}
+  function clubAssetURL(slug,asset){ return API+'/club-assets/'+encodeURIComponent(slug)+'/'+encodeURIComponent(asset); }
+  function fetchClubJSON(slug,asset){
+    var s=session(); if(!s) return Promise.reject(Object.assign(new Error('signed_out'),{status:401,code:'signed_out'}));
+    return fetch(clubAssetURL(slug,asset),{headers:{'Authorization':'Bearer '+s.token},credentials:'omit',cache:'no-store'})
+      .then(function(r){ if(!r.ok){ var e=new Error('club_asset_'+r.status); e.status=r.status; throw e; } return r.json(); });
+  }
+  function getJSON(url){
+    if(!cache[url]){
+      var p=(typeof url==='string'&&url.indexOf('club:')===0&&lessonData&&lessonData.slug)
+        ? fetchClubJSON(lessonData.slug,url.slice(5))
+        : fetch(url).then(function(r){if(!r.ok)throw new Error('load');return r.json()});
+      cache[url]=p.catch(function(e){delete cache[url];throw e});
+    }
+    return cache[url];
+  }
   function toBlob(b64,type){ var s=atob(b64), n=s.length, u=new Uint8Array(n); for(var i=0;i<n;i++)u[i]=s.charCodeAt(i); return new Blob([u],{type:type}); }
   var blobs={};
   function blobURL(url){ if(!blobs[url]) blobs[url]=getJSON(url).then(function(j){return URL.createObjectURL(toBlob(j.b64,j.type))}).catch(function(e){delete blobs[url];throw e}); return blobs[url]; }
-  var lessonData=null; try{lessonData=JSON.parse(($('#lesson-data')||{}).textContent||'null')}catch(e){}
-  function clipSrc(id){ var pk=(lessonData.packExt&&id.indexOf('x_')===0)?lessonData.packExt:lessonData.pack; return getJSON(pk).then(function(p){ var b=p.clips[id]; if(!b) throw new Error('clip'); return 'data:'+(p.type||'audio/mpeg')+';base64,'+b; }); }
+  function clipSrc(id){
+    if(lessonData.packExt&&id.indexOf('x_')===0){
+      return getJSON(lessonData.pack).then(function(p){
+        if(p&&p.clips&&p.clips[id]) return 'data:'+(p.type||'audio/mpeg')+';base64,'+p.clips[id];
+        return getJSON(lessonData.packExt).then(function(px){ var b=px&&px.clips&&px.clips[id]; if(!b) throw new Error('clip'); return 'data:'+(px.type||'audio/mpeg')+';base64,'+b; });
+      });
+    }
+    return getJSON(lessonData.pack).then(function(p){ var b=p.clips[id]; if(!b) throw new Error('clip'); return 'data:'+(p.type||'audio/mpeg')+';base64,'+b; });
+  }
   if(lessonData&&lessonData.pack){ var warm=function(){getJSON(lessonData.pack).catch(function(){})}; if('requestIdleCallback' in window) requestIdleCallback(warm,{timeout:2500}); else setTimeout(warm,1200); }
 
   /* ---------- tap-to-hear ---------- */
@@ -121,7 +143,7 @@
     }
     function done(){
       var msg=score===qs.length?'Perfect score. Baie goed!':score>=qs.length-2?'Nearly there. One more round?':'Good start. Play the words again and have another go.';
-      box.innerHTML='<div class="prac-done"><img src="'+hettie+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p><button class="btn" type="button" data-again>Try again with new questions</button></div>';
+      box.innerHTML='<div class="prac-done"><img src="'+esc(hettie)+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p><button class="btn" type="button" data-again>Try again with new questions</button></div>';
       $('[data-again]',box).addEventListener('click',start);
       if(!ext){ pmark('practice'); showMomentum(box,'practice'); }
     }
@@ -181,6 +203,23 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-sheet]'); if(!a) return;
     pmark('sheet'); var sec=a.closest('.sheet'); if(sec) showMomentum(sec,'sheet');
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-club-asset]'); if(!a||!SLUG) return;
+    e.preventDefault();
+    var asset=a.getAttribute('data-club-asset');
+    if(!session()){ toast('Sign in with Family Club to download this worksheet.'); return; }
+    if(a._busy) return; a._busy=1; a.setAttribute('aria-busy','true');
+    api('POST','/club-assets/'+encodeURIComponent(SLUG)+'/'+encodeURIComponent(asset)+'/sign',{})
+      .then(function(j){
+        if(!j||!j.url||j.url.indexOf(API+'/club-assets/dl/')!==0) throw new Error('bad_url');
+        pmark('sheet');
+        location.href=j.url;
+      })
+      .catch(function(err){
+        toast((err&&err.status===403)?'Family Club membership is required for this worksheet.':'Could not start the download. Please try again.');
+      })
+      .then(function(){ a._busy=0; a.removeAttribute('aria-busy'); });
   });
   function paintCards(){
     var p=pget(), started=0, done=0;
