@@ -68,7 +68,8 @@
     document.querySelectorAll('form[data-sub]').forEach(function(f){
       var t0=Date.now(), done=f.querySelector('.sub-done'), msg=f.querySelector('.lead-msg');
       var src=f.getAttribute('data-sub'), q=/[?&]src=([a-z0-9-]{1,20})/.exec(location.search); if(q) src=(src+'-'+q[1]).slice(0,60);
-      function show(again){ f.classList.add('is-done'); if(done){done.hidden=false;} msg.textContent=again?'You’re already signed up. Here’s your printable again:':'Dankie! You’re signed up. Your printable is ready:'; }
+      var inlaw=f.getAttribute('data-gift')==='inlaw';
+      function show(again){ f.classList.add('is-done'); if(done){done.hidden=false;} msg.textContent=inlaw?(again?'You’re already signed up. Here’s your free 1-page In-Law cheat sheet:':'Dankie! You’re signed up. Your free 1-page In-Law cheat sheet is ready:'):(again?'You’re already signed up. Here’s your printable again:':'Dankie! You’re signed up. Your printable is ready:'); }
       try{ if(localStorage.getItem('ks-sub')==='1') show(true); }catch(x){}
       f.addEventListener('submit',function(e){
         e.preventDefault();
@@ -76,7 +77,7 @@
         var v=(em.value||'').trim();
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.textContent='Please enter a valid email address.';em.setAttribute('aria-invalid','true');em.focus();return;}
         em.removeAttribute('aria-invalid');
-        if(!ok.checked){msg.textContent='Please tick the box to get Woord van die Week and the printable.';ok.focus();return;}
+        if(!ok.checked){msg.textContent=inlaw?'Please tick the box to get Woord van die Week and the free cheat sheet.':'Please tick the box to get Woord van die Week and the printable.';ok.focus();return;}
         btn.disabled=true; msg.textContent='Signing you up…';
         fetch('https://kleinspan-api.holowise.workers.dev/subscribe',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:v,consent:true,src:src,website:hp?hp.value:'',ms:Date.now()-t0}),credentials:'omit'})
           .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw j;return j;});})
