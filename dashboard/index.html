@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/css/daily.css">
 <script src="/js/config.js" defer></script>
 <script src="/js/site.js" defer></script>
+<script src="/js/srs.js" defer></script>
 <script src="/js/daily.js" defer></script>
 <script src="/js/dashboard.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "My learning dashboard", "url": "https://leer.allesafrikaans.com/dashboard/", "inLanguage": "en-AU", "isPartOf": {"@id": "https://leer.allesafrikaans.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leer.allesafrikaans.com/"}, {"@type": "ListItem", "position": 2, "name": "My dashboard", "item": "https://leer.allesafrikaans.com/dashboard/"}]}]}</script>
@@ -72,6 +73,29 @@
 <p class="muted">Words you missed in lesson practice land here. Get one right and it clears.</p>
 <div data-weak></div>
 <div class="drill" data-drill hidden></div>
+</div>
+
+<div class="card dash-card dash-srs" id="mastery" aria-labelledby="srs-h">
+<h2 id="srs-h">Vocabulary mastery &amp; spaced repetition</h2>
+<p class="muted">Every lesson practice answer feeds your review schedule. Missed words come back as due.</p>
+<div class="srs-counts" data-srs-counts></div>
+<div class="srs-bar" data-srs-bar role="img" aria-label="Mastery progress"><i data-srs-fill></i></div>
+<p class="fine muted" data-srs-note></p>
+<a class="btn rose" href="/practice/#srs" data-start-review>Start Review</a>
+</div>
+
+<div class="card dash-card dash-challenge" id="challenge" aria-labelledby="ch-h">
+<h2 id="ch-h">Daily 5-question challenge</h2>
+<div data-challenge-card></div>
+</div>
+
+<div class="card dash-card dash-practice-links" aria-labelledby="pr-h">
+<h2 id="pr-h">Practice hub</h2>
+<p class="muted">Flashcards, a listening drill in Hettie’s voice, and the daily challenge.</p>
+<ul class="pr-link-list"><li><a href="/practice/#srs">Spaced repetition flashcards</a></li><li><a href="/practice/#listen">Listening &amp; recall drill</a></li><li><a href="/practice/#challenge">Daily 5-question challenge</a></li></ul>
+<div class="sum-acts"><button class="btn soft" type="button" data-summary-copy>Copy progress summary</button> <button class="btn soft" type="button" data-summary-print>Print progress summary</button></div>
+<p class="fine muted" data-summary-status role="status" aria-live="polite"></p>
+<pre class="sum-text" data-summary-text hidden></pre>
 </div>
 
 <div class="card dash-card dash-lessons" aria-labelledby="lessons-h">
