@@ -1,0 +1,25 @@
+name: decode-in-law-sample
+on:
+  push:
+    branches: [launch-in-law-kit]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode free sample PDF
+        run: |
+          base64 -d pakke/in-law-afrikaans-sample.pdf.b64 > pakke/in-law-afrikaans-sample.pdf
+          test "$(head -c 5 pakke/in-law-afrikaans-sample.pdf)" = "%PDF-"
+          sha256sum pakke/in-law-afrikaans-sample.pdf
+          wc -c pakke/in-law-afrikaans-sample.pdf
+      - name: Commit decoded sample
+        run: |
+          git config user.name "TosZK-Hub"
+          git config user.email "jessemhobbs@gmail.com"
+          git add pakke/in-law-afrikaans-sample.pdf
+          git rm -f pakke/in-law-afrikaans-sample.pdf.b64
+          git commit -m "Add free In-Law Afrikaans sample PDF"
+          git push
