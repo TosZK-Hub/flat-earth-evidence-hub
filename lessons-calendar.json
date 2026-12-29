@@ -154,6 +154,15 @@
       "url": "/les/vraagwoorde/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "verkleinwoorde",
+      "title": "Maak dit klein!",
+      "en": "Afrikaans diminutives",
+      "url": "/les/verkleinwoorde/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
