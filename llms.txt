@@ -23,6 +23,9 @@ Key facts:
 - [Lesson calendar](https://leer.allesafrikaans.com/kalender/): Daily Afrikaans lessons with Hettie by date.
 - [My learning dashboard](https://leer.allesafrikaans.com/dashboard/): Personal streak, daily goal, completed lessons, recommended next lesson and weak-word revision, saved on your device.
 - [Practice hub](https://leer.allesafrikaans.com/practice/): Free practice with Hettie: spaced repetition flashcards, a listening and recall drill, and a daily 5-question challenge. Progress is saved on your device.
+- [Free Afrikaans tools](https://leer.allesafrikaans.com/tools/): Free interactive Afrikaans tools: a nie … nie double-negation checker, a STOMPI word-order sentence builder, the practice hub and a placement quiz. No sign-in.
+- [Nie … nie checker](https://leer.allesafrikaans.com/tools/nie-nie/): Rule-based checker for common Afrikaans negation patterns (missing closing nie, single-nie sentences, nooit/niks/niemand) plus a 6-question drill.
+- [STOMPI sentence builder](https://leer.allesafrikaans.com/tools/stompi/): Tap-to-build Afrikaans word-order challenges and a custom STOMPI sandbox: verb second, verb last, time, manner, place.
 - [Kleinspan Family Club](https://leer.allesafrikaans.com/plus/): Every daily Afrikaans lesson with Hettie, every worksheet and car-ride MP3, plus the full Beginner to Graad 12 course. A$7.99/month or A$59/year, 7 days free.
 - [Printable Afrikaans packs](https://leer.allesafrikaans.com/pakke/): Printable Afrikaans packs for families: alphabet, numbers 1 to 20, colours and shapes, and Hettie's 38-page daily handbook and workbook. Instant A4 PDF, from A$5.
 - [Wie, wat, waar?: Question words in Afrikaans](https://leer.allesafrikaans.com/les/vraagwoorde/): Free daily lesson: question words (Wie, wat, waar? wie, wat, waar, wanneer, hoekom).

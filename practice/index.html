@@ -13,11 +13,12 @@
 <link rel="preload" href="/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/fonts.css"></noscript>
 <link rel="stylesheet" href="/css/daily-fonts.css">
 <link rel="stylesheet" href="/css/daily.css">
+<link rel="stylesheet" href="/css/tools.css">
 <script src="/js/config.js" defer></script>
 <script src="/js/site.js" defer></script>
 <script src="/js/srs.js" defer></script>
 <script src="/js/practice.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Practice hub", "url": "https://leer.allesafrikaans.com/practice/", "inLanguage": "en-AU", "isPartOf": {"@id": "https://leer.allesafrikaans.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leer.allesafrikaans.com/"}, {"@type": "ListItem", "position": 2, "name": "Practice hub", "item": "https://leer.allesafrikaans.com/practice/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["WebApplication", "LearningResource"], "name": "Kleinspan practice hub", "url": "https://leer.allesafrikaans.com/practice/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": "en-AU", "learningResourceType": "Practice", "teaches": "Afrikaans vocabulary, listening and basic grammar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}, {"@type": "WebPage", "name": "Practice hub", "url": "https://leer.allesafrikaans.com/practice/", "inLanguage": "en-AU", "isPartOf": {"@id": "https://leer.allesafrikaans.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://leer.allesafrikaans.com/"}, {"@type": "ListItem", "position": 2, "name": "Practice hub", "item": "https://leer.allesafrikaans.com/practice/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the practice hub free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The flashcards, listening drill and daily challenge are free, with no sign-in. Progress is saved on your device."}}, {"@type": "Question", "name": "How do the flashcards choose what to show?", "acceptedAnswer": {"@type": "Answer", "text": "Words you missed in lesson practice come back first as due, and words you know well come back less often, using spaced repetition."}}, {"@type": "Question", "name": "What is in the daily challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Five questions each day: word meanings, listening, and Afrikaans word order and nie … nie. The same five for everyone on that day."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +64,13 @@
 <div data-challenge-box><p class="muted">Loading today’s challenge…</p></div>
 </section>
 
-<p class="pr-foot muted">Words and audio come from the free <a href="/lesse/">daily lessons</a>. Grammar examples come from the <a href="/phrases/afrikaans-word-order.html">word order</a> and <a href="/phrases/afrikaans-negation-nie-nie.html">nie … nie</a> guides. See your progress on <a href="/dashboard/">your dashboard</a>.</p>
+<p class="pr-foot muted">Words and audio come from the free <a href="/lesse/">daily lessons</a>. Grammar examples come from the <a href="/phrases/afrikaans-word-order.html">word order</a> and <a href="/phrases/afrikaans-negation-nie-nie.html">nie … nie</a> guides. See your progress on <a href="/dashboard/">your dashboard</a>, or try the free <a href="/tools/">Afrikaans tools</a>: the <a href="/tools/nie-nie/"><span lang="af">nie … nie</span> checker</a> and the <a href="/tools/stompi/">STOMPI sentence builder</a>.</p>
+<aside class="card tool-next" data-next-step aria-labelledby="next-h">
+<p class="kicker">Next step</p><h2 id="next-h">Keep practising with Hettie</h2>
+<p>Today’s daily lesson is always free, with a short reel, tap-to-hear words and a printable. No sign-in needed.</p>
+<p class="muted">Want every lesson, worksheet and car-ride MP3? Family Club is A$7.99 a month or A$59 a year, with 7 days free for first-time members. Cancel any time.</p>
+<div class="btns"><a class="btn rose" href="/les/vraagwoorde/">Today’s free lesson</a><a class="btn soft" href="/tools/">Free Afrikaans tools</a><a class="btn soft" href="/plus/">See Family Club</a></div>
+</aside>
 </div>
 </section>
 <noscript><div class="wrap"><p>The practice hub needs JavaScript. <a href="/lesse/">Browse all lessons</a> instead.</p></div></noscript>
