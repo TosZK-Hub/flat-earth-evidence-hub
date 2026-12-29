@@ -62,7 +62,8 @@
 
   /* ---------- tap-to-hear ---------- */
   var sayAu=new Audio(), cur=null, rate=1;
-  function stopSay(){ if(cur){cur.classList.remove('playing');var p=$('.pbtn',cur);if(p)p.innerHTML=PLAY;cur.setAttribute('aria-pressed','false')} cur=null; try{sayAu.pause()}catch(e){} }
+  function rateUI(on){ $$('.seg').forEach(function(g){ g.classList.toggle('is-playing',!!on); }); }
+  function stopSay(){ rateUI(false); if(cur){cur.classList.remove('playing');var p=$('.pbtn',cur);if(p)p.innerHTML=PLAY;cur.setAttribute('aria-pressed','false')} cur=null; try{sayAu.pause()}catch(e){} }
   function pauseOthers(except){ $$('video,audio').forEach(function(m){if(m!==except&&!m.paused)m.pause()}); if(except!==sayAu) stopSay(); }
   sayAu.addEventListener('ended',stopSay);
   function bindSay(root){
@@ -72,7 +73,7 @@
         if(b.hasAttribute('data-locked')&&!isMember){ lockedTap(); return; }
         var same=cur===b; stopSay(); if(same) return;
         pauseOthers(sayAu);
-        cur=b; b.classList.add('playing'); b.setAttribute('aria-pressed','true'); var p=$('.pbtn',b); if(p)p.innerHTML=STOP;
+        cur=b; b.classList.add('playing'); b.setAttribute('aria-pressed','true'); rateUI(true); var p=$('.pbtn',b); if(p)p.innerHTML=STOP;
         clipSrc(b.getAttribute('data-clip')).then(function(src){
           if(cur!==b) return;
           sayAu.src=src; sayAu.playbackRate=rate; try{sayAu.preservesPitch=true}catch(e){}
@@ -82,6 +83,7 @@
     });
   }
   $$('.seg [data-rate]').forEach(function(b){
+    if(!b.querySelector('.rx')){ var rt=+b.getAttribute('data-rate'); var sp=document.createElement('span'); sp.className='rx'; sp.setAttribute('aria-hidden','true'); sp.textContent=(rt===1?'1.0':String(rt))+'×'; b.appendChild(document.createTextNode(' ')); b.appendChild(sp); }
     b.addEventListener('click',function(){ rate=+b.getAttribute('data-rate'); $$('.seg [data-rate]').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')}); sayAu.playbackRate=rate; });
   });
 
@@ -100,6 +102,25 @@
     reel.addEventListener('play',function(){reelFig.classList.add('playing'); pauseOthers(reel); pmark('watch');});
   }
 
+  /* ---------- weak words (missed practice items, localStorage only, read by /dashboard/) ---------- */
+  var WK='ks.daily.weak';
+  function wkey(slug,it){ return slug+'|'+(it.id||it.af); }
+  function wget(){ try{ var w=JSON.parse(localStorage.getItem(WK)||'{}'); return w&&typeof w==='object'&&!Array.isArray(w)?w:{} }catch(e){ return {} } }
+  function wsave(w){ try{ localStorage.setItem(WK,JSON.stringify(w)) }catch(x){} }
+  function wmiss(slug,it){ if(!slug||!it) return; var w=wget(), k=wkey(slug,it), e=w[k]||{af:it.af,en:it.en,slug:slug,id:it.id||'',miss:0}; e.miss=(e.miss||0)+1; e.t=Date.now(); w[k]=e; wsave(w); }
+  function wright(slug,it){ if(!slug||!it) return; var w=wget(), k=wkey(slug,it); if(w[k]){ delete w[k]; wsave(w); } }
+  function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var DK='ks.daily.days';
+  function dget(){ try{ var d=JSON.parse(localStorage.getItem(DK)||'{}'); return d&&typeof d==='object'?d:{} }catch(e){ return {} } }
+  function dadd(field,n,slug){
+    var d=dget(), k=dayKey(), e=d[k]||{};
+    if(field==='lessons'){ e.lessons=e.lessons||[]; if(slug&&e.lessons.indexOf(slug)<0) e.lessons.push(slug); }
+    else e[field]=(e[field]||0)+n;
+    d[k]=e;
+    var ks=Object.keys(d).sort(); while(ks.length>120){ delete d[ks.shift()]; }
+    try{ localStorage.setItem(DK,JSON.stringify(d)) }catch(x){}
+  }
+
   /* ---------- practice ---------- */
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -116,13 +137,19 @@
         return {it:it,listen:listen,opts:shuffle([it].concat(others))};
       });
     }
-    var qs, k, score;
-    function start(){qs=build();k=0;score=0;render()}
+    var qs, k, score, missed=[], reviewing=false;
+    var PSLUG=(data&&data.slug)||'';
+    function start(){reviewing=false;qs=build();k=0;score=0;missed=[];render()}
+    function review(list){
+      reviewing=true;
+      qs=shuffle(list).map(function(it,i){ var others=shuffle(items.filter(function(x){return x!==it})).slice(0,2); return {it:it,listen:i%2===0,opts:shuffle([it].concat(others))}; });
+      k=0;score=0;missed=[];render();
+    }
     function playWord(it){ pauseOthers(qAu); clipSrc(it.id).then(function(src){ qAu.src=src; qAu.playbackRate=rate; var p=qAu.play(); if(p&&p.catch)p.catch(function(){}); }).catch(function(){}); }
     function render(){
       if(k>=qs.length) return done();
       var q=qs[k], it=q.it;
-      var head='<div class="prac-top"><span>Question '+(k+1)+' of '+qs.length+'</span><span class="prac-bar" aria-hidden="true"><i style="width:'+(k/qs.length*100)+'%"></i></span></div>';
+      var head='<div class="prac-top"><span>'+(reviewing?'Revision · ':'')+'Question '+(k+1)+' of '+qs.length+'</span><span class="prac-bar" aria-hidden="true"><i style="width:'+(k/qs.length*100)+'%"></i></span></div>';
       var body=q.listen
         ? '<p class="prac-q">Listen and pick the word</p><p class="prac-hint">Tap play, then choose what Hettie said.</p><button class="prac-listen" type="button" data-hear>'+PLAY+' Play the word</button>'
         : '<p class="prac-q">What does <span lang="af">'+esc(it.af)+'</span> mean?</p><p class="prac-hint">Pick the English.</p>';
@@ -133,8 +160,8 @@
         b.addEventListener('click',function(){
           var o=q.opts[+b.getAttribute('data-i')], ok=o===it, fb=$('.prac-fb',box);
           $$('.opt',box).forEach(function(x){x.disabled=true; if(q.opts[+x.getAttribute('data-i')]===it) x.classList.add('right')});
-          if(ok){score++;fb.className='prac-fb ok';fb.textContent='Mooi so! '+it.af+' means '+it.en+'.'}
-          else{b.classList.add('wrong');fb.className='prac-fb no';fb.textContent='Not quite: it’s '+it.af+' ('+it.en+').'}
+          if(ok){score++;wright(PSLUG,it);dadd('words',1);fb.className='prac-fb ok';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✓</span> Mooi so! <span lang="af">'+esc(it.af)+'</span> means '+esc(it.en)+'.'}
+          else{b.classList.add('wrong');if(missed.indexOf(it)<0)missed.push(it);wmiss(PSLUG,it);fb.className='prac-fb no';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✗</span> Not quite: it’s <b lang="af">'+esc(it.af)+'</b> ('+esc(it.en)+').'; if(q.listen) playWord(it);}
           if(!q.listen) playWord(it);
           var n=document.createElement('button'); n.type='button'; n.className='btn prac-next'; n.textContent=k+1<qs.length?'Next question':'See how you did';
           n.addEventListener('click',function(){k++;render();var f=$('button',box);if(f)f.focus()}); box.appendChild(n); n.focus({preventScroll:true});
@@ -143,8 +170,11 @@
     }
     function done(){
       var msg=score===qs.length?'Perfect score. Baie goed!':score>=qs.length-2?'Nearly there. One more round?':'Good start. Play the words again and have another go.';
-      box.innerHTML='<div class="prac-done"><img src="'+esc(hettie)+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p><button class="btn" type="button" data-again>Try again with new questions</button></div>';
+      var rev=missed.length?'<button class="btn rose" type="button" data-revise>Revise missed words ('+missed.length+')</button>':'';
+      var mlist=missed.length?'<ul class="prac-missed" aria-label="Words to revise">'+missed.map(function(m){return '<li><b lang="af">'+esc(m.af)+'</b> <span>'+esc(m.en)+'</span></li>'}).join('')+'</ul><p class="prac-hint fine">Saved to your <a href="/dashboard/#weak">dashboard</a> until you get them right.</p>':'';
+      box.innerHTML='<div class="prac-done"><img src="'+esc(hettie)+'" alt="" width="110" height="110"><p class="prac-q">'+score+' of '+qs.length+' right</p><p class="prac-hint">'+msg+'</p>'+mlist+'<div class="prac-acts">'+rev+'<button class="btn'+(missed.length?' soft':'')+'" type="button" data-again>Try again with new questions</button></div></div>';
       $('[data-again]',box).addEventListener('click',start);
+      var rb=$('[data-revise]',box); if(rb){ var mm=missed.slice(); rb.addEventListener('click',function(){ review(mm); var f=$('button',box); if(f) f.focus({preventScroll:true}); }); }
       if(!ext){ pmark('practice'); showMomentum(box,'practice'); }
     }
     start();
@@ -194,7 +224,8 @@
     var before=pcount(e,SLUG), NS=stepsOf(SLUG).length; e[k]=Date.now(); p[SLUG]=e;
     try{ localStorage.setItem(PK,JSON.stringify(p)) }catch(x){}
     paintJump();
-    if(before<NS&&pcount(e,SLUG)===NS) setTimeout(function(){ toast('Lesson complete! Baie goed.'+(nextTitle()?' Next up: '+nextTitle():''), nextTitle()?'Next lesson':null, function(){ location.href='/les/'+nextSlug()+'/' }, 6000) },900);
+    dadd('steps',1);
+    if(before<NS&&pcount(e,SLUG)===NS){ dadd('lessons',1,SLUG); setTimeout(function(){ toast('Lesson complete! Baie goed.'+(nextTitle()?' Next up: '+nextTitle():''), nextTitle()?'Next lesson':null, function(){ location.href='/les/'+nextSlug()+'/' }, 6000) },900); }
   }
   function nextSlug(){ if(!lessonsIdx||!SLUG) return null; var o=lessonsIdx.order, i=o.indexOf(SLUG); return o[(i+1)%o.length] }
   function nextTitle(){ var n=nextSlug(); return n&&lessonsIdx.l[n]?lessonsIdx.l[n].t:'' }
@@ -446,6 +477,17 @@
       if(a.hasAttribute('data-buy-pack')) track('pack_click');
       else if(/\/pakke\/hettie-handbook-free-sample\.pdf(\?|#|$)/.test(a.getAttribute('href')||'')) track('sample_dl');
     },true);
+  }
+
+  /* ---------- learning time (lesson pages only, localStorage only, for the dashboard daily goal) ---------- */
+  if(SLUG){
+    var lastAct=Date.now(), pend=0;
+    ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){ window.addEventListener(ev,function(){ lastAct=Date.now(); },{passive:true}); });
+    setInterval(function(){
+      if(document.visibilityState!=='visible'||Date.now()-lastAct>120000) return;
+      pend+=5; if(pend>=15){ dadd('sec',pend); pend=0; }
+    },5000);
+    window.addEventListener('pagehide',function(){ if(pend){ dadd('sec',pend); pend=0; } });
   }
 
   /* ---------- header Sign in / Account pill + return URL for [data-signin] ---------- */
