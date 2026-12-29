@@ -23,7 +23,7 @@
   /* activity days: ks.daily.days plus any day a lesson step was ticked (covers progress saved before this dashboard existed) */
   function activeDays(){
     var days={}, d=ls('ks.daily.days',{})||{};
-    Object.keys(d).forEach(function(k){ var e=d[k]||{}; if((e.steps||0)>0||(e.words||0)>0||(e.sec||0)>0||(e.lessons&&e.lessons.length)) days[k]=1; });
+    Object.keys(d).forEach(function(k){ var e=d[k]||{}; if((e.steps||0)>0||(e.words||0)>0||(e.sec||0)>0||(e.practice||0)>0||(e.lessons&&e.lessons.length)) days[k]=1; });
     var p=progress();
     Object.keys(p).forEach(function(s){ var e=p[s]||{}; Object.keys(e).forEach(function(k){ if(typeof e[k]==='number'&&e[k]>1e12) days[dayKey(new Date(e[k]))]=1; }); });
     return days;
@@ -166,8 +166,8 @@
       b.addEventListener('click',function(){
         var o=opts[+b.getAttribute('data-i')], ok=o.en===q.en, fb=$('.prac-fb',d);
         $$('.opt',d).forEach(function(x){ x.disabled=true; if(opts[+x.getAttribute('data-i')].en===q.en) x.classList.add('right'); });
-        if(ok){ drill.right++; clearWeak(q._k); fb.className='prac-fb ok'; fb.textContent='Mooi so! Cleared from your weak words.'; }
-        else { b.classList.add('wrong'); fb.className='prac-fb no'; fb.textContent='Not quite: '+q.af+' means '+q.en+'.'; }
+        if(ok){ drill.right++; try{ if(window.KleinspanSRS) window.KleinspanSRS.recordAnswer(q.slug||String(q._k).split('|')[0],q,true); }catch(e){} clearWeak(q._k); fb.className='prac-fb ok'; fb.textContent='Mooi so! Cleared from your weak words.'; }
+        else { b.classList.add('wrong'); try{ if(window.KleinspanSRS) window.KleinspanSRS.recordAnswer(q.slug||String(q._k).split('|')[0],q,false); }catch(e){} fb.className='prac-fb no'; fb.textContent='Not quite: '+q.af+' means '+q.en+'.'; }
         var n=document.createElement('button'); n.type='button'; n.className='btn prac-next'; n.textContent=drill.k+1<drill.qs.length?'Next word':'See results';
         n.addEventListener('click',function(){ drill.k++; renderDrill(); }); d.appendChild(n); n.focus({preventScroll:true});
       });
@@ -179,10 +179,90 @@
     box.innerHTML='<ul class="weak-list" data-weak-list>'+list.slice(0,12).map(function(e){ return '<li data-k="'+esc(e._k)+'"><b lang="af">'+esc(e.af)+'</b> <span>'+esc(e.en)+'</span></li>'; }).join('')+'</ul>';
   }
 
+
+  /* ---------- Batch 3: vocabulary mastery, daily challenge, progress summary ---------- */
+  function srsStats(){ var S=window.KleinspanSRS; if(!S) return null; try{ return {s:S.stats(), all:S.all()}; }catch(e){ return null; } }
+  function paintSRS(){
+    var box=$('[data-srs-counts]'); if(!box) return;
+    var r=srsStats();
+    if(!r){ box.innerHTML='<p class="muted">Review stats are unavailable right now.</p>'; return; }
+    var s=r.s;
+    box.innerHTML='<div class="srs-count due"><b data-srs-due>'+s.due+'</b><span>Due today</span></div>'+
+      '<div class="srs-count learning"><b data-srs-learning>'+s.learning+'</b><span>Learning</span></div>'+
+      '<div class="srs-count mastered"><b data-srs-mastered>'+s.mastered+'</b><span>Mastered</span></div>';
+    var denom=s.tracked||0, pct=denom?Math.round(s.mastered/denom*100):0;
+    var fill=$('[data-srs-fill]'); if(fill) fill.style.width=pct+'%';
+    var bar=$('[data-srs-bar]'); if(bar) bar.setAttribute('aria-label','Mastery: '+s.mastered+' of '+denom+' practised words mastered');
+    var note=$('[data-srs-note]');
+    if(note) note.textContent=denom?(s.mastered+' of '+denom+' practised words mastered ('+pct+'%). A word counts as mastered once its review gap reaches 21 days.'):'Answer a few lesson practice questions or review flashcards to start tracking words.';
+    var cta=$('[data-start-review]'); if(cta) cta.textContent=s.due?'Start Review ('+s.due+' due)':'Start Review';
+  }
+  function paintChallenge(){
+    var box=$('[data-challenge-card]'); if(!box) return;
+    var S=window.KleinspanSRS, t=null, badges=0;
+    try{ if(S){ t=S.challengeToday(); badges=S.badges(); } }catch(e){}
+    if(t&&t.done){
+      box.innerHTML='<p class="ch-status is-done" data-ch-status><span class="ch-star" aria-hidden="true">★</span> Completed today · <b data-ch-score>'+esc(t.score)+'/'+esc(t.total)+'</b></p>'+
+        '<p class="muted">Daily Challenge badge earned. A new set of 5 questions unlocks tomorrow.</p>'+
+        '<a class="btn soft" href="/practice/#challenge" data-ch-link>See today’s result</a>';
+    } else {
+      box.innerHTML='<p class="ch-status" data-ch-status>Ready</p>'+
+        '<p class="muted">Five quick questions: words, listening, and word order or <span lang="af">nie … nie</span>. Finishing it counts towards your streak.</p>'+
+        '<a class="btn rose" href="/practice/#challenge" data-ch-link>Start today’s challenge</a>';
+    }
+    if(badges) box.innerHTML+='<p class="fine muted">Daily Challenge badges earned: '+badges+'</p>';
+  }
+  function lessonsCompleted(){
+    var n=0; lessons.forEach(function(l){ if(isDone(l.slug)) n++; }); return n;
+  }
+  function summaryText(){
+    var st=streak(), r=srsStats(), done=lessonsCompleted(), total=lessons.length;
+    var lines=['Kleinspan progress summary',''];
+    var d=new Date(); lines.push('Date: '+d.toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}));
+    lines.push('Streak: '+st.n+' day'+(st.n===1?'':'s')+(st.today?' (active today)':''));
+    lines.push('Lessons completed: '+done+(total?' of '+total:''));
+    if(r){
+      lines.push('Words mastered: '+r.s.mastered);
+      lines.push('Words learning: '+r.s.learning);
+      lines.push('Words due for review: '+r.s.due);
+    }
+    var S=window.KleinspanSRS, t=null; try{ t=S&&S.challengeToday(); }catch(e){}
+    lines.push('Daily challenge today: '+(t&&t.done?'completed, '+t.score+'/'+t.total:'not done yet'));
+    var wk=weak();
+    lines.push('');
+    if(wk.length){ lines.push('Words to revise:'); wk.slice(0,20).forEach(function(e){ lines.push('- '+e.af+' = '+e.en); }); }
+    else lines.push('Words to revise: none right now.');
+    lines.push('');
+    lines.push('Saved on this device at leer.allesafrikaans.com/dashboard/');
+    return lines.join('\n');
+  }
+  function showSummary(){ var pre=$('[data-summary-text]'); if(pre){ pre.textContent=summaryText(); } return summaryText(); }
+  var cp=$('[data-summary-copy]');
+  if(cp) cp.addEventListener('click',function(){
+    var txt=showSummary(), st=$('[data-summary-status]');
+    function ok(){ if(st) st.textContent='Summary copied. Paste it into a message or email.'; }
+    function fallback(){ var pre=$('[data-summary-text]'); if(pre){ pre.hidden=false; try{ var rg=document.createRange(); rg.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(rg); }catch(e){} } if(st) st.textContent='Copy didn’t work automatically. The summary is shown below so you can copy it.'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,fallback); } else fallback();
+  });
+  var pp=$('[data-summary-print]');
+  if(pp) pp.addEventListener('click',function(){
+    showSummary();
+    var area=$('[data-print-area]');
+    if(!area){ area=document.createElement('div'); area.setAttribute('data-print-area',''); area.className='print-summary'; document.body.appendChild(area); }
+    area.textContent=summaryText();
+    document.body.classList.add('printing-summary');
+    var clean=function(){ document.body.classList.remove('printing-summary'); window.removeEventListener('afterprint',clean); };
+    window.addEventListener('afterprint',clean);
+    try{ window.print(); }catch(e){ clean(); }
+  });
+
+  paintSRS();
+  paintChallenge();
   paintGoal();
   paintWeak();
   fetch('/lessons-calendar.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(j){ lessons=(j&&j.lessons||[]).filter(function(l){ return l&&l.slug; }).sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; }); paintLessons(); })
     .catch(function(){ if(idx&&idx.order){ lessons=idx.order.slice().reverse().map(function(s){ var l=idx.l[s]||{}; return {slug:s,title:l.t||s,en:l.en||'',url:'/les/'+s+'/',date:'',access:l.a||'free'}; }); } paintLessons(); });
-  window.addEventListener('storage',function(){ paintGoal(); paintWeak(); if(lessons.length) paintLessons(); });
+  window.addEventListener('storage',function(){ paintGoal(); paintWeak(); paintSRS(); paintChallenge(); if(lessons.length) paintLessons(); });
+  window.addEventListener('pageshow',function(){ paintSRS(); paintChallenge(); paintGoal(); });
 })();

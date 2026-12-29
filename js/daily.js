@@ -108,6 +108,8 @@
   function wget(){ try{ var w=JSON.parse(localStorage.getItem(WK)||'{}'); return w&&typeof w==='object'&&!Array.isArray(w)?w:{} }catch(e){ return {} } }
   function wsave(w){ try{ localStorage.setItem(WK,JSON.stringify(w)) }catch(x){} }
   function wmiss(slug,it){ if(!slug||!it) return; var w=wget(), k=wkey(slug,it), e=w[k]||{af:it.af,en:it.en,slug:slug,id:it.id||'',miss:0}; e.miss=(e.miss||0)+1; e.t=Date.now(); w[k]=e; wsave(w); }
+  /* Batch 3: feed every lesson answer into the spaced repetition engine (js/srs.js), if loaded. */
+  function srsAnswer(slug,it,ok){ try{ var S=window.KleinspanSRS; if(S&&S.recordAnswer) S.recordAnswer(slug,it,ok); }catch(e){} }
   function wright(slug,it){ if(!slug||!it) return; var w=wget(), k=wkey(slug,it); if(w[k]){ delete w[k]; wsave(w); } }
   function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   var DK='ks.daily.days';
@@ -160,8 +162,8 @@
         b.addEventListener('click',function(){
           var o=q.opts[+b.getAttribute('data-i')], ok=o===it, fb=$('.prac-fb',box);
           $$('.opt',box).forEach(function(x){x.disabled=true; if(q.opts[+x.getAttribute('data-i')]===it) x.classList.add('right')});
-          if(ok){score++;wright(PSLUG,it);dadd('words',1);fb.className='prac-fb ok';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✓</span> Mooi so! <span lang="af">'+esc(it.af)+'</span> means '+esc(it.en)+'.'}
-          else{b.classList.add('wrong');if(missed.indexOf(it)<0)missed.push(it);wmiss(PSLUG,it);fb.className='prac-fb no';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✗</span> Not quite: it’s <b lang="af">'+esc(it.af)+'</b> ('+esc(it.en)+').'; if(q.listen) playWord(it);}
+          if(ok){score++;wright(PSLUG,it);srsAnswer(PSLUG,it,true);dadd('words',1);fb.className='prac-fb ok';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✓</span> Mooi so! <span lang="af">'+esc(it.af)+'</span> means '+esc(it.en)+'.'}
+          else{b.classList.add('wrong');if(missed.indexOf(it)<0)missed.push(it);wmiss(PSLUG,it);srsAnswer(PSLUG,it,false);fb.className='prac-fb no';fb.innerHTML='<span class="fb-ic" aria-hidden="true">✗</span> Not quite: it’s <b lang="af">'+esc(it.af)+'</b> ('+esc(it.en)+').'; if(q.listen) playWord(it);}
           if(!q.listen) playWord(it);
           var n=document.createElement('button'); n.type='button'; n.className='btn prac-next'; n.textContent=k+1<qs.length?'Next question':'See how you did';
           n.addEventListener('click',function(){k++;render();var f=$('button',box);if(f)f.focus()}); box.appendChild(n); n.focus({preventScroll:true});
@@ -230,6 +232,15 @@
   function nextSlug(){ if(!lessonsIdx||!SLUG) return null; var o=lessonsIdx.order, i=o.indexOf(SLUG); return o[(i+1)%o.length] }
   function nextTitle(){ var n=nextSlug(); return n&&lessonsIdx.l[n]?lessonsIdx.l[n].t:'' }
   if(SLUG){ try{ localStorage.setItem('ks.daily.last',SLUG) }catch(e){} }
+
+  /* ---------- Batch 3: practice hub link under the lesson practice ---------- */
+  (function(){
+    if(!SLUG) return; var box=$('[data-practice]'); if(!box||box.hasAttribute('data-pool-ext')||box.parentNode.querySelector('[data-practice-cta]')) return;
+    var p=document.createElement('p'); p.className='practice-cta'; p.setAttribute('data-practice-cta','');
+    p.innerHTML='Keep these words fresh: <a href="/practice/#srs">review them with flashcards</a>, try the <a href="/practice/#listen">listening drill</a>, or take <a href="/practice/#challenge">today’s 5-question challenge</a>.';
+    box.parentNode.insertBefore(p,box.nextSibling);
+  })();
+
   // worksheet: tick and celebrate on any worksheet link (also works inside the unlocked Family Club template)
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-sheet]'); if(!a) return;
