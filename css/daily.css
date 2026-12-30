@@ -763,3 +763,9 @@ a.card:hover,.path:hover,.pk-card:hover{border-color:color-mix(in srgb,var(--ros
   .pr-tabs button{padding:0 6px;font-size:.82rem;text-align:center;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){.card,.d-nav a,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
+
+/* Hettie phrase packs: cover-only product images. */
+.pk-phrase-shots{display:flex;justify-content:center;align-items:center;gap:16px}
+.pk-phrase-shots img{width:auto;max-width:100%;height:auto;aspect-ratio:640/906;object-fit:contain}
+.pk-phrase-shots .pk-cover{width:min(100%,340px)}
+.pk-buy button[disabled]{opacity:.65;cursor:not-allowed}
