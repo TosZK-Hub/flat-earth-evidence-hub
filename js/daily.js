@@ -411,7 +411,7 @@
       set('[data-year-btn]','Start free trial · A$39 for year 1');
       set('[data-month-h]','Monthly Intro');
       set('[data-month-price]','A$2 <small>for month 1</small>');
-      set('[data-month-note]','A$2 today for Month 1, then A$9.99/mo · cancel any time');
+      set('[data-month-note]','A$2 charged immediately for Month 1 (no free trial), then A$9.99/month until you cancel.');set('[data-plans-note]','7-day free trial applies to the Annual Flash plan for first-time members. The A$2 Monthly Intro and A$99 Founding Lifetime Pass are charged immediately with no free trial. Prices in Australian dollars.');
       set('[data-month-btn]','Start · A$2 for month 1');
       set('[data-sticky-price]','A$39 first year, A$2 first month, or A$99 lifetime');
     }
@@ -424,7 +424,7 @@
   function openHandoff(plan){
     hoPlan=plan;
     if(!ho||typeof ho.showModal!=='function'){ goSignup(plan); return; }
-    var p=$('[data-ho-plan]',ho); if(p) p.textContent=plan==='year'?(ksNyDeal()?'yearly New Year deal (A$39 for year 1, then A$59 a year)':'yearly plan (A$59 a year)'):plan==='lifetime'?'Founding Lifetime Pass (A$99 once)':'monthly plan ('+(ksNyDeal()?'A$2 for month 1, then A$9.99 a month':'A$9.99 a month')+')';
+    var p=$('[data-ho-plan]',ho); if(p) p.textContent=plan==='year'?(ksNyDeal()?'yearly New Year deal (A$39 for year 1, then A$59 a year)':'yearly plan (A$59 a year)'):plan==='lifetime'?'Founding Lifetime Pass (A$99 once)':'monthly plan ('+(ksNyDeal()?'A$2 charged today for month 1, no free trial, then A$9.99 a month':'A$9.99 a month')+')'; var hc=$('[data-ho-charge]',ho); if(hc) hc.textContent=(plan==='lifetime'||(plan==='month'&&ksNyDeal()))?'Stripe’s secure checkout opens. Charged immediately with no free trial.':'Stripe’s secure checkout opens. First-time members get 7 days free, and you won’t be charged if you cancel before the 7 days are up.';
     try{ ho.showModal() }catch(e){ goSignup(plan); return; }
     var g=$('[data-ho-go]',ho); if(g) g.focus();
   }
@@ -444,7 +444,7 @@
   $$('[data-planpick]').forEach(function(fs){
     var box=fs.parentNode, btn=$('[data-checkout]',box), note=$('[data-cta-note]',box), err=$('[data-buyerr]',box);
     var sel=function(){ var c=$('input:checked',fs); return c?c.value:'year' };
-    fs.addEventListener('change',function(){ if(note) note.textContent=sel()==='year'?'After 7 days it’s A$59 a year, unless you cancel before then.':'After 7 days it’s A$9.99 a month, unless you cancel before then.'; });
+    fs.addEventListener('change',function(){ if(note) note.textContent=sel()==='year'?(ksNyDeal()?'After 7 days it’s A$39 for your first year, then A$59 a year, unless you cancel before then.':'After 7 days it’s A$59 a year, unless you cancel before then.'):(ksNyDeal()?'A$2 charged immediately for month 1 (no free trial), then A$9.99 a month until you cancel.':'After 7 days it’s A$9.99 a month, unless you cancel before then.'); });
     btn&&btn.addEventListener('click',function(){ startCheckout(sel(),btn,err) });
   });
 
