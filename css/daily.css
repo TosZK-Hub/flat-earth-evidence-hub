@@ -703,3 +703,17 @@ summary:focus-visible{outline-offset:2px}
 .inlaw-x{padding-top:8px}
 .inlaw-strip{margin:0;padding:14px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:.98rem}
 .inlaw-strip a{color:var(--ink);font-weight:700}
+/* Paywall split v2: starter worksheet Family Club gate */
+.starter-gate{margin-top:14px;padding:14px 16px;border:2px dashed var(--pink,#E58AA0);border-radius:14px}
+.starter-gate p{margin:0 0 10px}
+.starter-gate p:last-child{margin:0}
+.starter-gate-btns{display:flex;flex-wrap:wrap;gap:10px}
+.plus-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.plus-outcomes .card{padding:16px 18px}
+.plus-outcomes h2{font-size:1.15rem;margin:0 0 6px}
+.plus-outcomes p{margin:0}
+@media (max-width:700px){.plus-outcomes{grid-template-columns:1fr}}
+/* New Year 2027 pricing (staged) */
+.ny-banner{margin:12px 0 0;padding:12px 14px;border-radius:12px;border:2px solid var(--pink,#E58AA0);font-size:.98rem}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.plans.three{grid-template-columns:1fr}}
