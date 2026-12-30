@@ -1,18 +1,21 @@
-/* Kleinspan Leer service worker: offline lessons. Same-origin GETs only; the API is never cached. */
-const V = 'ksr-learn-27798925c6-freewording';
-const CORE = ['./', 'index.html', 'app.css', 'app.js', 'tokens.css', 'fonts.css', 'course.json', 'intros.json', 'audio/ui.json', 'audio/r1.json', 'manifest.webmanifest', 'icon.svg', 'privacy.html',
-  'wordmark.svg', 'hero-hettie.svg', 'imgpack/core.json', 'imgpack/r1.json',
-  'woorde.json', 'launch.json', 'hettie.js', 'hettie.css', 'twa.js', 'offline.html'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+/* Retired preview copy (/learn-redo/). This worker replaces the old offline worker,
+   deletes only that copy's own caches (ksr-learn-*), unregisters itself and sends
+   open /learn-redo/ pages to the live course at /learn/. It never touches the
+   /learn/ caches (ks-learn-*) or any saved progress in localStorage. */
+const PREFIX = 'ksr-learn-';
+const DIR = '/learn-redo/';
+self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('ksr-learn-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', (e) => {
-  const r = e.request; const u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(caches.open(V).then(async (c) => {
-    const hit = await c.match(r, { ignoreSearch: true });
-    const net = fetch(r).then((res) => { if (res.ok) c.put(r, res.clone()); return res; }).catch(async () => hit || (r.mode === 'navigate' ? (await c.match('index.html')) || c.match('offline.html') : Response.error()));
-    return hit || net;
-  }));
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith(PREFIX)).map((k) => caches.delete(k)));
+    await self.clients.claim();
+    const wins = await self.clients.matchAll({ type: 'window' });
+    await self.registration.unregister();
+    await Promise.all(wins.map((c) => {
+      const u = new URL(c.url);
+      if (u.pathname !== DIR && !u.pathname.startsWith(DIR)) return undefined;
+      return c.navigate('/learn/' + u.hash).catch(() => {});
+    }));
+  })());
 });
