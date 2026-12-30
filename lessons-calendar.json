@@ -163,6 +163,15 @@
       "url": "/les/verkleinwoorde/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "verlede-tyd",
+      "title": "Wat het jy gedoen?",
+      "en": "Past tense in Afrikaans",
+      "url": "/les/verlede-tyd/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
