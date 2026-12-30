@@ -241,6 +241,38 @@
     box.parentNode.insertBefore(p,box.nextSibling);
   })();
 
+  /* ---------- Paywall split v2: starter worksheets are Family Club (Plus) downloads via signed Worker URL ---------- */
+  var starterPlus=false;
+  function starterLinks(){ return $$('a[data-club-asset="starter-worksheet.pdf"]'); }
+  function showStarterGate(a){
+    var sec=(a&&a.closest('.sheet'))||$('#sheet'); if(!sec) return;
+    var g=$('[data-starter-gate]',sec);
+    if(!g){
+      g=document.createElement('div'); g.className='starter-gate'; g.setAttribute('data-starter-gate',''); g.setAttribute('role','status'); g.setAttribute('aria-live','polite');
+      g.innerHTML='<p><b>Printable worksheets are part of Family Club.</b></p><p class="starter-gate-btns"><a class="btn rose" href="/plus/">Unlock printable worksheets with Family Club (7 days free)</a>'+(session()?'':' <a class="btn soft" href="/learn/#/login" data-signin>Already a member? Sign in</a>')+'</p>';
+      var btn=$('a.btn[data-club-asset="starter-worksheet.pdf"]',sec);
+      if(btn&&btn.parentNode) btn.parentNode.insertBefore(g,btn.nextSibling); else sec.appendChild(g);
+    }
+    g.hidden=false;
+    try{ g.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(x){}
+  }
+  function paintStarter(isPlus){
+    starterPlus=!!isPlus;
+    starterLinks().forEach(function(a){
+      if(starterPlus){ a.removeAttribute('data-starter-locked'); if(a.classList.contains('btn')&&a.hasAttribute('data-starter-label')) a.innerHTML=a.getAttribute('data-starter-label'); }
+      else {
+        a.setAttribute('data-starter-locked','');
+        if(a.classList.contains('btn')){ if(!a.hasAttribute('data-starter-label')) a.setAttribute('data-starter-label',a.innerHTML); a.innerHTML='<span aria-hidden="true">&#128274;</span> Unlock the worksheet (PDF)'; }
+      }
+    });
+    if(starterPlus) $$('[data-starter-gate]').forEach(function(g){ g.hidden=true; });
+    else if(starterLinks().length){ var sec=starterLinks()[0].closest('.sheet'); if(sec&&!$('[data-starter-gate]',sec)){ showStarterGate(starterLinks()[0]); } }
+  }
+  if(starterLinks().length){
+    paintStarter(cachedPlus());
+    if(session()) me().then(function(m){ paintStarter(!!(m&&m.plus)); });
+  }
+
   // worksheet: tick and celebrate on any worksheet link (also works inside the unlocked Family Club template)
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[data-sheet]'); if(!a) return;
@@ -250,6 +282,7 @@
     var a=e.target.closest&&e.target.closest('a[data-club-asset]'); if(!a||!SLUG) return;
     e.preventDefault();
     var asset=a.getAttribute('data-club-asset');
+    if(asset==='starter-worksheet.pdf'&&!starterPlus){ showStarterGate(a); return; }
     if(!session()){ toast('Sign in with Family Club to download this worksheet.'); return; }
     if(a._busy) return; a._busy=1; a.setAttribute('aria-busy','true');
     api('POST','/club-assets/'+encodeURIComponent(SLUG)+'/'+encodeURIComponent(asset)+'/sign',{})
@@ -357,14 +390,41 @@
     anchor.parentNode.insertBefore(card,anchor.nextSibling);
   }
 
+  /* ---------- New Year 2027 pricing (staged): deal window 1 Jan 2027 00:00 AEST to 14 Jan 2027 23:59:59 AEST ---------- */
+  var NY_START=Date.parse('2027-01-01T00:00:00+10:00'), NY_END=Date.parse('2027-01-14T23:59:59+10:00');
+  function ksNyDeal(t){ t=typeof t==='number'?t:Date.now(); return t>=NY_START && t<=NY_END; }
+  function ksNyLifetime(t){ t=typeof t==='number'?t:Date.now(); return t<=NY_END; }
+  (function(){
+    var deal=ksNyDeal(), life=ksNyLifetime();
+    var set=function(sel,html){ $$(sel).forEach(function(el){ el.innerHTML=html; }); };
+    var banner=$('[data-ny-banner]');
+    if(banner) banner.hidden=!deal;
+    var lt=$('[data-plan-card="lifetime"]');
+    if(lt) lt.hidden=!life;
+    var plans=$('[data-plans]'); if(plans) plans.classList.toggle('three',life);
+    if(deal){
+      set('[data-price-line]','New Year Deal: A$39 for your first year, then A$59 a year · 7 days free for first-time members · cancel any time');
+      set('[data-year-tag]','New Year Deal · featured');
+      set('[data-year-h]','Annual Flash');
+      set('[data-year-price]','A$39 <small>for year 1</small>');
+      set('[data-year-note]','A$3.25 a month for your first year, then renews at A$59 a year. 7 days free for first-time members.');
+      set('[data-year-btn]','Start free trial · A$39 for year 1');
+      set('[data-month-h]','Monthly Intro');
+      set('[data-month-price]','A$2 <small>for month 1</small>');
+      set('[data-month-note]','A$2 today for Month 1, then A$9.99/mo · cancel any time');
+      set('[data-month-btn]','Start · A$2 for month 1');
+      set('[data-sticky-price]','A$39 first year, A$2 first month, or A$99 lifetime');
+    }
+  })();
+
   /* ---------- checkout (same Worker calls as /learn/) + signed-out handoff ---------- */
   var errMsg=function(e){ return e&&e.code==='offline'?'You look offline. Check your connection and try again.':(e&&e.status===401)?'Your sign-in has expired. Sign in again in the course, then come back here.':'Sorry, checkout didn’t open. Please try again in a moment.' };
   var ho=$('#handoff'), hoPlan='year';
-  function goSignup(plan){ plan=plan==='month'?'month':'year'; try{ sessionStorage.setItem('ks.pendPlan',plan); localStorage.setItem('ks.daily.return',location.pathname) }catch(e){} location.href='/learn/#/signup?plan='+plan; }
+  function goSignup(plan){ plan=plan==='month'?'month':plan==='lifetime'?'lifetime':'year'; try{ sessionStorage.setItem('ks.pendPlan',plan); localStorage.setItem('ks.daily.return',location.pathname) }catch(e){} location.href='/learn/#/signup?plan='+plan; }
   function openHandoff(plan){
     hoPlan=plan;
     if(!ho||typeof ho.showModal!=='function'){ goSignup(plan); return; }
-    var p=$('[data-ho-plan]',ho); if(p) p.textContent=plan==='year'?'yearly plan (A$59 a year)':'monthly plan (A$7.99 a month)';
+    var p=$('[data-ho-plan]',ho); if(p) p.textContent=plan==='year'?(ksNyDeal()?'yearly New Year deal (A$39 for year 1, then A$59 a year)':'yearly plan (A$59 a year)'):plan==='lifetime'?'Founding Lifetime Pass (A$99 once)':'monthly plan ('+(ksNyDeal()?'A$2 for month 1, then A$9.99 a month':'A$9.99 a month')+')';
     try{ ho.showModal() }catch(e){ goSignup(plan); return; }
     var g=$('[data-ho-go]',ho); if(g) g.focus();
   }
@@ -384,7 +444,7 @@
   $$('[data-planpick]').forEach(function(fs){
     var box=fs.parentNode, btn=$('[data-checkout]',box), note=$('[data-cta-note]',box), err=$('[data-buyerr]',box);
     var sel=function(){ var c=$('input:checked',fs); return c?c.value:'year' };
-    fs.addEventListener('change',function(){ if(note) note.textContent=sel()==='year'?'After 7 days it’s A$59 a year, unless you cancel before then.':'After 7 days it’s A$7.99 a month, unless you cancel before then.'; });
+    fs.addEventListener('change',function(){ if(note) note.textContent=sel()==='year'?'After 7 days it’s A$59 a year, unless you cancel before then.':'After 7 days it’s A$9.99 a month, unless you cancel before then.'; });
     btn&&btn.addEventListener('click',function(){ startCheckout(sel(),btn,err) });
   });
 
