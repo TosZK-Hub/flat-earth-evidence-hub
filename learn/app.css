@@ -953,3 +953,13 @@ html.ks-twa .plus-sell{display:none!important}
 .hello-hear small{display:block;font-size:.85rem;opacity:.8}
 /* Short phones (e.g. 667px tall): shrink Hettie's hello image so the tap-to-hear row clears the fixed "Let's start" bar */
 @media (max-height:740px){.hello-card:has(.hello-hear){gap:6px;padding-top:2px}.hello-card:has(.hello-hear)>img,.hello-card:has(.hello-hear)>svg{width:min(30vw,21vh)}.hello-card:has(.hello-hear) .hello-body{padding:12px 14px}}
+
+
+/* activation: first-lesson start card (2026-12-31) */
+.start-card{display:flex;gap:14px;align-items:center;margin:14px 0 4px;padding:16px;border-radius:var(--r-l,20px);background:var(--c-card);box-shadow:0 0 0 2px var(--c-line) inset,0 4px 0 0 var(--c-line)}
+.start-card>img{width:84px;height:84px;flex:none;object-fit:contain}
+.start-card h2{margin:0 0 4px;font-size:1.2rem}
+.start-card p{margin:0 0 12px;font-size:.95rem}
+.start-card .btn{width:100%;justify-content:center;white-space:normal;flex-wrap:wrap;column-gap:6px;row-gap:0;line-height:1.25;padding-top:10px;padding-bottom:10px}
+.start-card .btn>span{white-space:nowrap}
+@media (max-width:420px){.start-card{align-items:flex-start}.start-card>img{width:60px;height:60px}}
