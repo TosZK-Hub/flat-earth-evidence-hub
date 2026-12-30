@@ -63,3 +63,8 @@
 .plus-glance b{display:block;margin-bottom:4px}
 .plus-glance p{margin:0}
 .plus-price{font-weight:700;margin:12px 0 0}
+
+/* Site polish pass 2026-12-30 */
+.st-slots{align-items:end}
+.st-slot label{line-height:1.25}
+.nn-samples button,.chip{min-height:40px}

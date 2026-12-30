@@ -77,3 +77,14 @@
   .cal-cell.is-future .cs{display:block;font-size:.66rem;line-height:1.1}
   .cal-how{grid-template-columns:repeat(3,1fr)}
 }
+
+/* Site polish pass 2026-12-30 */
+.cal-status{flex-wrap:wrap;gap:6px 10px;border-radius:16px}
+.cal-status a{white-space:nowrap}
+.cal-list a,.cal-list button.lnk{min-height:44px;padding:8px 6px;display:inline-flex;align-items:center;white-space:nowrap}
+@media (max-width:520px){
+  .cal-cell{min-height:54px;padding:4px 3px}
+  .cal-cell .dn{font-size:.82rem}
+  .cal-list li{gap:6px 10px}
+  .cal-list .ld{width:54px}
+}
