@@ -231,7 +231,7 @@
     } catch (e) {
       typing(false);
       const msg = e.code === 'hettie_daily_limit' ? (e.body && e.body.plus ? `That’s all ${e.body.limit} of today’s chats, my friend. Ek is môre weer hier! (Tomorrow’s chats open at 10:00 Brisbane time.)`
-          : `That’s your ${e.body ? e.body.limit : ''} free chats for today. Kleinspan Plus gives you up to 60 a day with me, plus all the Plus levels. Ek sien jou môre!`)
+          : `That’s your ${e.body ? e.body.limit : ''} free chats for today. Kleinspan Family Club gives you up to 60 a day with me, plus every Family Club level. Ek sien jou môre!`)
         : e.code === 'offline' ? 'Jy is aflyn: you’re offline. I need the internet to answer, but your lessons still work.'
         : e.code === 'slow_down' ? 'Stadig oor! Give me a few seconds to catch my breath.'
         : e.code === 'hettie_busy' ? 'Ek is bietjie oorwerk vandag: I’ve had a very busy day. Please try again later.'

@@ -25,9 +25,9 @@
     if (/\/billing\/(checkout|portal)\b/.test(u)) return Promise.reject(Object.assign(new Error('Not available in the Android app.'), { code: 'twa_billing' }));
     return f.apply(this, arguments);
   };
-  var NOTE = 'Kleinspan Plus can’t be bought in the Android app. If you already have Plus on your account, sign in and it unlocks here too.';
+  var NOTE = 'Kleinspan Family Club can’t be bought in the Android app. If you already have Family Club on your account, sign in and it unlocks here too.';
   var RULES = [
-    [/\s*Kleinspan Plus gives you up to \d+ a day with me, plus all the Plus levels\.\s*/g, ' '],
+    [/\s*Kleinspan Family Club gives you up to \d+ a day with me, plus every Family Club level\.\s*/g, ' '],
     [/\s*(?:First-time|New) members can try it free for \d+ days(?:\.|, then it’s A\$[\d.]+\/month or A\$[\d.]+\/year\.)/g, ''],
     [/\s*It’s A\$[\d.]+\/month or A\$[\d.]+\/year\./g, '']
   ];
@@ -35,7 +35,7 @@
     var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), t;
     while ((t = w.nextNode())) {
       var s = t.data, o = s;
-      if (s.indexOf('Plus') < 0 && s.indexOf('A$') < 0 && s.indexOf('free for') < 0) continue;
+      if (s.indexOf('Family Club') < 0 && s.indexOf('A$') < 0 && s.indexOf('free for') < 0) continue;
       for (var i = 0; i < RULES.length; i++) s = s.replace(RULES[i][0], RULES[i][1]);
       if (s !== o) t.data = s;
     }
