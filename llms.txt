@@ -8,7 +8,7 @@ Key facts:
 - Lesson calendar: https://leer.allesafrikaans.com/kalender/ (daily lessons by date; today’s lesson is free for everyone, past dates are open for Family Club members, future dates are coming soon).
 - Family Club: https://leer.allesafrikaans.com/plus/ (A$9.99 a month or A$59 a year, about A$4.92 a month; 7-day free trial for first-time members; cancel any time). Family Club and Kleinspan Plus are the same membership.
 - Printable packs: https://leer.allesafrikaans.com/pakke/ (Kleure en Vorms A$5, Getalle 1 tot 20 A$6, Alfabetkaarte A$7, Hettie se Alledaagse Handboek & Werkboek A$9, Klein Begin Bundel A$15; instant A4 PDF, nothing is posted).
-- Full course: https://leer.allesafrikaans.com/learn/ (free Beginner level, 52 short lessons, no account needed; Graad 1 to 12 are included with Family Club; accounts are for ages 16 and over).
+- Full course: https://leer.allesafrikaans.com/learn/ (69 Beginner lessons in 12 units, 500 lessons in total; Beginner Unit 1 (Hallo!, 7 lessons) and Graad 1 Unit 1 are free with no account; the rest of Beginner and Graad 1 to 12 need Family Club; accounts are for ages 16 and over).
 - Every Afrikaans word and sentence is spoken (AI-generated speech). Spelling follows the Afrikaanse Woordelys en Spelreëls.
 - Graad 1 to 12 are modelled on CAPS Afrikaans First Additional Language. The course is not endorsed by the Department of Basic Education.
 - Made for families with young children learning Afrikaans together, including South African families abroad in Australia and New Zealand, plus adults, teens, partners of South Africans and heritage learners.
@@ -49,9 +49,9 @@ Key facts:
 
 ## The full course
 
-- [Learn Afrikaans online with Hettie](https://leer.allesafrikaans.com/learn-afrikaans-online.html): Learn Afrikaans online in your browser: the free Beginner level (69 short lessons), every word spoken, then Graad 1 to 12 modelled on CAPS FAL.
-- [Afrikaans for kids and teens](https://leer.allesafrikaans.com/afrikaans-for-kids-and-teens.html): Learning Afrikaans as a family: younger learners use a profile on a parent’s account, teens 16+ can have their own. Free Beginner level, no ads.
-- [Afrikaans lessons in Australia and New Zealand](https://leer.allesafrikaans.com/afrikaans-lessons-australia-nz.html): Online Afrikaans lessons for families and learners in Australia and New Zealand: free Beginner level, Family Club in Australian dollars, works offline.
+- [Learn Afrikaans online with Hettie](https://leer.allesafrikaans.com/learn-afrikaans-online.html): Learn Afrikaans online in your browser: 69 short Beginner lessons, free to start with Unit 1 (Hallo!, 7 lessons), every word spoken, then Graad 1 to 12 modelled on CAPS FAL.
+- [Afrikaans for kids and teens](https://leer.allesafrikaans.com/afrikaans-for-kids-and-teens.html): Learning Afrikaans as a family: younger learners use a profile on a parent’s account, teens 16+ can have their own. Beginner Unit 1 (Hallo!, 7 lessons) and Graad 1 Unit 1 free, no ads.
+- [Afrikaans lessons in Australia and New Zealand](https://leer.allesafrikaans.com/afrikaans-lessons-australia-nz.html): Online Afrikaans lessons for families and learners in Australia and New Zealand: Beginner Unit 1 and Graad 1 Unit 1 free, the rest with Family Club in Australian dollars, works offline.
 - [FAQ](https://leer.allesafrikaans.com/faq.html): Levels, Family Club (Kleinspan Plus), accounts, cancelling and refunds: answers about Leer Afrikaans met Hettie.
 - [About](https://leer.allesafrikaans.com/about.html): Kleinspan makes Leer Afrikaans met Hettie, an online Afrikaans course for adults and teens, from first words to Graad 12.
 
