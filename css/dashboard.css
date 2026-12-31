@@ -1,0 +1,49 @@
+/* Stage 3 dashboard upgrade — cohesive with daily.css tokens (light + dark) */
+@media (max-width:920px){
+  .d-bar{flex-wrap:wrap;padding:8px 0;gap:8px 10px}
+  .d-nav{order:3;flex:1 1 100%;margin-left:0;flex-wrap:wrap;gap:6px;padding-top:2px}
+  .d-nav a{font-size:.88rem;padding:6px 10px;background:var(--paper-2)}
+  .d-nav a.club{background:var(--card);border:1.5px solid var(--ink)}
+  .d-bar .acct-btn{margin-left:auto}
+}
+
+.dash-hero{padding:24px 0 18px;overflow:hidden}
+.dash-hero h1{font-size:clamp(1.9rem,6vw,2.9rem);margin:0 0 8px}
+
+/* Account saving status + multi-child profile switcher */
+.dash-acct-bar{margin-top:16px;padding:12px 16px;border-radius:var(--r-sm);background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;font-size:.92rem}
+.dash-sync-txt{margin:0;color:var(--muted)}
+.dash-sync-txt strong{color:var(--ink)}
+.dash-acct-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dash-export-btn{min-height:40px;padding:6px 13px;font-size:.86rem}
+
+.profile-bar{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.profile-bar[hidden]{display:none}
+.profile-lbl{font-size:.84rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.profile-pill{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.profile-pill:hover{border-color:var(--rose)}
+.profile-pill[aria-pressed="true"]{background:var(--pink-soft);border-color:var(--rose);color:var(--rose-ink)}
+
+/* Top hero card: One clear next step */
+.dash-next-hero{margin-bottom:20px;padding:22px;border:2px solid var(--rose);background:linear-gradient(180deg,var(--pink-soft),var(--card) 58%);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.dash-next-hero-copy{flex:1 1 300px}
+.dash-next-hero .kicker{margin:0 0 6px}
+.dash-next-hero h2{margin:0 0 6px;font-size:clamp(1.4rem,4.5vw,1.95rem)}
+.dash-next-hero p{margin:0;color:var(--muted);max-width:58ch}
+.dash-next-hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* Distinct Course progress card */
+.course-stat{font-family:var(--display);font-size:1.8rem;font-weight:600;line-height:1.1;margin:4px 0 6px;color:var(--ink)}
+.course-stat small{font-family:var(--text);font-size:.92rem;font-weight:400;color:var(--muted)}
+.course-meta{font-size:.92rem;color:var(--muted);margin:0 0 14px}
+
+/* Real-data milestones (honest achievements) */
+.mile-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.mile-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--paper-2);font-size:.92rem;color:var(--muted)}
+.mile-item.is-done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ink);font-weight:700}
+.mile-tick{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--muted)}
+.mile-item.is-done .mile-tick{background:var(--ok);border-color:var(--ok);color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+}
