@@ -398,3 +398,83 @@
   }
   function paintChallenge(){
     var box=$('[data-challenge-card]'); if(!box) return;
+    var S=window.KleinspanSRS, t=null, badges=0;
+    try{ if(S){ t=S.challengeToday(); badges=S.badges(); } }catch(e){}
+    if(t&&t.done){
+      box.innerHTML='<p class="ch-status is-done" data-ch-status><span class="ch-star" aria-hidden="true">★</span> Completed today · <b data-ch-score>'+esc(t.score)+'/'+esc(t.total)+'</b></p>'+
+        '<p class="muted">Daily Challenge badge earned. A new set of 5 questions unlocks tomorrow.</p>'+
+        '<a class="btn soft" href="/practice/#challenge" data-ch-link>See today’s result</a>';
+    } else {
+      box.innerHTML='<p class="ch-status" data-ch-status>Ready</p>'+
+        '<p class="muted">Five quick questions: words, listening, and word order or <span lang="af">nie … nie</span>. Finishing it counts towards your streak.</p>'+
+        '<a class="btn rose" href="/practice/#challenge" data-ch-link>Start today’s challenge</a>';
+    }
+    if(badges) box.innerHTML+='<p class="fine muted">Daily Challenge badges earned: '+badges+'</p>';
+  }
+  function lessonsCompleted(){
+    var n=0; lessons.forEach(function(l){ if(isDone(l.slug)) n++; }); return n;
+  }
+  function summaryText(){
+    var st=streak(), r=srsStats(), done=lessonsCompleted(), total=lessons.length, cItems=courseItemCount();
+    var lines=['Kleinspan progress summary',''];
+    var d=new Date(); lines.push('Date: '+d.toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}));
+    var ch=activeChildObj(); if(ch&&ch.name) lines.push('Learner: '+ch.name);
+    lines.push('Streak: '+st.n+' day'+(st.n===1?'':'s')+(st.today?' (active today)':''));
+    lines.push('Daily lessons completed: '+done+(total?' of '+total:''));
+    lines.push('Full course items recorded: '+cItems);
+    if(r){
+      lines.push('Words mastered: '+r.s.mastered);
+      lines.push('Words learning: '+r.s.learning);
+      lines.push('Words due for review: '+r.s.due);
+    }
+    var S=window.KleinspanSRS, t=null; try{ t=S&&S.challengeToday(); }catch(e){}
+    lines.push('Daily challenge today: '+(t&&t.done?'completed, '+t.score+'/'+t.total:'not done yet'));
+    var wk=weak();
+    lines.push('');
+    if(wk.length){ lines.push('Words to revise:'); wk.slice(0,20).forEach(function(e){ lines.push('- '+e.af+' = '+e.en); }); }
+    else lines.push('Words to revise: none right now.');
+    lines.push('');
+    lines.push((session()?'Synced to your Kleinspan account':'Saved on this device')+' at leer.allesafrikaans.com/dashboard/');
+    return lines.join('\n');
+  }
+  function showSummary(){ var pre=$('[data-summary-text]'); if(pre){ pre.textContent=summaryText(); } return summaryText(); }
+  var cp=$('[data-summary-copy]');
+  if(cp) cp.addEventListener('click',function(){
+    var txt=showSummary(), st=$('[data-summary-status]');
+    function ok(){ if(st) st.textContent='Summary copied. Paste it into a message or email.'; }
+    function fallback(){ var pre=$('[data-summary-text]'); if(pre){ pre.hidden=false; try{ var rg=document.createRange(); rg.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(rg); }catch(e){} } if(st) st.textContent='Copy didn’t work automatically. The summary is shown below so you can copy it.'; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,fallback); } else fallback();
+  });
+  var pp=$('[data-summary-print]');
+  if(pp) pp.addEventListener('click',function(){
+    showSummary();
+    var area=$('[data-print-area]');
+    if(!area){ area=document.createElement('div'); area.setAttribute('data-print-area',''); area.className='print-summary'; document.body.appendChild(area); }
+    area.textContent=summaryText();
+    document.body.classList.add('printing-summary');
+    var clean=function(){ document.body.classList.remove('printing-summary'); window.removeEventListener('afterprint',clean); };
+    window.addEventListener('afterprint',clean);
+    try{ window.print(); }catch(e){ clean(); }
+  });
+
+  function repaintAll(){
+    paintAccountBar();
+    paintSRS();
+    paintChallenge();
+    paintGoal();
+    paintWeak();
+    paintCourse();
+    if(lessons.length) paintLessons();
+    paintHero();
+    paintMilestones();
+  }
+
+  refreshMember();
+  repaintAll();
+  fetch('/lessons-calendar.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){ lessons=(j&&j.lessons||[]).filter(function(l){ return l&&l.slug; }).sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; }); paintLessons(); paintHero(); paintMilestones(); })
+    .catch(function(){ if(idx&&idx.order){ lessons=idx.order.slice().reverse().map(function(s){ var l=idx.l[s]||{}; return {slug:s,title:l.t||s,en:l.en||'',url:'/les/'+s+'/',date:'',access:l.a||'free'}; }); } paintLessons(); paintHero(); paintMilestones(); });
+  window.addEventListener('storage',repaintAll);
+  window.addEventListener('pageshow',repaintAll);
+  window.addEventListener('ks:daily-synced',repaintAll);
+})();
