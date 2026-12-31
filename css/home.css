@@ -1,0 +1,89 @@
+/* Stage 3 homepage upgrade — cohesive with daily.css tokens (light + dark) */
+.hero-home.home-v3{padding:26px 0 32px}
+.hero-home.home-v3::before{width:460px;height:460px;right:-160px;top:-180px;opacity:.5}
+.home-v3 .hero-grid{display:grid;gap:24px;align-items:center}
+@media (min-width:900px){
+  .hero-home.home-v3{padding:38px 0 44px}
+  .home-v3 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:36px}
+}
+.home-v3 .home-kicker{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-ink);margin:0 0 8px}
+.home-v3 h1{font-size:clamp(2rem,7.2vw,3.35rem);line-height:1.06;margin:0 0 12px}
+.home-v3 .home-lede{font-size:1.06rem;line-height:1.55;color:var(--muted);max-width:56ch;margin:0 0 18px}
+.home-v3 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.home-v3 .hero-trust{margin:0;font-size:.88rem;color:var(--muted)}
+
+/* Returning learner continue banner */
+.home-resume{margin:0 0 16px;padding:12px 15px;border-radius:var(--r-sm);background:var(--card);border:1.5px solid var(--rose);box-shadow:var(--shadow);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;font-size:.95rem}
+.home-resume[hidden]{display:none}
+.home-resume-text{margin:0;color:var(--ink)}
+.home-resume-text strong{color:var(--rose-ink)}
+.home-resume-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.home-resume-acts .btn{min-height:40px;padding:7px 14px;font-size:.9rem}
+.home-resume-dash{font-size:.88rem;font-weight:700;white-space:nowrap}
+
+/* Today's lesson spotlight card inside hero */
+.today-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;align-items:center}
+@media (max-width:380px){.today-card{grid-template-columns:minmax(0,1fr) 92px;gap:12px;padding:14px}}
+@media (min-width:900px){.today-card{grid-template-columns:minmax(0,1fr) 148px;gap:18px;padding:20px}}
+.today-card .eyebrow{margin:0 0 6px;font-size:.84rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.today-card .today-title{font-family:var(--display);font-size:clamp(1.3rem,4.5vw,1.75rem);line-height:1.12;margin:0 0 6px;color:var(--ink)}
+.today-card .today-lede{font-size:.92rem;line-height:1.45;color:var(--muted);margin:0 0 10px}
+.today-card .today-meta{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.today-card .today-go{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.94rem;color:var(--rose-ink);text-decoration:none;min-height:44px}
+.today-card .today-go:hover{text-decoration:underline}
+.today-card .today-thumb{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:9/16;background:var(--paper-2)}
+.today-card .today-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.today-card .today-thumb .reel-play{width:38px;height:38px}
+.today-card .today-thumb .reel-play svg{width:16px;height:16px}
+
+/* New Year 2027 promo strip (shown only 1-14 Jan 2027 AEST) */
+.ny-strip{background:var(--pink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.ny-strip[hidden]{display:none}
+.ny-strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;font-size:.93rem}
+.ny-strip-in p{margin:0;color:var(--ink)}
+.ny-strip-in .ny-cta{font-weight:700;color:var(--rose-ink);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+
+/* Pathways polish */
+.home-path-card{display:flex;flex-direction:column;gap:8px;padding:20px}
+.home-path-card h3{margin:0;font-size:1.3rem}
+.home-path-card .muted{margin:0 0 4px;font-size:.95rem}
+.home-path-cta{margin-top:4px;align-self:flex-start}
+.home-path-card .path-links{margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+
+/* Starter lessons footer actions */
+.shelf-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+.shelf-acts .shelf-link{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+/* Popular printable packs discovery strip */
+.packs-discovery{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.packs-discovery-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.packs-discovery-head h3{margin:0;font-size:1.25rem}
+.packs-grid{display:grid;gap:14px}
+@media (min-width:760px){.packs-grid{grid-template-columns:repeat(3,1fr)}}
+.pack-mini{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s ease,border-color .15s ease}
+.pack-mini:hover{transform:translateY(-2px);border-color:var(--rose);text-decoration:none}
+.pack-mini-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pack-mini-price{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--rose-ink);white-space:nowrap}
+.pack-mini-title{font-family:var(--display);font-weight:600;font-size:1.08rem;line-height:1.2;margin:0}
+.pack-mini-desc{font-size:.9rem;color:var(--muted);margin:0}
+.pack-mini-go{margin-top:auto;padding-top:6px;font-size:.88rem;font-weight:700;color:var(--rose-ink)}
+
+/* Compact section spacing on mobile so page feels focused */
+@media (max-width:640px){
+  .sec{padding:34px 0}
+  .sec.first{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pack-mini{transition:none}
+  .pack-mini:hover{transform:none}
+}
+
+/* Fix tablet header overflow (720px-920px) where logo + Beta + 5 nav links + Sign in + theme toggle exceed 768px */
+@media (max-width:920px){
+  .d-bar{flex-wrap:wrap;padding:8px 0;gap:8px 10px}
+  .d-nav{order:3;flex:1 1 100%;margin-left:0;flex-wrap:wrap;gap:6px;padding-top:2px}
+  .d-nav a{font-size:.88rem;padding:6px 10px;background:var(--paper-2)}
+  .d-nav a.club{background:var(--card);border:1.5px solid var(--ink)}
+  .d-bar .acct-btn{margin-left:auto}
+}
+.hero-home.home-v3{overflow:hidden}
