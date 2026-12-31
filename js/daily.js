@@ -68,7 +68,7 @@
   sayAu.addEventListener('ended',stopSay);
   function bindSay(root){
     $$('.say',root).forEach(function(b){
-      if(b._b) return; b._b=1;
+      if(b._b) return; b._b=1; if(b.hasAttribute('aria-label')&&$('.txt',b)) b.removeAttribute('aria-label');
       b.addEventListener('click',function(){
         if(b.hasAttribute('data-locked')&&!isMember){ lockedTap(); return; }
         var same=cur===b; stopSay(); if(same) return;

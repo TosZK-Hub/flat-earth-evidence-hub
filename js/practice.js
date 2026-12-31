@@ -127,7 +127,7 @@
     var hasAudio=!!(w.pack&&w.clip);
     box.innerHTML='<div class="prac-top"><span>Card '+(srs.i+1)+' of '+srs.queue.length+'</span><span class="prac-bar" aria-hidden="true"><i style="width:'+(srs.i/srs.queue.length*100)+'%"></i></span></div>'+
       '<div class="fc" data-fc>'+
-      '<button type="button" class="fc-card" data-flip aria-pressed="false" aria-label="Show the English meaning">'+
+      '<button type="button" class="fc-card" data-flip aria-pressed="false">'+
       '<span class="fc-tag">'+esc(statusLabel(w.key))+(w.topic?' · '+esc(w.topic):'')+'</span>'+
       '<span class="fc-af" lang="af">'+esc(w.af)+'</span>'+
       '<span class="fc-en" data-fc-en hidden>'+esc(w.en)+'</span>'+
@@ -142,7 +142,7 @@
     flip.addEventListener('click',function(){
       srs.flipped=!srs.flipped;
       $('[data-fc-en]',box).hidden=!srs.flipped; $('[data-fc-hint]',box).textContent=srs.flipped?'Tap to hide':'Tap to flip';
-      flip.setAttribute('aria-pressed',srs.flipped?'true':'false'); flip.setAttribute('aria-label',srs.flipped?'Hide the English meaning':'Show the English meaning');
+      flip.setAttribute('aria-pressed',srs.flipped?'true':'false');
       flip.classList.toggle('flipped',srs.flipped);
       $('[data-grades]',box).hidden=false;
     });
