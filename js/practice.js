@@ -64,6 +64,7 @@
       p.hidden=!on;
     });
     if(focus) $('#tab-'+mode).focus();
+    if(!DATA) return;
     if(mode==='srs'&&!srs.started) startSRS();
     if(mode==='listen'&&!listen.started) startListen();
     if(mode==='challenge'&&!chal.started) startChallenge();
@@ -294,9 +295,16 @@
   /* ---------- boot ---------- */
   loadData().then(function(){
     paintStats();
+    if(!srs.started) startSRS();
+    if(!listen.started) startListen();
+    if(!chal.started) startChallenge();
     showMode(modeFromHash());
   }).catch(function(){
     $$('[data-srs-box],[data-listen-box],[data-challenge-box]').forEach(function(b){ b.innerHTML='<p class="muted">Sorry, the practice words didn’t load. Please refresh the page.</p>'; });
   });
   window.addEventListener('storage',paintStats);
+  window.addEventListener('ks:daily-synced',function(){
+    paintStats();
+    if(DATA&&chal.started&&chal.k===0&&!chal.answers.length) startChallenge();
+  });
 })();
