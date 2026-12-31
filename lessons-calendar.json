@@ -172,6 +172,15 @@
       "url": "/les/verlede-tyd/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "vrye-tyd",
+      "title": "Wat doen jy in jou vrye tyd?",
+      "en": "Hobbies and likes in Afrikaans",
+      "url": "/les/vrye-tyd/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
