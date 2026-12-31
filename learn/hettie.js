@@ -102,7 +102,7 @@
       <section id="hh-panel" class="hh-panel" role="dialog" aria-modal="true" aria-labelledby="hh-title" aria-describedby="hh-note" hidden>
         <header class="hh-head">
           <div class="hh-ava"><img src="${ART}" alt="Hettie Hadida, the hadeda" width="52" height="52"></div>
-          <div class="hh-ttl"><h2 id="hh-title">Hettie <span class="hh-beta" title="Beta: Hettie is new and still learning. Please tell us when she gets something wrong.">Beta</span></h2><span>Jou Afrikaans-juffrou · Your Afrikaans teacher</span></div>
+          <div class="hh-ttl"><h2 id="hh-title">Hettie</h2><span>Jou Afrikaans-juffrou · Your Afrikaans teacher</span></div>
           <span class="hh-left" id="hh-left" aria-live="polite"></span>
           <button class="hh-x" type="button" data-hh="close" aria-label="Close Hettie">${ICON.close}</button>
         </header>
@@ -113,7 +113,7 @@
           <textarea id="hh-in" rows="1" maxlength="500" placeholder="Skryf in Afrikaans of Engels…" autocomplete="off" spellcheck="false" lang="af"></textarea>
           <button class="hh-send" type="submit" aria-label="Stuur · Send">${ICON.send}</button>
         </form>
-        <p class="hh-note" id="hh-note">Hettie is an AI teacher in beta and can make mistakes: if something looks wrong, check the grammar note or tap 👎. Your chat stays on this device. <button type="button" class="hh-link" data-hh="clear">Clear chat</button></p>
+        <p class="hh-note" id="hh-note">Hettie is an AI teacher and can make mistakes: if something looks wrong, check the grammar note or tap 👎. Your chat stays on this device. <button type="button" class="hh-link" data-hh="clear">Clear chat</button></p>
       </section>`);
     const fab = $('#hh-fab'), panel = $('#hh-panel');
     fab.onclick = () => openPanel();
