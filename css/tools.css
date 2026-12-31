@@ -68,3 +68,36 @@
 .st-slots{align-items:end}
 .st-slot label{line-height:1.25}
 .nn-samples button,.chip{min-height:40px}
+
+/* Sentence builder upgrade 2026-12-31: levels, hints, explanations */
+.st-access{margin:10px 0 4px;padding:10px 14px;border-radius:var(--r-sm);background:var(--paper-2);border:1px solid var(--line)}
+.st-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.st-level{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.st-level[aria-selected="true"]{border-color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.st-level:focus-visible,.st-nav-b:focus-visible,.st-tile:focus-visible,.st-clear-progress:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.st-level-name{font-weight:800}
+.st-level-meta{font-size:.8rem;color:var(--muted)}
+.st-free,.st-lock{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-top:2px}
+.st-free{background:var(--ok-soft);color:var(--ok)}
+.st-lock{background:var(--pink-soft);color:var(--rose-ink)}
+.st-nav{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 4px}
+.st-nav-b{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 .95rem var(--text);cursor:pointer}
+.st-nav-b.cur{border-color:var(--rose);box-shadow:inset 0 0 0 1.5px var(--rose)}
+.st-nav-b.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.st-nav-b.locked{border-style:dashed;opacity:.85}
+.st-level-desc{margin:4px 0 8px}
+.st-tile{position:relative}
+.st-slotno{position:absolute;top:-9px;left:-6px;font-size:.66rem;font-weight:700;line-height:1;padding:2px 5px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);color:var(--muted)}
+.st-tile.hint-verb{border-color:var(--rose);border-style:solid;box-shadow:0 0 0 3px var(--pink-soft)}
+.st-tile.hint-verb .st-role,.st-tile.hint-next .st-role{font-size:.7rem;font-weight:800;color:var(--rose-ink)}
+.st-tile.hint-next{border-color:var(--ok);border-style:dashed;border-width:2.5px;background:var(--ok-soft)}
+.st-hint-out:empty{display:none}
+.st-hint-msg{margin:10px 0 0;padding:10px 12px;border-radius:var(--r-sm);border-left:4px solid var(--rose);background:var(--paper-2)}
+.tr-mistake{font-weight:700}
+.st-gate{margin-top:12px;padding:14px 16px;border:2px dashed var(--rose);border-radius:14px;background:var(--card)}
+.st-gate p{margin:0 0 8px}
+.st-progress{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px}
+.st-progress p{margin:0}
+.st-clear-progress{background:none;border:0;padding:8px 0;min-height:44px;color:var(--rose-ink);font:600 .9rem var(--text);text-decoration:underline;cursor:pointer}
+.st-hear{min-height:44px}
+@media (max-width:380px){.st-level{padding:8px 6px}.st-level-meta{font-size:.74rem}}
