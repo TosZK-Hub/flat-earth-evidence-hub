@@ -16,7 +16,7 @@
 <h2>What we collect</h2>
 <ul>
 <li><strong>Your email address and a password.</strong> The password is never stored: we keep only a salted PBKDF2-SHA256 hash (100,000 iterations).</li>
-<li><strong>Profiles.</strong> Each account has 1 to 3 learner profiles. For each one we store only a display name or nickname, an avatar picture, and lesson progress: which lessons were finished, XP earned, whether there were mistakes, and the local date (used for streaks). We don’t ask for surnames, birthdays, photos, locations or phone numbers.</li>
+<li><strong>Profiles.</strong> Each account has 1 to 3 learner profiles. For each one we store only a display name or nickname, an avatar picture, and lesson progress: which lessons were finished, XP earned, whether there were mistakes, and the local date (used for streaks). If you use daily lessons, the dashboard or Practice Hub while signed in, we also store that progress, your goal and your flashcard review dates. We don’t ask for surnames, birthdays, photos, locations or phone numbers.</li>
 <li><strong>A sign-in token</strong> kept on your device. Our server stores only a hash of it, and it expires after 60 days or when you sign out.</li>
 <li><strong>Your plan status</strong> (free or Kleinspan Family Club). Stripe handles payment: you enter card details on Stripe’s checkout page, never in our app. We store your Stripe customer and subscription references, the plan, its status and renewal date. Stripe’s own privacy policy applies to the payment.</li>
 <li><strong>A random device code.</strong> The app makes a random code on your device and sends it when you sign in. We store only a hash of it, so we can tell devices you’ve used before from strangers when someone keeps guessing your password.</li>
