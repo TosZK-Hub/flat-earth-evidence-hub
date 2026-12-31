@@ -266,3 +266,6 @@
   window.addEventListener('storage',function(){ paintGoal(); paintWeak(); paintSRS(); paintChallenge(); if(lessons.length) paintLessons(); });
   window.addEventListener('pageshow',function(){ paintSRS(); paintChallenge(); paintGoal(); });
 })();
+
+/* Re-paint dashboard if cloud sync pulls newer progress for the active child */
+window.addEventListener('ks:daily-synced', function () { try { if (typeof paint === 'function') paint(); else if (typeof render === 'function') render(); } catch (e) {} });

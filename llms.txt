@@ -21,8 +21,8 @@ Key facts:
 - [Daily Afrikaans with Hettie](https://leer.allesafrikaans.com/): One short Afrikaans lesson a day for families: a reel with Hettie, a two-minute practice, car-ride audio and a printable. Start free, no sign-in.
 - [All daily Afrikaans lessons](https://leer.allesafrikaans.com/lesse/): Browse every daily Afrikaans lesson with Hettie: video, tap-to-hear words, practice, car-ride audio and printable worksheets.
 - [Lesson calendar](https://leer.allesafrikaans.com/kalender/): Daily Afrikaans lessons with Hettie by date.
-- [My learning dashboard](https://leer.allesafrikaans.com/dashboard/): Personal streak, daily goal, completed lessons, recommended next lesson and weak-word revision, saved on your device.
-- [Practice hub](https://leer.allesafrikaans.com/practice/): Free practice with Hettie: spaced repetition flashcards, a listening and recall drill, and a daily 5-question challenge. Progress is saved on your device.
+- [My learning dashboard](https://leer.allesafrikaans.com/dashboard/): Personal streak, daily goal, completed lessons, recommended next lesson and weak-word revision, saved on your device or synced across devices when signed in.
+- [Practice hub](https://leer.allesafrikaans.com/practice/): Free practice with Hettie: spaced repetition flashcards, a listening and recall drill, and a daily 5-question challenge. Progress is saved on your device, or synced across devices when signed in.
 - [Free Afrikaans tools](https://leer.allesafrikaans.com/tools/): Free interactive Afrikaans tools: a nie … nie double-negation checker, a STOMPI word-order sentence builder, the practice hub and a placement quiz. No sign-in.
 - [Nie … nie checker](https://leer.allesafrikaans.com/tools/nie-nie/): Rule-based checker for common Afrikaans negation patterns (missing closing nie, single-nie sentences, nooit/niks/niemand) plus a 6-question drill.
 - [STOMPI sentence builder](https://leer.allesafrikaans.com/tools/stompi/): Tap-to-build Afrikaans word-order challenges and a custom STOMPI sandbox: verb second, verb last, time, manner, place.
@@ -98,14 +98,3 @@ Key facts:
 - [Happy New Year in Afrikaans: Gelukkige Nuwejaar](https://leer.allesafrikaans.com/phrases/happy-new-year-in-afrikaans.html): How to say Happy New Year in Afrikaans, with wishes for messages and cards, Oujaarsaand countdown words, and how to ask about New Year’s resolutions.
 - [I love you in Afrikaans, plus pet names](https://leer.allesafrikaans.com/phrases/i-love-you-in-afrikaans.html): How to say I love you, I miss you and I’m proud of you in Afrikaans, with pet names like skat and liefie for partners and kids.
 - [Merry Christmas in Afrikaans, plus Happy New Year](https://leer.allesafrikaans.com/phrases/merry-christmas-in-afrikaans.html): How to say Merry Christmas and Happy New Year in Afrikaans, with wishes for cards, festive-season words, and the names of the holidays.
-- [South African slang and the Afrikaans behind it](https://leer.allesafrikaans.com/phrases/south-african-slang.html): What lekker, bakkie, eina, vasbyt, ja-nee, just now and other South African slang mean, with the Afrikaans words they come from.
-- [Telling the time in Afrikaans: hoe laat is dit?](https://leer.allesafrikaans.com/phrases/telling-the-time-in-afrikaans.html): How to tell the time in Afrikaans: o’clock, half past, quarter past and quarter to, minutes, morning and evening, with the tricky “halfvier” explained.
-- [Thank you in Afrikaans: baie dankie and replies](https://leer.allesafrikaans.com/phrases/thank-you-in-afrikaans.html): How to say thank you in Afrikaans: dankie, baie dankie, thank-you messages for gifts, visits and teachers, and how to reply with plesier.
-
-## Optional
-
-- [Privacy policy](https://leer.allesafrikaans.com/privacy.html)
-- [Terms of sale and use](https://leer.allesafrikaans.com/terms.html)
-- [Sitemap](https://leer.allesafrikaans.com/sitemap.xml)
-- [Facebook: Kleinspan](https://www.facebook.com/profile.php?id=61597117977798)
-- [TikTok: @leersaamafrikaans](https://www.tiktok.com/@leersaamafrikaans)
