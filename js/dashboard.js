@@ -232,7 +232,7 @@
     var wk=weak().length;
     var cItems=courseItemCount();
     var rec=recommend();
-    var todaySlug=(rec&&rec.l&&rec.l.slug)||'verlede-tyd';
+    var todaySlug=(rec&&rec.l&&rec.l.slug)||'vrye-tyd';
     var todayUrl='/les/'+todaySlug+'/';
 
     // Check unfinished last daily lesson
