@@ -314,7 +314,7 @@ html{scroll-behavior:smooth}
 .hero-fine{margin-top:12px}
 /* locked preview words */
 .say.locked{cursor:pointer}
-.say.locked .af,.say.locked .en{opacity:.72}
+.say.locked .af{opacity:.82}
 .say.locked .pbtn{background:var(--paper-2);color:var(--muted)}
 .say.locked .pbtn svg{margin-left:0;width:16px;height:16px}
 .phrase.locked{border-style:dashed}
@@ -769,3 +769,6 @@ a.card:hover,.path:hover,.pk-card:hover{border-color:color-mix(in srgb,var(--ros
 .pk-phrase-shots img{width:auto;max-width:100%;height:auto;aspect-ratio:640/906;object-fit:contain}
 .pk-phrase-shots .pk-cover{width:min(100%,340px)}
 .pk-buy button[disabled]{opacity:.65;cursor:not-allowed}
+
+/* Road to 10/10: prevent 720-940px tablet header horizontal overflow */
+@media (min-width:720px) and (max-width:940px){.d-bar{flex-wrap:wrap;gap:6px 10px;padding-top:8px;min-height:0}.d-logo{width:108px}.acct-btn{margin-left:auto}.acct-btn+.theme-btn{margin-left:0}.d-nav{order:3;width:100%;margin:2px 0 10px;gap:6px;justify-content:space-between}.d-nav a{flex:1 1 auto;padding:0 10px;font-size:.88rem;background:var(--paper-2,var(--ks-paper-2))}}

@@ -135,7 +135,18 @@
         var who=ch&&ch.name?' for <strong>'+esc(ch.name)+'</strong>':'';
         var em=meState.email?' ('+esc(meState.email)+')':'';
         txt.innerHTML='<strong>Synced to your account'+em+'</strong>'+who+'. Daily lessons, goal, flashcards and course progress sync across devices.';
-        acts.innerHTML='<button type="button" class="btn soft dash-export-btn" data-export-json>Download my data (JSON)</button>';
+        var portalBtn=meState.isClub?'<button type="button" class="btn soft dash-export-btn" data-manage-sub>Manage subscription</button>':'';
+        acts.innerHTML=portalBtn+'<button type="button" class="btn soft dash-export-btn" data-export-json>Download my data (JSON)</button>';
+        var mb=$('[data-manage-sub]',acts);
+        if(mb) mb.addEventListener('click',function(){
+          var sess=session(); if(!sess||!sess.token){ location.href='/learn/#/account'; return; }
+          mb.disabled=true; mb.textContent='Opening…';
+          var api=(window.KLEINSPAN_API||'https://kleinspan-api.holowise.workers.dev').replace(new RegExp("/+$"), '');
+          fetch(api+'/billing/portal',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+sess.token},body:'{}'})
+            .then(function(r){ return r.ok?r.json():Promise.reject(new Error('portal')); })
+            .then(function(d){ if(d&&String(d.url||'').indexOf('https://billing.stripe.com/')===0){ location.href=d.url; } else { location.href='/learn/#/account'; } })
+            .catch(function(){ location.href='/learn/#/account'; });
+        });
         var eb=$('[data-export-json]',acts);
         if(eb) eb.addEventListener('click',function(){
           var DS=window.KLEINSPAN_DAILY_SYNC;
