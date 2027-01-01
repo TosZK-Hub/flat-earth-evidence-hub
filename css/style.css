@@ -402,3 +402,28 @@ summary{padding:10px 0;min-height:44px}
 
 /* Road to 10/10: prevent 720-940px tablet header horizontal overflow */
 @media (min-width:720px) and (max-width:940px){.d-bar{flex-wrap:wrap;gap:6px 10px;padding-top:8px;min-height:0}.d-logo{width:108px}.acct-btn{margin-left:auto}.acct-btn+.theme-btn{margin-left:0}.d-nav{order:3;width:100%;margin:2px 0 10px;gap:6px;justify-content:space-between}.d-nav a{flex:1 1 auto;padding:0 10px;font-size:.88rem;background:var(--paper-2,var(--ks-paper-2))}}
+
+/* Phrase pages: Keep going block + New Year offer block (2 Jan 2027) */
+.ks-keep{margin:22px 0 8px;padding:18px 20px;border-radius:18px;background:var(--ks-card);border:1px solid var(--ks-line);box-shadow:var(--ks-shadow)}
+.ks-keep h2{margin:0 0 6px;font-size:1.3rem}
+.ks-keep>p{margin:0 0 12px;color:var(--ks-ink-soft)}
+.ks-keep-grid{display:grid;gap:10px}
+@media (min-width:640px){.ks-keep-grid{grid-template-columns:1fr 1fr}}
+.ks-keep a.ks-keep-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:var(--ks-radius);border:1.5px solid var(--ks-line);background:var(--ks-paper);color:var(--ks-ink);text-decoration:none;min-height:44px}
+.ks-keep a.ks-keep-card:hover{border-color:var(--ks-protea-deep)}
+.ks-keep a.ks-keep-card:focus-visible{outline:3px solid var(--ks-sky-deep);outline-offset:2px}
+.ks-keep a.ks-keep-card b{font-size:1.02rem;color:var(--ks-protea-deep)}
+.ks-keep a.ks-keep-card span{font-size:.92rem;color:var(--ks-ink-soft)}
+.ks-ny-offer{margin:16px 0 8px;padding:18px 20px;border-radius:18px;background:var(--ks-protea-tint);border:2px solid var(--ks-protea);color:var(--ks-ink)}
+.ks-ny-offer[hidden]{display:none}
+.ks-ny-offer .ks-ny-kicker{margin:0 0 4px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ks-protea-deep)}
+.ks-ny-offer h2{margin:0 0 8px;font-size:1.3rem}
+.ks-ny-offer p{margin:0 0 10px}
+.ks-ny-list{margin:0 0 12px;padding-left:1.2em}
+.ks-ny-list li{margin:.35em 0}
+.ks-ny-offer code{font-size:.95em;padding:1px 6px;border-radius:6px;background:var(--ks-card);border:1px solid var(--ks-line)}
+.ks-ny-act{margin:4px 0 10px}
+.ks-ny-offer .ks-ny-fine{margin:0;font-size:.86rem;color:var(--ks-ink-soft)}
+#free-printable{scroll-margin-top:16px}
+[data-theme="dark"] .ks-ny-offer{background:var(--ks-card);border-color:var(--ks-protea)}
+[data-theme="dark"] .ks-ny-offer code{background:var(--ks-paper-2)}
