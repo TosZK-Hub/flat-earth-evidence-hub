@@ -181,6 +181,15 @@
       "url": "/les/vrye-tyd/",
       "access": "free",
       "has_extended": true
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "kuier",
+      "title": "Hoe laat kom julle?",
+      "en": "Visiting family and friends in Afrikaans",
+      "url": "/les/kuier/",
+      "access": "free",
+      "has_extended": true
     }
   ]
 }
