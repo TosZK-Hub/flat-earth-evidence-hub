@@ -7,6 +7,9 @@
   var S=window.KleinspanSRS;
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* Anonymous practice-session counts (2 Jan 2027): POST only an allow-listed event name, same as daily.js. No IDs, no personal data. */
+  var EVOK={practice_srs_start:1,practice_srs_done:1,practice_listen_start:1,practice_listen_done:1,practice_challenge_start:1,practice_challenge_done:1};
+  function track(name){ if(!EVOK[name]) return; try{ fetch('https://kleinspan-api.holowise.workers.dev/event',{method:'POST',body:'{"e":"'+name+'"}',headers:{'Content-Type':'text/plain'},keepalive:true,credentials:'omit'}).catch(function(){}); }catch(x){} }
   var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   if(!S){ var m=$('#main'); if(m){ var p=document.createElement('p'); p.className='wrap'; p.textContent='Practice could not load. Please refresh the page.'; } return; }
 
@@ -110,13 +113,14 @@
     srs.started=true;
     var sel=$('[data-srs-topic]'); if(!sel.options.length) topicOptions(sel,true);
     srs.topic=sel.value||'due';
-    srs.queue=buildQueue(srs.topic); srs.i=0; srs.done=0; srs.session=[];
+    srs.queue=buildQueue(srs.topic); srs.i=0; srs.done=0; srs.session=[]; srs.counted=false; srs.doneCounted=false;
     renderCard();
   }
   function statusLabel(k){ var t=null; S.all().forEach(function(w){ if(w.key===k) t=w; }); if(!t||t.status==='new') return 'New'; return {due:'Due',learning:'Learning',mastered:'Mastered'}[t.status]||'New'; }
   function renderCard(){
     var box=$('[data-srs-box]');
     if(srs.i>=srs.queue.length){
+      if(srs.counted&&srs.done&&!srs.doneCounted){ srs.doneCounted=true; track('practice_srs_done'); }
       box.innerHTML='<div class="pr-done"><p class="pr-big">'+(srs.done?'Round finished. Baie goed!':'No cards here yet.')+'</p>'+
         '<p class="muted">'+(srs.done?'You reviewed '+srs.done+' card'+(srs.done===1?'':'s')+'. ':'')+'Cards you mark <b>Again</b> come back tomorrow, or sooner if you missed them in a lesson.</p>'+
         '<div class="pr-acts"><button class="btn rose" type="button" data-srs-restart>Start another round</button><a class="btn soft" href="/dashboard/">See your dashboard</a></div></div>';
@@ -140,6 +144,7 @@
       '<p class="prac-fb" data-fc-fb role="status" aria-live="polite"></p>';
     var flip=$('[data-flip]',box);
     flip.addEventListener('click',function(){
+      if(!srs.counted){ srs.counted=true; track('practice_srs_start'); }
       srs.flipped=!srs.flipped;
       $('[data-fc-en]',box).hidden=!srs.flipped; $('[data-fc-hint]',box).textContent=srs.flipped?'Tap to hide':'Tap to flip';
       flip.setAttribute('aria-pressed',srs.flipped?'true':'false');
@@ -188,12 +193,14 @@
       '<div class="pr-audio"><button class="prac-listen" type="button" data-l-play>'+PLAY+' Play the word</button><span class="fine muted" data-audio-note role="status"></span></div>'+
       '<div class="opts pr-opts4" role="group" aria-label="Answers">'+opts.map(function(o,i){ return '<button class="opt" type="button" data-i="'+i+'" lang="af">'+esc(o.af)+'</button>'; }).join('')+'</div>'+
       '<p class="prac-fb" role="status" aria-live="polite"></p>';
-    $('[data-l-play]',box).addEventListener('click',function(){ play(it.pack,it.clip,$('[data-audio-note]',box)); });
+    $('[data-l-play]',box).addEventListener('click',function(){ if(!listen.counted){ listen.counted=true; track('practice_listen_start'); } play(it.pack,it.clip,$('[data-audio-note]',box)); });
     $$('.opt',box).forEach(function(b){
       b.addEventListener('click',function(){
         var o=opts[+b.getAttribute('data-i')], ok=o===it, fb=$('.prac-fb',box);
         $$('.opt',box).forEach(function(x){ x.disabled=true; if(opts[+x.getAttribute('data-i')]===it) x.classList.add('right'); });
         listen.n++; if(ok) listen.right++;
+        if(!listen.counted){ listen.counted=true; track('practice_listen_start'); }
+        if(listen.n===5&&!listen.doneCounted){ listen.doneCounted=true; track('practice_listen_done'); }
         S.recordAnswer(it.slug,it,ok);
         if(ok){ fb.className='prac-fb ok'; fb.innerHTML='<span class="fb-ic" aria-hidden="true">✓</span> Mooi so! Hettie said <span lang="af">'+esc(it.af)+'</span> ('+esc(it.en)+').'; }
         else { b.classList.add('wrong'); fb.className='prac-fb no'; fb.innerHTML='<span class="fb-ic" aria-hidden="true">✗</span> Not quite: Hettie said <b lang="af">'+esc(it.af)+'</b> ('+esc(it.en)+'). It’s now due for review.'; }
@@ -244,7 +251,7 @@
     var b=buildChallenge(); chal.day=b.day; chal.qs=b.qs; chal.k=0; chal.score=0; chal.answers=[];
     box.innerHTML='<div class="ch-intro"><p class="pr-big">Ready for today’s challenge?</p><p class="muted">5 questions · takes about two minutes · finish it to earn today’s badge and keep your streak.</p>'+
       '<button class="btn rose" type="button" data-ch-start>Start today’s challenge</button></div>';
-    $('[data-ch-start]',box).addEventListener('click',function(){ renderChallenge(); });
+    $('[data-ch-start]',box).addEventListener('click',function(){ track('practice_challenge_start'); renderChallenge(); });
   }
   function renderChallenge(){
     var box=$('[data-challenge-box]');
@@ -283,6 +290,7 @@
     });
   }
   function renderChallengeDone(res,already){
+    if(!already&&!chal.doneCounted){ chal.doneCounted=true; track('practice_challenge_done'); }
     var box=$('[data-challenge-box]'), total=res.total||5, sc=res.score||0;
     var msg=sc===total?'Perfect score!':sc>=total-2?'Lekker! Solid work today.':'Good effort. Review the words you missed with the flashcards.';
     box.innerHTML='<div class="pr-done ch-done"><p class="ch-badge" data-ch-badge><span aria-hidden="true">★</span> Daily Challenge badge earned</p>'+

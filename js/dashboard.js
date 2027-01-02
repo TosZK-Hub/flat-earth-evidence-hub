@@ -70,6 +70,17 @@
     return Object.keys(ids).length;
   }
 
+  // Completed course lessons for the active profile (review rounds 'rv' and streak freezes 'fz' don't count).
+  function courseLessonCount(){
+    var active=activeProfileId();
+    var ev=ls('ks.ev.'+active,[]);
+    if((!Array.isArray(ev)||!ev.length)&&active!=='guest'&&!session()) ev=ls('ks.ev.guest',[]);
+    if(!Array.isArray(ev)) return 0;
+    var ids={};
+    ev.forEach(function(m){ if(Array.isArray(m)&&typeof m[1]==='string'&&m[1]!=='rv'&&m[1]!=='fz') ids[m[1]]=1; });
+    return Object.keys(ids).length;
+  }
+
   function paintCourse(){
     var n=courseItemCount();
     var ch=activeChildObj();
@@ -241,6 +252,17 @@
     var inProg=null;
     if(lastSlug&&idx&&idx.l&&idx.l[lastSlug]&&!isDone(lastSlug)&&pcount(p[lastSlug],lastSlug)>0){
       inProg={slug:lastSlug, title:idx.l[lastSlug].t, n:pcount(p[lastSlug],lastSlug), tot:stepsOf(lastSlug).length};
+    }
+
+    // Signed in with no saved lesson yet (2 Jan 2027): send them straight to the free Beginner first lesson.
+    var courseDone=courseLessonCount();
+    if(session() && courseDone===0 && doneDaily===0){
+      kEl.textContent='Start here';
+      tEl.removeAttribute('lang');
+      tEl.textContent='Start your first lesson';
+      dEl.textContent='You haven’t saved a lesson yet. Begin with the free Beginner lesson “Hallo en totsiens”: Hettie explains it first, then you practise. A few minutes, and you can stop any time.';
+      aEl.innerHTML='<a class="btn rose" href="/learn/#/begin" data-first-lesson>Start your first lesson</a>'+(startedDaily>0?'<a class="btn soft" href="'+esc(todayUrl)+'">Continue today’s lesson</a>':'<a class="btn soft" href="'+esc(todayUrl)+'">Or try today’s free lesson</a>');
+      return;
     }
 
     var isEmpty=(startedDaily===0 && tracked===0 && wk===0 && cItems===0);
