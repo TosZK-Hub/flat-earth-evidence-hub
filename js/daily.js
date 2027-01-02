@@ -441,6 +441,15 @@
       if(/^https:\/\/checkout\.stripe\.com\//.test(j.url||'')) location.href=j.url; else throw new Error('billing_error');
     }).catch(function(e){ setErr(errMsg(e)); btn.disabled=false; btn.textContent=old; });
   }
+  /* Yearly saving, computed from the prices shown on the plan cards (2 Jan 2027) */
+  $$('[data-planpick]').forEach(function(fs){
+    var y=$('.po.best .po-price',fs), mo=$('.po:not(.best) .po-price',fs), tag=$('.po.best .po-tag',fs);
+    if(!y||!mo||!tag) return;
+    var yp=parseFloat(y.textContent.replace(/[^\d.]/g,'')), mp=parseFloat(mo.textContent.replace(/[^\d.]/g,''));
+    if(!(yp>0&&mp>0)) return;
+    var pct=Math.round((1-yp/(mp*12))*100);
+    if(pct>0&&pct<100) tag.textContent=tag.textContent.replace(/save \d+%/, 'save '+pct+'%');
+  });
   $$('[data-planpick]').forEach(function(fs){
     var box=fs.parentNode, btn=$('[data-checkout]',box), note=$('[data-cta-note]',box), err=$('[data-buyerr]',box);
     var sel=function(){ var c=$('input:checked',fs); return c?c.value:'year' };
