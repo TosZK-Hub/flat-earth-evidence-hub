@@ -963,3 +963,9 @@ html.ks-twa .plus-sell{display:none!important}
 .start-card .btn{width:100%;justify-content:center;white-space:normal;flex-wrap:wrap;column-gap:6px;row-gap:0;line-height:1.25;padding-top:10px;padding-bottom:10px}
 .start-card .btn>span{white-space:nowrap}
 @media (max-width:420px){.start-card{align-items:flex-start}.start-card>img{width:60px;height:60px}}
+
+/* First lesson opening screen on short phones (2 Jan 2027): keep the "Tap to hear Hettie" row above the fixed "Let's start" bar */
+@media (max-height:600px){.lesson-top{padding-top:4px;padding-bottom:4px}.lesson:has(.hello-hear) #explain{margin-top:2px;margin-bottom:2px}.hello-card:has(.hello-hear){gap:4px}.hello-card:has(.hello-hear)>img,.hello-card:has(.hello-hear)>svg{width:min(18vw,11vh)}.hello-card:has(.hello-hear) .hello-body{padding:8px 12px;gap:3px}.hello-card:has(.hello-hear) .hello-hear{margin-top:6px;padding:6px 12px}.hello-card:has(.hello-hear) .hello-hear .speak{width:48px;height:48px;min-width:48px}}
+/* Lesson open: stop the page behind the fixed lesson from scrolling (and stop scroll chaining from the lesson) */
+html:has(.lesson),html:has(.lesson) body{overflow:hidden}
+.lesson .stage{overscroll-behavior:contain}
