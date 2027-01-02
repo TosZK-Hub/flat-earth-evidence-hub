@@ -90,6 +90,16 @@
     /* One nie, at the end */
     if (n === 1) return res({ kind: 'unsure', ok: false, title: 'Just “nie”', rule: 'Nie means “not”. Try a full sentence, like “Ek weet nie.”' });
     var before = t[p - 1];
+    /* A pronoun object sits between the verb and the closing nie, and one nie is enough:
+       “Ek sien hom nie.”, “Ek ken haar nie.”, “Ek verstaan dit nie.”, “Ek het dit nie.”, “Sien jy hom nie?” */
+    var OBJ = ['my', 'jou', 'u', 'hom', 'haar', 'dit', 'ons', 'julle', 'hulle'];
+    if (OBJ.indexOf(before) >= 0 && p >= 2) {
+      var verbAt = -1;
+      for (var j = 0; j < p - 1; j++) { if (VERBS.indexOf(t[j]) >= 0) { verbAt = j; break; } }
+      if (verbAt >= 0) {
+        return res({ kind: 'ok-single', ok: true, title: '✓ Reg so! One nie is enough here', rule: 'The pronoun “' + before + '” is the object, and it comes straight after the verb, before the closing nie. When nie is already the last word, one nie is enough: “Ek sien hom nie.” (I don’t see him.), “Ek verstaan dit nie.” (I don’t understand it.)' });
+      }
+    }
     if (before === 'ook') return res({ kind: 'ok-single', ok: true, title: '✓ Reg so!', rule: '“Ek ook nie.” (Me neither.) Nie is already the last word, so one nie is enough.' });
     if (VERBS.indexOf(before) >= 0) {
       return res({ kind: 'ok-single', ok: true, title: '✓ Reg so! One nie is enough here', rule: 'The nie comes straight after the verb and is already the last word. Nothing (no object, adjective or adverb) follows the verb, so you don’t add another nie: “Ek weet nie.” (I don’t know.), “Hy slaap nie.”' });

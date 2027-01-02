@@ -94,7 +94,7 @@
       why: 'Môre speel ons sokker. When a sentence starts with a time word, the subject moves behind the verb, so the verb is still second. Ons speel môre sokker is fine too.',
       audio: AP + 'phrases-afrikaans-word-order.json#more-speel-ons-sokker' },
     { id: 'x2', level: 'stretch', free: true, kind: 'v2', en: 'In December it’s summer.', src: 'original STOMPI challenge',
-      tiles: [['In Desember', 'T'], ['is', 'v1'], ['dit', 'S'], ['somer', 'O']], a: [[0, 1, 2, 3]],
+      tiles: [['In Desember', 'T'], ['is', 'v1'], ['dit', 'S'], ['somer', 'O']], a: [[0, 1, 2, 3], [2, 1, 3, 0]],
       why: 'In Desember is dit somer. “In Desember” fills position 1, so the verb (is) comes second and the subject (dit) follows it.',
       audio: AP + 'phrases-afrikaans-word-order.json#in-desember-is-dit-somer' },
     { id: 'x3', level: 'stretch', free: true, kind: 'vlast', en: 'I’m going to phone him tomorrow.', src: 'original STOMPI challenge',
@@ -114,16 +114,16 @@
       why: 'Ek het gister nie gewerk nie. Het is Verb 1 in position 2, gewerk goes to the end, and the closing nie follows it at the very end.',
       audio: AP + 'phrases-afrikaans-past-tense.json#ek-het-gister-nie-gewerk-nie' },
     { id: 'x7', level: 'stretch', free: false, kind: 'v2', en: 'On Monday I’m going to school.', src: 'Dae lesson',
-      tiles: [['Op Maandag', 'T'], ['gaan', 'v1'], ['ek', 'S'], ['skool toe', 'P']], a: [[0, 1, 2, 3]],
+      tiles: [['Op Maandag', 'T'], ['gaan', 'v1'], ['ek', 'S'], ['skool toe', 'P']], a: [[0, 1, 2, 3], [2, 1, 0, 3], [2, 1, 3, 0]],
       why: 'Op Maandag gaan ek skool toe. The time phrase “Op Maandag” fills position 1, so the verb (gaan) comes second and the subject (ek) moves behind it.' },
     { id: 'x8', level: 'stretch', free: false, kind: 'v2', en: 'On Tuesday I play soccer.', src: 'Dae lesson',
-      tiles: [['Op Dinsdag', 'T'], ['speel', 'v1'], ['ek', 'S'], ['sokker', 'O']], a: [[0, 1, 2, 3]],
+      tiles: [['Op Dinsdag', 'T'], ['speel', 'v1'], ['ek', 'S'], ['sokker', 'O']], a: [[0, 1, 2, 3], [2, 1, 0, 3], [2, 1, 3, 0]],
       why: 'Op Dinsdag speel ek sokker. Starting with a time word doesn’t push the verb back: the verb stays second, and the subject follows it.' },
     { id: 'x9', level: 'stretch', free: false, kind: 'v2', en: 'On Friday we eat pizza.', src: 'Dae lesson',
-      tiles: [['Vrydag', 'T'], ['eet', 'v1'], ['ons', 'S'], ['pizza', 'O']], a: [[0, 1, 2, 3]],
+      tiles: [['Vrydag', 'T'], ['eet', 'v1'], ['ons', 'S'], ['pizza', 'O']], a: [[0, 1, 2, 3], [2, 1, 0, 3], [2, 1, 3, 0]],
       why: 'Vrydag eet ons pizza. Vrydag is position 1, eet is the verb in position 2, and ons follows the verb.' },
     { id: 'x10', level: 'stretch', free: false, kind: 'v2', en: 'At the weekend we work in the garden.', src: 'Huis lesson',
-      tiles: [['Die naweek', 'T'], ['werk', 'v1'], ['ons', 'S'], ['in die tuin', 'P']], a: [[0, 1, 2, 3]],
+      tiles: [['Die naweek', 'T'], ['werk', 'v1'], ['ons', 'S'], ['in die tuin', 'P']], a: [[0, 1, 2, 3], [2, 1, 0, 3]],
       why: 'Die naweek werk ons in die tuin. “Die naweek” fills position 1, so werk comes second and ons comes after it. The place goes at the end.' },
     { id: 'x11', level: 'stretch', free: false, kind: 'nie', en: 'I’m not tired.', src: 'nie … nie guide',
       tiles: [['Ek', 'S'], ['is', 'v1'], ['nie', 'nie'], ['moeg', 'O'], ['nie', 'nie']], a: [[0, 1, 2, 3, 4]],
@@ -185,9 +185,15 @@
     return a;
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* Days and months keep their capital in the middle of a sentence; other tiles don’t. */
+  var PROPER = /\b(Maandag|Dinsdag|Woensdag|Donderdag|Vrydag|Saterdag|Sondag|Januarie|Februarie|Maart|April|Mei|Junie|Julie|Augustus|September|Oktober|November|Desember)\b/;
+  function tileCase(text, pos) {
+    if (pos === 0) return cap(text);
+    return text.replace(/\S+/g, function (w) { return PROPER.test(w) ? w : w.charAt(0).toLowerCase() + w.slice(1); });
+  }
   function sentence(item, order) {
-    var s = order.map(function (i) { return item.tiles[i][0]; }).join(' ');
-    return cap(s) + '.';
+    var s = order.map(function (i, pos) { return tileCase(item.tiles[i][0], pos); }).join(' ');
+    return s + '.';
   }
   function pill(text, role) {
     var r = ROLES[role] || { label: role, name: role };
@@ -284,7 +290,7 @@
       return 'The verb ' + verbWord + ' is in position ' + (v1 + 1) + ', not position 2. In a statement the verb is always the second idea.';
     }
     if (it.kind === 'v2' && roles[0] !== 'T' && roles[0] !== 'S') return 'Position 1 holds ' + txt[0] + '. Start with the subject or the time word, then put the verb second.';
-    if (it.kind === 'v2' && it.a.length === 1 && roles[0] === 'S') return 'This sentence starts with the time word ' + ansTxt[0] + ', so the verb comes second and the subject follows it: ' + sentence(it, ans);
+    if (it.kind === 'v2' && roles[0] === 'S') return 'Starting with the subject is fine, as long as the verb stays second, but the rest of this sentence isn’t in a correct order. One correct order is ' + sentence(it, ans);
 
     /* second verb / participle at the end */
     if (it.end) {
@@ -460,7 +466,8 @@
       else bar.innerHTML = placed.map(function (ti, pos) {
         var role = it.tiles[ti][1];
         var hv = (hintStep >= 1 && role === 'v1') ? ' hint-verb' : '';
-        return '<button type="button" class="st-tile in-bar' + (checked ? ' r-' + role : '') + hv + '" data-pos="' + pos + '" lang="af" aria-label="Remove ' + esc(it.tiles[ti][0]) + (hv ? ' (verb)' : '') + '"><span class="st-slotno" aria-hidden="true">' + (pos + 1) + '</span>' + esc(it.tiles[ti][0]) + (checked ? '<span class="st-role">' + esc(ROLES[role].label) + '</span>' : '') + '</button>';
+        var shownTile = tileCase(it.tiles[ti][0], pos);
+        return '<button type="button" class="st-tile in-bar' + (checked ? ' r-' + role : '') + hv + '" data-pos="' + pos + '" lang="af" aria-label="Remove ' + esc(shownTile) + (hv ? ' (verb)' : '') + '"><span class="st-slotno" aria-hidden="true">' + (pos + 1) + '</span>' + esc(shownTile) + (checked ? '<span class="st-role">' + esc(ROLES[role].label) + '</span>' : '') + '</button>';
       }).join(' ');
       var nextTi = -1;
       if (hintStep >= 2) {
@@ -504,7 +511,7 @@
         var tg = target();
         if (placed.length >= it.tiles.length) out.innerHTML = '<p class="st-hint-msg" data-hint-step="2">All tiles are placed. Tap Check to see how you did.</p>';
         else if (tg.match < placed.length) out.innerHTML = '<p class="st-hint-msg" data-hint-step="2">Hint 2: your sentence starts differently from the correct order. A correct order starts with <b lang="af">' + esc(cap(it.tiles[tg.order[0]][0])) + '</b>.</p>';
-        else out.innerHTML = '<p class="st-hint-msg" data-hint-step="2">Hint 2: the next word is <b lang="af">' + esc(it.tiles[tg.order[placed.length]][0]) + '</b>.</p>';
+        else out.innerHTML = '<p class="st-hint-msg" data-hint-step="2">Hint 2: the next word is <b lang="af">' + esc(tileCase(it.tiles[tg.order[placed.length]][0], placed.length)) + '</b>.</p>';
       }
       render();
     }
@@ -536,7 +543,7 @@
         h += '<p class="tr-mistake" data-st-mistake>' + esc(diagnose(it, placed)) + '</p>';
         h += '<p class="tr-sugg">One correct order: <b lang="af">' + esc(sentence(it, it.a[0])) + '</b></p>';
       }
-      h += '<div class="st-break">' + shown.map(function (ti) { return pill(it.tiles[ti][0], it.tiles[ti][1]); }).join('') + '</div>';
+      h += '<div class="st-break">' + shown.map(function (ti, pos) { return pill(tileCase(it.tiles[ti][0], pos), it.tiles[ti][1]); }).join('') + '</div>';
       h += '<p class="tr-rule" data-st-why><b>Why:</b> ' + esc(it.why) + '</p>';
       if (it.audio) h += '<p><button type="button" class="btn soft st-hear" data-st-hear="' + esc(it.audio) + '" aria-label="Hear the sentence: ' + esc(sentence(it, it.a[0])) + '">▶ Hear it</button> <span class="fine muted">AI-generated voice</span></p>';
       h += '<p class="fine muted">From the ' + esc(it.src) + '.</p>';
